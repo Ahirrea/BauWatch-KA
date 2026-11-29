@@ -6,9 +6,16 @@
   <link rel="self" type="application/atom+xml" href="https://ahirrea.github.io/BauWatch-KA/feeds/alle.xml"/>
   <link rel="alternate" type="text/html" href="https://ahirrea.github.io/BauWatch-KA/"/>
   <icon>https://ahirrea.github.io/BauWatch-KA/icons/icon-192.png</icon>
-  <updated>2026-11-27T23:58:38.283Z</updated>
+  <updated>2026-11-29T01:08:50.835Z</updated>
   <author><name>BauWatch-KA</name></author>
   <rights>Datensatz „Baustellen&quot;, Stadt Karlsruhe, Lizenz CC-BY 4.0</rights>
+  <entry>
+    <id>tag:ahirrea.github.io,2026:BauWatch-KA/changes/2026-11-29T01:08:50.835Z</id>
+    <title>29.11.2026, 02:08 — 5 entfernt</title>
+    <updated>2026-11-29T01:08:50.835Z</updated>
+    <link rel="alternate" type="text/html" href="https://ahirrea.github.io/BauWatch-KA/"/>
+    <content type="html">&lt;ul&gt;&lt;li&gt;➖ &lt;s&gt;Im Säuterich, Kremnitzer Straße, Hauerlandstraße, Preßburgerstraße Ostmarkstraße&lt;/s&gt; (Durlach)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Ebertstraße 1 - 41&lt;/s&gt; (Beiertheim-Bulach)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Klauprechtstraße zw. Karlstraße und Hirschstraße&lt;/s&gt; (Südweststadt)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Fiduciastraße zw. Ottostraße und Wachhausstraße&lt;/s&gt; (Durlach)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Wasgaustraße zw. Tiroler Straße und Memeler Straße&lt;/s&gt; (Durlach)&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
   <entry>
     <id>tag:ahirrea.github.io,2026:BauWatch-KA/changes/2026-11-27T23:58:38.283Z</id>
     <title>28.11.2026, 00:58 — 1 neu, 15 entfernt, 1 geändert</title>
@@ -414,26 +421,5 @@
     <updated>2026-10-30T05:25:21.307Z</updated>
     <link rel="alternate" type="text/html" href="https://ahirrea.github.io/BauWatch-KA/"/>
     <content type="html">&lt;ul&gt;&lt;li&gt;➕ &lt;strong&gt;Wachhausstraße, Kieselweg, Egon-Langen-Straße&lt;/strong&gt; (Durlach)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Grenzstraße, Blattwiesenstraße, Alter Graben&lt;/strong&gt; (Durlach)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Lußstraße zw. Lußsteige und Schlössleweg&lt;/strong&gt; (Durlach)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Ostring Kreuzungsbereich Durlacher Alllee&lt;/s&gt; (Oststadt)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Uhlandstraße zw. Goethestraße und Sophienstraße&lt;/s&gt; (Weststadt)&lt;/li&gt;&lt;/ul&gt;</content>
-  </entry>
-  <entry>
-    <id>tag:ahirrea.github.io,2026:BauWatch-KA/changes/2026-10-29T20:59:06.866Z</id>
-    <title>29.10.2026, 21:59 — 1 entfernt</title>
-    <updated>2026-10-29T20:59:06.866Z</updated>
-    <link rel="alternate" type="text/html" href="https://ahirrea.github.io/BauWatch-KA/"/>
-    <content type="html">&lt;ul&gt;&lt;li&gt;➖ &lt;s&gt;Graf-Rhena-Str.2a&lt;/s&gt; (Südweststadt)&lt;/li&gt;&lt;/ul&gt;</content>
-  </entry>
-  <entry>
-    <id>tag:ahirrea.github.io,2026:BauWatch-KA/changes/2026-10-29T15:07:10.968Z</id>
-    <title>29.10.2026, 16:07 — 2 neu, 2 entfernt, 3 geändert</title>
-    <updated>2026-10-29T15:07:10.968Z</updated>
-    <link rel="alternate" type="text/html" href="https://ahirrea.github.io/BauWatch-KA/"/>
-    <content type="html">&lt;ul&gt;&lt;li&gt;➕ &lt;strong&gt;Hermann-Billing-Straße zw. Ettlinger Straße u. Beiertheimer Allee (Zufahrt Landratsamt)&lt;/strong&gt; (Südweststadt)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Stabelstraße zw. Moltkestraße und Hildapromenade&lt;/strong&gt; (Weststadt)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Maximilianstraße zw. Weberstr. u. Stabelstr.&lt;/s&gt; (Weststadt)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Hirschstraße zw. Vorholzstraße u. Südendstraße&lt;/s&gt; (Südweststadt)&lt;/li&gt;&lt;li&gt;✏️ Herrmann-Billing-Straße zw. Ettlinger Straße und Ritterstraße (Südweststadt) — Info geändert&lt;/li&gt;&lt;li&gt;✏️ Ruschgraben, Karlsruher Str., Bruchsaler Str., Hagdornstr. (Hagsfeld) — Ende: 2026-12-06 → 2027-02-20; Bezeichnung geändert; Info geändert&lt;/li&gt;&lt;li&gt;✏️ Maximilianstraße zw. Stabelstraße und Weberstraße (Weststadt) — Ende: 2026-10-30 → 2026-11-06&lt;/li&gt;&lt;/ul&gt;</content>
-  </entry>
-  <entry>
-    <id>tag:ahirrea.github.io,2026:BauWatch-KA/changes/2026-10-29T05:25:40.859Z</id>
-    <title>29.10.2026, 06:25 — 2 neu, 4 entfernt</title>
-    <updated>2026-10-29T05:25:40.859Z</updated>
-    <link rel="alternate" type="text/html" href="https://ahirrea.github.io/BauWatch-KA/"/>
-    <content type="html">&lt;ul&gt;&lt;li&gt;➕ &lt;strong&gt;Ostring Kreuzungsbereich Durlacher Alllee&lt;/strong&gt; (Oststadt)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Pfalzstraße zw. Kirschstraße und Kastenwörthstraße&lt;/strong&gt; (Daxlanden)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Haid-und-Neu-Straße/Karl-Wilhelm-Platz&lt;/s&gt; (Oststadt)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Leopoldstraße zw. Kaiserstraße und Stephanienstraße&lt;/s&gt; (Innenstadt-West)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Enzstraße zw. Mainstraße und Tauberstraße&lt;/s&gt; (Weiherfeld-Dammerstock)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Gleiwitzer Straße zw. Glogauer Straße und Liegnitzer Straße&lt;/s&gt; (Waldstadt)&lt;/li&gt;&lt;/ul&gt;</content>
   </entry>
 </feed>

@@ -2,6 +2,14 @@
 
 Automatisch von der Daten-Action gepflegt. Neueste Änderung zuerst.
 
+## 29.11.2026, 02:08 — 5 entfernt (gesamt 161)
+
+- ➖ ~~Im Säuterich, Kremnitzer Straße, Hauerlandstraße, Preßburgerstraße Ostmarkstraße~~
+- ➖ ~~Ebertstraße 1 - 41~~
+- ➖ ~~Klauprechtstraße zw. Karlstraße und Hirschstraße~~
+- ➖ ~~Fiduciastraße zw. Ottostraße und Wachhausstraße~~
+- ➖ ~~Wasgaustraße zw. Tiroler Straße und Memeler Straße~~
+
 ## 28.11.2026, 00:58 — 1 neu, 15 entfernt, 1 geändert (gesamt 166)
 
 - ➕ **Hermann-Billing-Straße zw. Ettlinger Straße und Am Festplatz/ Badenwerkstraße**
