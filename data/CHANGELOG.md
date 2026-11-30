@@ -2,6 +2,24 @@
 
 Automatisch von der Daten-Action gepflegt. Neueste Änderung zuerst.
 
+## 30.11.2026, 08:44 — 10 neu, 5 entfernt (gesamt 166)
+
+- ➕ **Parkstraße 30-68, Karl-Wilhelm-Straße 11-23 und 24-30**
+- ➕ **Klosterweg zw.Edelsheimstr. und Pastor-Felke-Str.**
+- ➕ **Glogauer Straße zw. Lauenburger Straße und Kösliner Straße**
+- ➕ **Sophienstraße zw. Yorckstraße und Uhlandstraße**
+- ➕ **Sophienstraße Wender Höhe Uhlandstraße**
+- ➕ **Uhlandstraße Kreuzungsbereich Sophienstraße**
+- ➕ **Scheffelstraße Höhe Goethestraße**
+- ➕ **Amalienstraße 32A**
+- ➕ **Akademiestraße zw. Hans-Thoma-Straße und Karlstraße**
+- ➕ **Herrenalber Str. Nähe Nr. 34**
+- ➖ ~~K 9675 zw. AS3 und AS4 (Edeltrudtunnel)~~
+- ➖ ~~Gartenstraße zw. Weinbrennerplatz und Steinhäuserstraße~~
+- ➖ ~~Gartenstraße zw. Brauerstraße und Einmündung Jollystraße~~
+- ➖ ~~Scheffelstraße zw. Kaiserallee und Goethestraße~~
+- ➖ ~~Am Fasanengarten zw. Emil-Gött-Straße und Parkstraße~~
+
 ## 29.11.2026, 02:08 — 5 entfernt (gesamt 161)
 
 - ➖ ~~Im Säuterich, Kremnitzer Straße, Hauerlandstraße, Preßburgerstraße Ostmarkstraße~~

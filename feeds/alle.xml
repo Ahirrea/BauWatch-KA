@@ -6,9 +6,16 @@
   <link rel="self" type="application/atom+xml" href="https://ahirrea.github.io/BauWatch-KA/feeds/alle.xml"/>
   <link rel="alternate" type="text/html" href="https://ahirrea.github.io/BauWatch-KA/"/>
   <icon>https://ahirrea.github.io/BauWatch-KA/icons/icon-192.png</icon>
-  <updated>2026-11-29T01:08:50.835Z</updated>
+  <updated>2026-11-30T07:44:14.119Z</updated>
   <author><name>BauWatch-KA</name></author>
   <rights>Datensatz „Baustellen&quot;, Stadt Karlsruhe, Lizenz CC-BY 4.0</rights>
+  <entry>
+    <id>tag:ahirrea.github.io,2026:BauWatch-KA/changes/2026-11-30T07:44:14.119Z</id>
+    <title>30.11.2026, 08:44 — 10 neu, 5 entfernt</title>
+    <updated>2026-11-30T07:44:14.119Z</updated>
+    <link rel="alternate" type="text/html" href="https://ahirrea.github.io/BauWatch-KA/"/>
+    <content type="html">&lt;ul&gt;&lt;li&gt;➕ &lt;strong&gt;Parkstraße 30-68, Karl-Wilhelm-Straße 11-23 und 24-30&lt;/strong&gt; (Oststadt)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Klosterweg zw.Edelsheimstr. und Pastor-Felke-Str.&lt;/strong&gt; (Oststadt)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Glogauer Straße zw. Lauenburger Straße und Kösliner Straße&lt;/strong&gt; (Waldstadt)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Sophienstraße zw. Yorckstraße und Uhlandstraße&lt;/strong&gt; (Weststadt)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Sophienstraße Wender Höhe Uhlandstraße&lt;/strong&gt; (Weststadt)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Uhlandstraße Kreuzungsbereich Sophienstraße&lt;/strong&gt; (Weststadt)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Scheffelstraße Höhe Goethestraße&lt;/strong&gt; (Weststadt)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Amalienstraße 32A&lt;/strong&gt; (Innenstadt-West)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Akademiestraße zw. Hans-Thoma-Straße und Karlstraße&lt;/strong&gt; (Innenstadt-West)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Herrenalber Str. Nähe Nr. 34&lt;/strong&gt; (Rüppurr)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;K 9675 zw. AS3 und AS4 (Edeltrudtunnel)&lt;/s&gt; (Beiertheim-Bulach)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Gartenstraße zw. Weinbrennerplatz und Steinhäuserstraße&lt;/s&gt; (Südweststadt)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Gartenstraße zw. Brauerstraße und Einmündung Jollystraße&lt;/s&gt; (Südweststadt)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Scheffelstraße zw. Kaiserallee und Goethestraße&lt;/s&gt; (Weststadt)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Am Fasanengarten zw. Emil-Gött-Straße und Parkstraße&lt;/s&gt; (Oststadt)&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
   <entry>
     <id>tag:ahirrea.github.io,2026:BauWatch-KA/changes/2026-11-29T01:08:50.835Z</id>
     <title>29.11.2026, 02:08 — 5 entfernt</title>
@@ -400,26 +407,5 @@
     <updated>2026-11-01T05:39:56.903Z</updated>
     <link rel="alternate" type="text/html" href="https://ahirrea.github.io/BauWatch-KA/"/>
     <content type="html">&lt;ul&gt;&lt;li&gt;➕ &lt;strong&gt;Lammstraße zw. Am Schlossplatz und Zirkel&lt;/strong&gt; (Innenstadt-West)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Luisenstraße zw. Rüppurrer Straße und Marienstraße&lt;/strong&gt; (Südstadt)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;B 10 Augustenburgstraße Tunnel Grötzingen&lt;/strong&gt; (Grötzingen)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Durlacher Allee 26 - 30; Lachnerstr.  1 - 11; Degenfeldstraße; Buntestraße 2 - 18; Gottesauer Str. 27 - 39&lt;/s&gt; (Oststadt)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Wolfartsweierer Straße zw. Durlacher Allee und Frühlingstraße und Sommerstraße zw. Frühlingstraße und Gottesauer Straße&lt;/s&gt; (Oststadt)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Gebietsausbau Hauptbahnstraße, Raiherwiesenstraße, Bleichstraße, Schinnrainstraße&lt;/s&gt; (Durlach)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Beim Wasserturm, Taglöhnergärten&lt;/s&gt; (Hohenwettersbach)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Hirschstraße zw. Kaiserstraße und Sophienstraße&lt;/s&gt; (Innenstadt-West)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Kaiserstraße, Hirschstraße, Amalinestraße&lt;/s&gt; (Innenstadt-West)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Lammstraße zw. Zirkel und Schlossplatz&lt;/s&gt; (Innenstadt-West)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Steinkreuzstraße zw. Ringstraße und Hohenbergstraße&lt;/s&gt; (Wolfartsweier)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Richard-Wagner-Straße zw. Schubertstraße und Bachstraße&lt;/s&gt; (Weststadt)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Martin-Schongauer-Weg zw. Albrecht-Altdorf-Weg und Frans-Hals-Weg&lt;/s&gt; (Neureut)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Bismarckstraße zw. Fichte- u. Seminarstraße&lt;/s&gt; (Innenstadt-West)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Im Eichbäumle&lt;/s&gt; (Waldstadt)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Thüringer Straße zw. Böhmerwaldstraße und Esslinger Straße&lt;/s&gt; (Grünwettersbach)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Zweibrückener Straße zw. Rehbuckel und Ebersteinstraße&lt;/s&gt; (Hohenwettersbach)&lt;/li&gt;&lt;/ul&gt;</content>
-  </entry>
-  <entry>
-    <id>tag:ahirrea.github.io,2026:BauWatch-KA/changes/2026-10-31T05:09:55.276Z</id>
-    <title>31.10.2026, 06:09 — 17 entfernt</title>
-    <updated>2026-10-31T05:09:55.276Z</updated>
-    <link rel="alternate" type="text/html" href="https://ahirrea.github.io/BauWatch-KA/"/>
-    <content type="html">&lt;ul&gt;&lt;li&gt;➖ &lt;s&gt;Ottostraße zw. Edgar-Heller-Straße und Geisenrainweg&lt;/s&gt; (Durlach)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Kieselweg&lt;/s&gt; (Durlach)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Lessingstraße zw. Sophienstraße und Kaiserallee&lt;/s&gt; (Weststadt)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Grenzstraße zw. Westmarkstraße und Kärtner Straße, Leußlerstraße, Westmarkstraße zw. Grenzstraße und Stegwiesenstraße&lt;/s&gt; (Durlach)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Pfarrstraße Haus Nr.12-18 und Haus Nr. 43-51&lt;/s&gt; (Daxlanden)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Feierabendweg&lt;/s&gt; (Mühlburg)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Keplerstraße von Bodelschwinghstraße bis Zietenstraße&lt;/s&gt; (Mühlburg)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Am Entenfang&lt;/s&gt; (Mühlburg)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Vorholzstraße zw. Karlstraße und Hirschstraße&lt;/s&gt; (Südweststadt)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Akademiestraße zw. Hans-Thoma-Straße und Karlstraße&lt;/s&gt; (Innenstadt-West)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Karlstraße zw. Kaiserstraße und Akademiestraße&lt;/s&gt; (Innenstadt-West)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Werderstraße zw. Marienstraße und Rüppurrer Straße&lt;/s&gt; (Südstadt)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Hölderlinstraße, Emil-Gött-Straße&lt;/s&gt; (Oststadt)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Ostmarkstraße zwischen Westmarkstraße und Kärntner Straße&lt;/s&gt; (Durlach)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Ostmarkstraße zwischen Westmarkstraße und Kärntner Straße&lt;/s&gt; (Durlach)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Raiherwiesenstraße Ecke Schinnrainstraße&lt;/s&gt; (Durlach)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Hildebrandstraße zw. Reichenbachstraße und Auer Straße&lt;/s&gt; (Durlach)&lt;/li&gt;&lt;/ul&gt;</content>
-  </entry>
-  <entry>
-    <id>tag:ahirrea.github.io,2026:BauWatch-KA/changes/2026-10-30T14:58:19.232Z</id>
-    <title>30.10.2026, 15:58 — 1 entfernt, 2 geändert</title>
-    <updated>2026-10-30T14:58:19.232Z</updated>
-    <link rel="alternate" type="text/html" href="https://ahirrea.github.io/BauWatch-KA/"/>
-    <content type="html">&lt;ul&gt;&lt;li&gt;➖ &lt;s&gt;B10 Südtangente zwischen AS9 und AS10&lt;/s&gt; (Knielingen)&lt;/li&gt;&lt;li&gt;✏️ Vorarlberger Straße (Durlach) — Ende: 2026-10-31 → 2026-11-07; Info geändert&lt;/li&gt;&lt;li&gt;✏️ Lußstraße zw. Lußsteige und Schlössleweg (Durlach) — Ende: 2026-10-30 → 2026-11-02&lt;/li&gt;&lt;/ul&gt;</content>
-  </entry>
-  <entry>
-    <id>tag:ahirrea.github.io,2026:BauWatch-KA/changes/2026-10-30T05:25:21.307Z</id>
-    <title>30.10.2026, 06:25 — 3 neu, 2 entfernt</title>
-    <updated>2026-10-30T05:25:21.307Z</updated>
-    <link rel="alternate" type="text/html" href="https://ahirrea.github.io/BauWatch-KA/"/>
-    <content type="html">&lt;ul&gt;&lt;li&gt;➕ &lt;strong&gt;Wachhausstraße, Kieselweg, Egon-Langen-Straße&lt;/strong&gt; (Durlach)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Grenzstraße, Blattwiesenstraße, Alter Graben&lt;/strong&gt; (Durlach)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Lußstraße zw. Lußsteige und Schlössleweg&lt;/strong&gt; (Durlach)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Ostring Kreuzungsbereich Durlacher Alllee&lt;/s&gt; (Oststadt)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Uhlandstraße zw. Goethestraße und Sophienstraße&lt;/s&gt; (Weststadt)&lt;/li&gt;&lt;/ul&gt;</content>
   </entry>
 </feed>
