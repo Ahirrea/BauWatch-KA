@@ -2,6 +2,18 @@
 
 Automatisch von der Daten-Action gepflegt. Neueste Änderung zuerst.
 
+## 30.11.2026, 22:07 — 3 neu, 3 entfernt, 3 geändert (gesamt 166)
+
+- ➕ **Pforzheimer Straße, Waldshuter Str., Trainstraße und Funkerstraße**
+- ➕ **Boeckhstraßezw. Südendstraße und Vorholzstraße**
+- ➕ **Sophienstraße zw. Hirschstraße und Karlstraße**
+- ➖ ~~Sophienstraße zw. Yorckstraße und Uhlandstraße~~
+- ➖ ~~Sophienstraße Wender Höhe Uhlandstraße~~
+- ➖ ~~Uhlandstraße Kreuzungsbereich Sophienstraße~~
+- ✏️ Uhlandstraße zw. Sophienstraße und Draisstraße — Ende: 2026-11-30 → 2026-12-04
+- ✏️ Franken- zw. Graf-Rhena- und Südendstraße — Ende: 2026-12-23 → 2027-03-31
+- ✏️ Kreuzungsbereich Hirsch- / Südendstraße Nordfahrbahn — Ende: 2026-12-08 → 2026-11-30
+
 ## 30.11.2026, 08:44 — 10 neu, 5 entfernt (gesamt 166)
 
 - ➕ **Parkstraße 30-68, Karl-Wilhelm-Straße 11-23 und 24-30**
