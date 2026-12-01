@@ -2,6 +2,29 @@
 
 Automatisch von der Daten-Action gepflegt. Neueste Änderung zuerst.
 
+## 01.12.2026, 16:37 — 4 neu, 15 entfernt, 1 geändert (gesamt 155)
+
+- ➕ **B10 Südtangente zw. Rheinbrücke und Schwarzwaldkreuz**
+- ➕ **Ostmarkstraße, Leutschauer Straße, Zipser Straße, Im Säuterich, Kremnitzer Straße**
+- ➕ **Parkstraße zw. Karl-Wilhem-Platz und Am Fasanengarten**
+- ➕ **Jean-Ritzert-Straße zw. Sepp-Heberger-Weg und Rittnertstraße**
+- ➖ ~~Bernhardusplatz, Adenauerring, Karl-Wilhelm-Straße, Bernhardtstraße~~
+- ➖ ~~Lachnerstraße, Durlacher Allee, Georg.Friedrich-Straße, Rintheimer Straße, Veilchen Straße, Humnmboldt Straße~~
+- ➖ ~~Essenweinstraße, Sternbergstraße,  Gerwigstraße, Veilchenstraße, Haizingerstraße~~
+- ➖ ~~An der Tagweide zw. Printzsraße und Am Ruschgraben~~
+- ➖ ~~Haltestellenumbau, Vollsperrung~~
+- ➖ ~~Glogauer Straße zw. Lauenburger Straße und Kösliner Straße~~
+- ➖ ~~Südendstraße zw. Brauerstraße und Boeckhstraße~~
+- ➖ ~~Vincentiusstraße zw. Südendstraße und Graf-Rhena-Straße~~
+- ➖ ~~Kreuzungsbereich Hirsch- / Südendstraße Nordfahrbahn~~
+- ➖ ~~Lammstraße zw. Am Schlossplatz und Zirkel~~
+- ➖ ~~Kaiserstraße zw. Kronenstraße und Adlerstraße~~
+- ➖ ~~Werderstraße zw. Marienstraße und Rüppurrer Straße~~
+- ➖ ~~Fritz-Haber-Weg~~
+- ➖ ~~Brücke über Pfinzentlastungskanal Friedrichstaler Allee~~
+- ➖ ~~Turmbergstraße zw. Posseltstraße und Wolfweg~~
+- ✏️ Gebietsausbau: Schehenweg, Rosmarinweg, Heideweg, Alter Postweg, Salbeiweg, Flughafenstraße, Weißdornweg, Am Wald, Klammweg — Ende: 2026-12-22 → 2027-07-31
+
 ## 30.11.2026, 22:07 — 3 neu, 3 entfernt, 3 geändert (gesamt 166)
 
 - ➕ **Pforzheimer Straße, Waldshuter Str., Trainstraße und Funkerstraße**
