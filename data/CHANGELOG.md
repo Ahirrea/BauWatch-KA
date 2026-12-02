@@ -2,6 +2,20 @@
 
 Automatisch von der Daten-Action gepflegt. Neueste Änderung zuerst.
 
+## 02.12.2026, 14:44 — 6 neu, 2 entfernt, 3 geändert (gesamt 159)
+
+- ➕ **Hermann-Billing-Straße zw. Ettlinger Straße u. Beiertheimer Allee (Zufahrt Landratsamt)**
+- ➕ **Brücke über die B10/ Südtangente zw. Eggensteiner Straße und An der Rennbahn**
+- ➕ **Grabener Allee zw. Kanalweg und Adenauerring**
+- ➕ **Tullastraße zw. Schückstraße und Striederstraße**
+- ➕ **Striederstraße zw. Tullastraße und Gustav-Specht-Straße**
+- ➕ **Durlacher Allee Brücke über die A5**
+- ➖ ~~Zähringerstraße 78~~
+- ➖ ~~Glogauer Straße zw. Liegnitzer Straße und Im Eichbäumle~~
+- ✏️ Gebietsausbau: Schehenweg, Rosmarinweg, Heideweg, Alter Postweg, Salbeiweg, Flughafenstraße, Weißdornweg, Am Wald, Klammweg — Ende: 2027-07-31 → 2027-06-30
+- ✏️ Badener Straße zw. Pfinztalstraße und Karl-Weyser-Straße — Ende: 2026-12-04 → 2026-12-18
+- ✏️ Belfortstraße zw. Reinhold-Frank-Straße und Leopoldstraße — Ende: 2026-12-07 → 2027-01-29
+
 ## 01.12.2026, 16:37 — 4 neu, 15 entfernt, 1 geändert (gesamt 155)
 
 - ➕ **B10 Südtangente zw. Rheinbrücke und Schwarzwaldkreuz**
