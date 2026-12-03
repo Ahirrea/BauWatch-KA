@@ -2,6 +2,27 @@
 
 Automatisch von der Daten-Action gepflegt. Neueste Änderung zuerst.
 
+## 03.12.2026, 18:59 — 5 neu, 8 entfernt, 5 geändert (gesamt 156)
+
+- ➕ **Essenweinstraße, Sternbergstraße,  Gerwigstraße, Veilchenstraße, Haizingerstraße**
+- ➕ **Honsellstraße zw. B36/ Starckstraße und Kurzheckweg**
+- ➕ **K9657/ Südtangente zw. AS 5 und AS 6**
+- ➕ **Hermann-Billing-Straße zw. Badenwerkstraße u.Ritterstraße**
+- ➕ **Fritz-Haber-Weg**
+- ➖ ~~B10 Südtangente zw. Rheinbrücke und Schwarzwaldkreuz~~
+- ➖ ~~Karl-Wilhelm-Platz/Haid-und-Neu-Str./Georg-Friedrich-Straße/Rudolfstr./Bernhardstr./Melanchtonstr./Essenweinstr./Sternbergstr.~~
+- ➖ ~~Honsellstraße zw. B36/ Starckstraße und Kurzheckweg~~
+- ➖ ~~Pfalzstraße zw. Kirschstraße und Kastenwörthstraße~~
+- ➖ ~~Grabener Allee zw. Kanalweg und Adenauerring~~
+- ➖ ~~Parkstraße zw. Karl-Wilhem-Platz und Am Fasanengarten~~
+- ➖ ~~Tullastraße zw. Schückstraße und Striederstraße~~
+- ➖ ~~Striederstraße zw. Tullastraße und Gustav-Specht-Straße~~
+- ✏️ Emmy-Noether-Straße zw. Ada-Lovelace-Straße und Wilhem-Schickard-Straße — Ende: 2026-12-02 → 2026-12-11
+- ✏️ Parkstraße 30-68, Karl-Wilhelm-Straße 11-23 und 24-30 — Beginn: 2026-11-29 → 2026-12-02; Ende: 2027-03-30 → 2027-02-27
+- ✏️ Hermann-Billing-Straße zw. Ettlinger Straße u. Beiertheimer Allee (Zufahrt Landratsamt) — Ende: 2026-12-09 → 2026-12-24
+- ✏️ Rheinhafenstraße Kreuzungsbereich Kirschstraße — sonstige Angaben aktualisiert
+- ✏️ Stephanienstraße zw. Karlstraße u. Leopoldstraße — Ende: 2027-01-10 → 2026-12-18
+
 ## 02.12.2026, 14:44 — 6 neu, 2 entfernt, 3 geändert (gesamt 159)
 
 - ➕ **Hermann-Billing-Straße zw. Ettlinger Straße u. Beiertheimer Allee (Zufahrt Landratsamt)**
