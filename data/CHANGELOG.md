@@ -2,6 +2,13 @@
 
 Automatisch von der Daten-Action gepflegt. Neueste Änderung zuerst.
 
+## 04.12.2026, 21:38 — 2 neu, 2 geändert (gesamt 160)
+
+- ➕ **Glogauer Straße, Königsberger Straße, Schweidnitzer Straße**
+- ➕ **Im Säuterich, Kremnitzer Straße, Hauerlandstraße, Preßburgerstraße Ostmarkstraße**
+- ✏️ Ostmarkstraße, Leutschauer Straße, Zipser Straße, Im Säuterich, Kremnitzer Straße — Sperrgrad: teil → gering
+- ✏️ Waldenburger Straße — Ende: 2026-12-04 → 2026-12-18
+
 ## 04.12.2026, 11:11 — 6 neu, 4 entfernt (gesamt 158)
 
 - ➕ **Östliche Rheinbrückenstraße zw Herweghstraße und Schulstraße**
