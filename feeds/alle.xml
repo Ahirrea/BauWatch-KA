@@ -6,9 +6,16 @@
   <link rel="self" type="application/atom+xml" href="https://ahirrea.github.io/BauWatch-KA/feeds/alle.xml"/>
   <link rel="alternate" type="text/html" href="https://ahirrea.github.io/BauWatch-KA/"/>
   <icon>https://ahirrea.github.io/BauWatch-KA/icons/icon-192.png</icon>
-  <updated>2026-12-03T17:59:21.083Z</updated>
+  <updated>2026-12-04T10:11:03.372Z</updated>
   <author><name>BauWatch-KA</name></author>
   <rights>Datensatz „Baustellen&quot;, Stadt Karlsruhe, Lizenz CC-BY 4.0</rights>
+  <entry>
+    <id>tag:ahirrea.github.io,2026:BauWatch-KA/changes/2026-12-04T10:11:03.372Z</id>
+    <title>04.12.2026, 11:11 — 6 neu, 4 entfernt</title>
+    <updated>2026-12-04T10:11:03.372Z</updated>
+    <link rel="alternate" type="text/html" href="https://ahirrea.github.io/BauWatch-KA/"/>
+    <content type="html">&lt;ul&gt;&lt;li&gt;➕ &lt;strong&gt;Östliche Rheinbrückenstraße zw Herweghstraße und Schulstraße&lt;/strong&gt; (Knielingen)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Sophienstraße zw. Yorckstraße und Uhlandstraße&lt;/strong&gt; (Weststadt)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Zirkel zw. Ritterstraße und Lammstraße und Lammstraße zw. Zirkel und Kaiserstraße&lt;/strong&gt; (Innenstadt-West)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Adlerstraße zw. Zähringerstraße u. Kaiserstraße&lt;/strong&gt; (Innenstadt-Ost)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Frühlingstraße zw. Wolfartsweierer Straße und Lohfeldstraße&lt;/strong&gt; (Oststadt)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Hirschberger Straße, Waldenburger Straße&lt;/strong&gt; (Waldstadt)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;K9657/ Südtangente zw. AS 5 und AS 6&lt;/s&gt; (Südweststadt)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Lammstraße zw. Ritterstraße u. Lammstraße&lt;/s&gt; (Innenstadt-West)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Herrenalber Str. Nähe Nr. 34&lt;/s&gt; (Rüppurr)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Jean-Ritzert-Straße zw. Sepp-Heberger-Weg und Rittnertstraße&lt;/s&gt; (Durlach)&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
   <entry>
     <id>tag:ahirrea.github.io,2026:BauWatch-KA/changes/2026-12-03T17:59:21.083Z</id>
     <title>03.12.2026, 18:59 — 5 neu, 8 entfernt, 4 geändert</title>
@@ -386,19 +393,5 @@
     <updated>2026-11-04T11:58:26.805Z</updated>
     <link rel="alternate" type="text/html" href="https://ahirrea.github.io/BauWatch-KA/"/>
     <content type="html">&lt;ul&gt;&lt;li&gt;➕ &lt;strong&gt;Südtangente zw. Schwarzwaldkreuz und A5&lt;/strong&gt; (Durlach)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Steinbügelstraße zw. Wettersteinstraße und Hörgelstraße&lt;/s&gt; (Wolfartsweier)&lt;/li&gt;&lt;li&gt;✏️ Scheffelstraße zw. Kaiserallee und Goethestraße (Weststadt) — Ende: 2026-11-28 → 2026-11-29&lt;/li&gt;&lt;/ul&gt;</content>
-  </entry>
-  <entry>
-    <id>tag:ahirrea.github.io,2026:BauWatch-KA/changes/2026-11-04T00:31:53.765Z</id>
-    <title>04.11.2026, 01:31 — 3 neu, 3 entfernt</title>
-    <updated>2026-11-04T00:31:53.765Z</updated>
-    <link rel="alternate" type="text/html" href="https://ahirrea.github.io/BauWatch-KA/"/>
-    <content type="html">&lt;ul&gt;&lt;li&gt;➕ &lt;strong&gt;Gartenstraße zw. Weinbrennerplatz und Steinhäuserstraße&lt;/strong&gt; (Südweststadt)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Gartenstraße zw. Jollystraße und Brauerstraße&lt;/strong&gt; (Südweststadt)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Brauerstraße zw. Putlitzstraße u. Kriegstraße&lt;/strong&gt; (Südweststadt)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;B10/ Kriegsstraße zw. Ritterstraße und Karlstor&lt;/s&gt; (Innenstadt-West)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Hermann-Billing-Straße zw. Beiertheimer Allee und Ettlinger Allee&lt;/s&gt; (Südweststadt)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Lußstraße zw. Lußsteige und Schlössleweg&lt;/s&gt; (Durlach)&lt;/li&gt;&lt;/ul&gt;</content>
-  </entry>
-  <entry>
-    <id>tag:ahirrea.github.io,2026:BauWatch-KA/changes/2026-11-03T19:22:44.827Z</id>
-    <title>03.11.2026, 20:22 — 2 neu, 1 entfernt, 2 geändert</title>
-    <updated>2026-11-03T19:22:44.827Z</updated>
-    <link rel="alternate" type="text/html" href="https://ahirrea.github.io/BauWatch-KA/"/>
-    <content type="html">&lt;ul&gt;&lt;li&gt;➕ &lt;strong&gt;Scheffelstraße zw. Kaiserallee und Goethestraße&lt;/strong&gt; (Weststadt)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Ringstraße an Einmündung zu Steinbügelstraße&lt;/strong&gt; (Wolfartsweier)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Scheffelstraße zw. Kaiserallee und Sophienstraße&lt;/s&gt; (Weststadt)&lt;/li&gt;&lt;li&gt;✏️ Emmy-Noether-Straße zw. Ada-Lovelace-Straße und Wilhem-Schickard-Straße (Rintheim) — Ende: 2027-11-20 → 2026-12-11&lt;/li&gt;&lt;li&gt;✏️ Scheffelstraße zw. Kaiserallee u. Sophienstraße (Weststadt) — Sperrgrad: gering → teil; Ende: 2026-12-31 → 2027-12-31&lt;/li&gt;&lt;/ul&gt;</content>
   </entry>
 </feed>

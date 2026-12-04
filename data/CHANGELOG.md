@@ -2,6 +2,19 @@
 
 Automatisch von der Daten-Action gepflegt. Neueste Änderung zuerst.
 
+## 04.12.2026, 11:11 — 6 neu, 4 entfernt (gesamt 158)
+
+- ➕ **Östliche Rheinbrückenstraße zw Herweghstraße und Schulstraße**
+- ➕ **Sophienstraße zw. Yorckstraße und Uhlandstraße**
+- ➕ **Zirkel zw. Ritterstraße und Lammstraße und Lammstraße zw. Zirkel und Kaiserstraße**
+- ➕ **Adlerstraße zw. Zähringerstraße u. Kaiserstraße**
+- ➕ **Frühlingstraße zw. Wolfartsweierer Straße und Lohfeldstraße**
+- ➕ **Hirschberger Straße, Waldenburger Straße**
+- ➖ ~~K9657/ Südtangente zw. AS 5 und AS 6~~
+- ➖ ~~Lammstraße zw. Ritterstraße u. Lammstraße~~
+- ➖ ~~Herrenalber Str. Nähe Nr. 34~~
+- ➖ ~~Jean-Ritzert-Straße zw. Sepp-Heberger-Weg und Rittnertstraße~~
+
 ## 03.12.2026, 18:59 — 5 neu, 8 entfernt, 5 geändert (gesamt 156)
 
 - ➕ **Essenweinstraße, Sternbergstraße,  Gerwigstraße, Veilchenstraße, Haizingerstraße**
