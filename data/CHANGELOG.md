@@ -2,6 +2,21 @@
 
 Automatisch von der Daten-Action gepflegt. Neueste Änderung zuerst.
 
+## 05.12.2026, 08:14 — 2 neu, 10 entfernt (gesamt 152)
+
+- ➕ **Schweidnitzer Straße**
+- ➕ **Pfinzstraße zw. Pforzheimer Straße und Durlacher Allee**
+- ➖ ~~Durlacher Allee/ Pfinztalstraße/ Pforzheimer Straße/ Ernst-Friedrich-Straße~~
+- ➖ ~~Uhlandstraße zw. Sophienstraße und Draisstraße~~
+- ➖ ~~Sophienstraße zw. Hirschstraße und Karlstraße~~
+- ➖ ~~Adlerstraße zw. Zähringerstraße u. Kaiserstraße~~
+- ➖ ~~Frühlingstraße zw. Wolfartsweierer Straße und Lohfeldstraße~~
+- ➖ ~~Geh- und Radweg entlang der VBK Gleistrasse zw. Schweidnitzerstraße bis Glogauer Straße~~
+- ➖ ~~Waldenburger Straße bis Ende Hirschberger Straße~~
+- ➖ ~~Verbindungsweg zw. Schweidnitzer Straße und Waldenburger Straße~~
+- ➖ ~~Hauckstraße zw. Gymnasiumstraße und Karl-Weysser-Straße~~
+- ➖ ~~Grötzinger Straße zw. Karl-Weysser-Straße und Gymnasiumstraße~~
+
 ## 04.12.2026, 21:38 — 2 neu, 2 geändert (gesamt 160)
 
 - ➕ **Glogauer Straße, Königsberger Straße, Schweidnitzer Straße**

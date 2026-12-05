@@ -6,9 +6,16 @@
   <link rel="self" type="application/atom+xml" href="https://ahirrea.github.io/BauWatch-KA/feeds/alle.xml"/>
   <link rel="alternate" type="text/html" href="https://ahirrea.github.io/BauWatch-KA/"/>
   <icon>https://ahirrea.github.io/BauWatch-KA/icons/icon-192.png</icon>
-  <updated>2026-12-04T20:38:05.911Z</updated>
+  <updated>2026-12-05T07:14:58.172Z</updated>
   <author><name>BauWatch-KA</name></author>
   <rights>Datensatz „Baustellen&quot;, Stadt Karlsruhe, Lizenz CC-BY 4.0</rights>
+  <entry>
+    <id>tag:ahirrea.github.io,2026:BauWatch-KA/changes/2026-12-05T07:14:58.172Z</id>
+    <title>05.12.2026, 08:14 — 2 neu, 10 entfernt</title>
+    <updated>2026-12-05T07:14:58.172Z</updated>
+    <link rel="alternate" type="text/html" href="https://ahirrea.github.io/BauWatch-KA/"/>
+    <content type="html">&lt;ul&gt;&lt;li&gt;➕ &lt;strong&gt;Schweidnitzer Straße&lt;/strong&gt; (Waldstadt)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Pfinzstraße zw. Pforzheimer Straße und Durlacher Allee&lt;/strong&gt; (Durlach)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Durlacher Allee/ Pfinztalstraße/ Pforzheimer Straße/ Ernst-Friedrich-Straße&lt;/s&gt; (Durlach)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Uhlandstraße zw. Sophienstraße und Draisstraße&lt;/s&gt; (Weststadt)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Sophienstraße zw. Hirschstraße und Karlstraße&lt;/s&gt; (Innenstadt-West)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Adlerstraße zw. Zähringerstraße u. Kaiserstraße&lt;/s&gt; (Innenstadt-Ost)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Frühlingstraße zw. Wolfartsweierer Straße und Lohfeldstraße&lt;/s&gt; (Oststadt)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Geh- und Radweg entlang der VBK Gleistrasse zw. Schweidnitzerstraße bis Glogauer Straße&lt;/s&gt; (Waldstadt)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Waldenburger Straße bis Ende Hirschberger Straße&lt;/s&gt; (Waldstadt)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Verbindungsweg zw. Schweidnitzer Straße und Waldenburger Straße&lt;/s&gt; (Waldstadt)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Hauckstraße zw. Gymnasiumstraße und Karl-Weysser-Straße&lt;/s&gt; (Durlach)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Grötzinger Straße zw. Karl-Weysser-Straße und Gymnasiumstraße&lt;/s&gt; (Durlach)&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
   <entry>
     <id>tag:ahirrea.github.io,2026:BauWatch-KA/changes/2026-12-04T20:38:05.911Z</id>
     <title>04.12.2026, 21:38 — 2 neu, 2 geändert</title>
@@ -379,12 +386,5 @@
     <updated>2026-11-05T12:05:40.713Z</updated>
     <link rel="alternate" type="text/html" href="https://ahirrea.github.io/BauWatch-KA/"/>
     <content type="html">&lt;ul&gt;&lt;li&gt;➕ &lt;strong&gt;Breslauer Straße, Schweidnitzer Straße&lt;/strong&gt; (Waldstadt)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Waldenburger Straße&lt;/strong&gt; (Waldstadt)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Luisenstraße zw. Rüppurrer Straße und Marienstraße&lt;/s&gt; (Südstadt)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Hirschberger Straße, Waldenburger Straße&lt;/s&gt; (Waldstadt)&lt;/li&gt;&lt;li&gt;✏️ Zirkel zw. Kreuzstraße und Waldhornstraße (Innenstadt-Ost) — Ende: 2026-12-31 → 2026-11-05&lt;/li&gt;&lt;li&gt;✏️ Geh- und Radweg entlang der VBK Gleistrasse zw. Schweidnitzerstraße bis Glogauer Straße (Waldstadt) — Ende: 2026-11-06 → 2026-11-05&lt;/li&gt;&lt;li&gt;✏️ B 10 Augustenburgstraße Tunnel Grötzingen (Grötzingen) — Ende: 2026-11-05 → 2026-11-06; Info geändert&lt;/li&gt;&lt;/ul&gt;</content>
-  </entry>
-  <entry>
-    <id>tag:ahirrea.github.io,2026:BauWatch-KA/changes/2026-11-05T00:48:49.344Z</id>
-    <title>05.11.2026, 01:48 — 10 neu, 2 entfernt</title>
-    <updated>2026-11-05T00:48:49.344Z</updated>
-    <link rel="alternate" type="text/html" href="https://ahirrea.github.io/BauWatch-KA/"/>
-    <content type="html">&lt;ul&gt;&lt;li&gt;➕ &lt;strong&gt;Im Weiherwald zw. Belchenstraße und Lohwiesenweg&lt;/strong&gt; (Weiherfeld-Dammerstock)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Bergbahnstraße Kreuzung Am Steinbruch&lt;/strong&gt; (Durlach)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Pfalzstraße zw. Langenackerstraße und Kastenwörtstraße&lt;/strong&gt; (Daxlanden)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Rheinstraße Gleisübergang Nuitstraße&lt;/strong&gt; (Mühlburg)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Yorckstraße zw. Sophienstraße und Yorckplatz&lt;/strong&gt; (Weststadt)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Weberstraße zw. Haydnplatz und Maximilianstraße&lt;/strong&gt; (Weststadt)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Reinhold-Frank-Straße zw. Belfortstraße und Mühlburger Tor&lt;/strong&gt; (Innenstadt-West)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Pfinztalstraße zw. Badener Straße u. Jägerstraße&lt;/strong&gt; (Durlach)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Badener Straße zw. Karl-Weysser-Straße und Pfinztalstraße&lt;/strong&gt; (Durlach)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Kastellstraße Kreuzung Bergbahnstraße&lt;/strong&gt; (Durlach)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Pfinztalstraße zw. Badener Straße u. Eichelgasse; Badener Straße zwischen Gymnasiumstraße und Pfintalstraße&lt;/s&gt; (Durlach)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Pfinztalstraße zw. Marstallstaße und Karlsburgstraße&lt;/s&gt; (Durlach)&lt;/li&gt;&lt;/ul&gt;</content>
   </entry>
 </feed>
