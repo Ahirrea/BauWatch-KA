@@ -2,6 +2,11 @@
 
 Automatisch von der Daten-Action gepflegt. Neueste Änderung zuerst.
 
+## 07.12.2026, 22:39 — 1 neu, 1 geändert (gesamt 160)
+
+- ➕ **Haid-und-Neu-Straße Höhe Haltestelle Sinzheimer Straße**
+- ✏️ Ellmendinger Straße im Einmündungsbereich zur Lissenstraße — Ende: 2026-12-08 → 2026-12-07
+
 ## 07.12.2026, 08:38 — 8 neu, 1 entfernt, 2 geändert (gesamt 159)
 
 - ➕ **Tiefentalstraße/ Rehbuckel zw. Straße des Roten Kreuzes und Zweibrücker Straße**
