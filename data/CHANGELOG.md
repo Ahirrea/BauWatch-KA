@@ -2,6 +2,20 @@
 
 Automatisch von der Daten-Action gepflegt. Neueste Änderung zuerst.
 
+## 07.12.2026, 08:38 — 8 neu, 1 entfernt, 2 geändert (gesamt 159)
+
+- ➕ **Tiefentalstraße/ Rehbuckel zw. Straße des Roten Kreuzes und Zweibrücker Straße**
+- ➕ **Rittnertstraße und Jean-Ritzert-Straße**
+- ➕ **Bahnhofsvorplatz**
+- ➕ **Cristofstraße zw. Ernst-Friedrich-Straße und Auer Straße**
+- ➕ **Bürgerstraße zw. Blumenstraße und Erbprinzenstraße**
+- ➕ **Wielandtstr. 25 - 29**
+- ➕ **Killisfeldstraße zw. Bleichstraße und Raiherwiesenstraße 15**
+- ➕ **Ernst-Friedrich-Straße zw. Steinmetzstraße und Bleichstraße**
+- ➖ ~~Pfinzstraße zw. Pforzheimer Straße und Durlacher Allee~~
+- ✏️ Klosterweg zw.Edelsheimstr. und Pastor-Felke-Str. — Info geändert
+- ✏️ Parkstraße 30-68, Karl-Wilhelm-Straße 11-23 und 24-30 — sonstige Angaben aktualisiert
+
 ## 05.12.2026, 08:14 — 2 neu, 10 entfernt (gesamt 152)
 
 - ➕ **Schweidnitzer Straße**

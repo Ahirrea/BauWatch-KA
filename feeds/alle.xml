@@ -6,9 +6,16 @@
   <link rel="self" type="application/atom+xml" href="https://ahirrea.github.io/BauWatch-KA/feeds/alle.xml"/>
   <link rel="alternate" type="text/html" href="https://ahirrea.github.io/BauWatch-KA/"/>
   <icon>https://ahirrea.github.io/BauWatch-KA/icons/icon-192.png</icon>
-  <updated>2026-12-05T07:14:58.172Z</updated>
+  <updated>2026-12-07T07:38:41.518Z</updated>
   <author><name>BauWatch-KA</name></author>
   <rights>Datensatz „Baustellen&quot;, Stadt Karlsruhe, Lizenz CC-BY 4.0</rights>
+  <entry>
+    <id>tag:ahirrea.github.io,2026:BauWatch-KA/changes/2026-12-07T07:38:41.518Z</id>
+    <title>07.12.2026, 08:38 — 8 neu, 1 entfernt, 1 geändert</title>
+    <updated>2026-12-07T07:38:41.518Z</updated>
+    <link rel="alternate" type="text/html" href="https://ahirrea.github.io/BauWatch-KA/"/>
+    <content type="html">&lt;ul&gt;&lt;li&gt;➕ &lt;strong&gt;Tiefentalstraße/ Rehbuckel zw. Straße des Roten Kreuzes und Zweibrücker Straße&lt;/strong&gt; (Durlach)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Rittnertstraße und Jean-Ritzert-Straße&lt;/strong&gt; (Durlach)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Bahnhofsvorplatz&lt;/strong&gt; (Südweststadt)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Cristofstraße zw. Ernst-Friedrich-Straße und Auer Straße&lt;/strong&gt; (Durlach)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Bürgerstraße zw. Blumenstraße und Erbprinzenstraße&lt;/strong&gt; (Innenstadt-West)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Wielandtstr. 25 - 29&lt;/strong&gt; (Südstadt)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Killisfeldstraße zw. Bleichstraße und Raiherwiesenstraße 15&lt;/strong&gt; (Durlach)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Ernst-Friedrich-Straße zw. Steinmetzstraße und Bleichstraße&lt;/strong&gt; (Durlach)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Pfinzstraße zw. Pforzheimer Straße und Durlacher Allee&lt;/s&gt; (Durlach)&lt;/li&gt;&lt;li&gt;✏️ Klosterweg zw.Edelsheimstr. und Pastor-Felke-Str. (Oststadt) — Info geändert&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
   <entry>
     <id>tag:ahirrea.github.io,2026:BauWatch-KA/changes/2026-12-05T07:14:58.172Z</id>
     <title>05.12.2026, 08:14 — 2 neu, 10 entfernt</title>
@@ -351,40 +358,5 @@
     <updated>2026-11-08T05:41:13.686Z</updated>
     <link rel="alternate" type="text/html" href="https://ahirrea.github.io/BauWatch-KA/"/>
     <content type="html">&lt;ul&gt;&lt;li&gt;➕ &lt;strong&gt;Herdweg zw. K9659/ Gewerbegebiet Auf der Breit und Alte Weingartener Straße&lt;/strong&gt; (Durlach)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Bahnübergang am Viehweg&lt;/strong&gt; (Grötzingen)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;B36/ Neureuter Straße  zw. Sudetenstraße und L605&lt;/s&gt; (Neureut)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Gartenstraße zwischen Steinhäuserstraße und Weinbrennerplatz/Kriegstraße&lt;/s&gt; (Südweststadt)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Gartenstraße zw. Steinhäuserstraße u. Weinbrennerplatz&lt;/s&gt; (Südweststadt)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Lessingstraße zw. Sophienstraße und Kaiserallee&lt;/s&gt; (Weststadt)&lt;/li&gt;&lt;/ul&gt;</content>
-  </entry>
-  <entry>
-    <id>tag:ahirrea.github.io,2026:BauWatch-KA/changes/2026-11-07T05:39:04.797Z</id>
-    <title>07.11.2026, 06:39 — 12 entfernt</title>
-    <updated>2026-11-07T05:39:04.797Z</updated>
-    <link rel="alternate" type="text/html" href="https://ahirrea.github.io/BauWatch-KA/"/>
-    <content type="html">&lt;ul&gt;&lt;li&gt;➖ &lt;s&gt;Rintheimer Querallee und Büchiger Allee&lt;/s&gt; (Waldstadt)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Rheinstraße Gleisübergang Nuitstraße&lt;/s&gt; (Mühlburg)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Yorckstraße zw. Wichernstraße u. Yorckplatz&lt;/s&gt; (Weststadt)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Maximilianstraße zw. Stabelstraße und Weberstraße&lt;/s&gt; (Weststadt)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Stabelstraße zw. Moltkestraße und Hildapromenade&lt;/s&gt; (Weststadt)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Waldstraße zw. Ludwigsplatz und Bürgerstraße&lt;/s&gt; (Innenstadt-West)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Nikolausstraße zw. Allmendstraße und Lützowstraße&lt;/s&gt; (Rüppurr)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Kaiserstraße zw. Kronenstraße und Adlerstraße&lt;/s&gt; (Innenstadt-Ost)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;L 604 zw. Waldstadt/Theodor-Heuss-Allee und Eggenstein Höhe B 36&lt;/s&gt; (Waldstadt)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Haid- u.-Neu-Straße zw. Hirtenweg und Am Sportpark&lt;/s&gt; (Rintheim)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Badener Straße zw. Karl-Weysser-Straße und Pfinztalstraße&lt;/s&gt; (Durlach)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;B 10 Augustenburgstraße Tunnel Grötzingen&lt;/s&gt; (Grötzingen)&lt;/li&gt;&lt;/ul&gt;</content>
-  </entry>
-  <entry>
-    <id>tag:ahirrea.github.io,2026:BauWatch-KA/changes/2026-11-06T15:50:10.816Z</id>
-    <title>06.11.2026, 16:50 — 4 neu, 1 entfernt, 4 geändert</title>
-    <updated>2026-11-06T15:50:10.816Z</updated>
-    <link rel="alternate" type="text/html" href="https://ahirrea.github.io/BauWatch-KA/"/>
-    <content type="html">&lt;ul&gt;&lt;li&gt;➕ &lt;strong&gt;B36/ Neureuter Straße  zw. Sudetenstraße und L605&lt;/strong&gt; (Neureut)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Rintheimer Querallee und Büchiger Allee&lt;/strong&gt; (Waldstadt)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Eisenlohrstraße zw. Kriegsstraße und Gustav-Heller-Platz&lt;/strong&gt; (Weststadt)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Haid- u.-Neu-Straße zw. Hirtenweg und Am Sportpark&lt;/strong&gt; (Rintheim)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Rintheimer Querallee und Büchiger Allee&lt;/s&gt; (Waldstadt)&lt;/li&gt;&lt;li&gt;✏️ Hardtstraße zw. Lameystraße und Am Entenfang (Mühlburg) — Ende: 2026-11-20 → 2026-12-09; Info geändert&lt;/li&gt;&lt;li&gt;✏️ Yorckstraße zw. Sophienstraße und Yorckplatz (Weststadt) — Ende: 2026-11-06 → 2026-11-09&lt;/li&gt;&lt;li&gt;✏️ Vorarlberger Straße (Durlach) — Ende: 2026-11-07 → 2026-11-14&lt;/li&gt;&lt;li&gt;✏️ Wasgaustraße zw. Tiroler Straße und Memeler Straße (Durlach) — Ende: 2026-11-07 → 2026-11-14&lt;/li&gt;&lt;/ul&gt;</content>
-  </entry>
-  <entry>
-    <id>tag:ahirrea.github.io,2026:BauWatch-KA/changes/2026-11-06T06:09:51.064Z</id>
-    <title>06.11.2026, 07:09 — 4 neu, 8 entfernt</title>
-    <updated>2026-11-06T06:09:51.064Z</updated>
-    <link rel="alternate" type="text/html" href="https://ahirrea.github.io/BauWatch-KA/"/>
-    <content type="html">&lt;ul&gt;&lt;li&gt;➕ &lt;strong&gt;Rheinstraße Gleisübergang Nuitstraße&lt;/strong&gt; (Mühlburg)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Maximilianstraße zw. Stabelstraße und Weberstraße&lt;/strong&gt; (Weststadt)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;L 604 zw. Waldstadt/Theodor-Heuss-Allee und Eggenstein Höhe B 36&lt;/strong&gt; (Waldstadt)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Glogauer Straße und Im Eichbäumle&lt;/strong&gt; (Waldstadt)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Im Weiherwald zw. Belchenstraße und Lohwiesenweg&lt;/s&gt; (Weiherfeld-Dammerstock)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Ebertstraße zw. Albtalbahnhof und Ebertstraße&lt;/s&gt; (Südweststadt)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Südtangente zw. Schwarzwaldkreuz und A5&lt;/s&gt; (Durlach)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Zirkel zw. Kreuzstraße und Waldhornstraße&lt;/s&gt; (Innenstadt-Ost)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Pfalzstraße zw. Langenackerstraße und Kastenwörtstraße&lt;/s&gt; (Daxlanden)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Rheinstraße Gleisübergang Nuitstraße&lt;/s&gt; (Mühlburg)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Reinhold-Frank-Straße zw. Belfortstraße und Mühlburger Tor&lt;/s&gt; (Innenstadt-West)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Geh- und Radweg entlang der VBK Gleistrasse zw. Schweidnitzerstraße bis Glogauer Straße&lt;/s&gt; (Waldstadt)&lt;/li&gt;&lt;/ul&gt;</content>
-  </entry>
-  <entry>
-    <id>tag:ahirrea.github.io,2026:BauWatch-KA/changes/2026-11-05T21:52:37.825Z</id>
-    <title>05.11.2026, 22:52 — 3 neu, 2 entfernt, 1 geändert</title>
-    <updated>2026-11-05T21:52:37.825Z</updated>
-    <link rel="alternate" type="text/html" href="https://ahirrea.github.io/BauWatch-KA/"/>
-    <content type="html">&lt;ul&gt;&lt;li&gt;➕ &lt;strong&gt;Rintheimer Querallee und Büchiger Allee&lt;/strong&gt; (Waldstadt)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Uhlandstraße zw. Goethestraße und Sophienstraße&lt;/strong&gt; (Weststadt)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Steinkreuzstraße zw. Ringstraße und Hohenbergstraße&lt;/strong&gt; (Wolfartsweier)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Sophienstraße zw. Yorckstraße und Uhlandstraße&lt;/s&gt; (Weststadt)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Uhlandstraße zw. Sophienstraße und Draisstraße&lt;/s&gt; (Weststadt)&lt;/li&gt;&lt;li&gt;✏️ Bonner Straße zw. Siemensallee und Karlsruher Straße (Nordweststadt) — Ende: 2027-03-13 → 2026-12-12; Bezeichnung geändert&lt;/li&gt;&lt;/ul&gt;</content>
-  </entry>
-  <entry>
-    <id>tag:ahirrea.github.io,2026:BauWatch-KA/changes/2026-11-05T12:05:40.713Z</id>
-    <title>05.11.2026, 13:05 — 2 neu, 2 entfernt, 3 geändert</title>
-    <updated>2026-11-05T12:05:40.713Z</updated>
-    <link rel="alternate" type="text/html" href="https://ahirrea.github.io/BauWatch-KA/"/>
-    <content type="html">&lt;ul&gt;&lt;li&gt;➕ &lt;strong&gt;Breslauer Straße, Schweidnitzer Straße&lt;/strong&gt; (Waldstadt)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Waldenburger Straße&lt;/strong&gt; (Waldstadt)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Luisenstraße zw. Rüppurrer Straße und Marienstraße&lt;/s&gt; (Südstadt)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Hirschberger Straße, Waldenburger Straße&lt;/s&gt; (Waldstadt)&lt;/li&gt;&lt;li&gt;✏️ Zirkel zw. Kreuzstraße und Waldhornstraße (Innenstadt-Ost) — Ende: 2026-12-31 → 2026-11-05&lt;/li&gt;&lt;li&gt;✏️ Geh- und Radweg entlang der VBK Gleistrasse zw. Schweidnitzerstraße bis Glogauer Straße (Waldstadt) — Ende: 2026-11-06 → 2026-11-05&lt;/li&gt;&lt;li&gt;✏️ B 10 Augustenburgstraße Tunnel Grötzingen (Grötzingen) — Ende: 2026-11-05 → 2026-11-06; Info geändert&lt;/li&gt;&lt;/ul&gt;</content>
   </entry>
 </feed>
