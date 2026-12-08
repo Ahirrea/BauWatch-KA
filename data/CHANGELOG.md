@@ -2,6 +2,12 @@
 
 Automatisch von der Daten-Action gepflegt. Neueste Änderung zuerst.
 
+## 09.12.2026, 00:26 — 2 entfernt, 1 geändert (gesamt 161)
+
+- ➖ ~~Bahnhofsvorplatz~~
+- ➖ ~~Eisenlohrstraße zw. Kriegsstraße und Gustav-Heller-Platz~~
+- ✏️ Albert-Schweitzer-Straße zw. Gustav-Heinemann-Allee und Bertha-von-Stuttner-Straße — Ende: 2026-12-14 → 2027-01-30
+
 ## 08.12.2026, 11:40 — 5 neu, 2 entfernt, 1 geändert (gesamt 163)
 
 - ➕ **Eisenlohrstraße zw. Kriegsstraße und Bunsenstraße**
