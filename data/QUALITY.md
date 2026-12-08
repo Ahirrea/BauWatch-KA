@@ -1,11 +1,11 @@
 # Datenqualitäts-Report
 
-_Automatisch beim Daten-Build erzeugt. Stand: 07.12.2026, 22:39._
+_Automatisch beim Daten-Build erzeugt. Stand: 08.12.2026, 11:40._
 
 ## Pipeline
-- Rohdaten: **851** Features
-- nach Gemeinde-Filter (Karlsruhe): **426**
-- nach Deduplizierung (Vorgangsnummer): **160** Vorgänge
+- Rohdaten: **859** Features
+- nach Gemeinde-Filter (Karlsruhe): **434**
+- nach Deduplizierung (Vorgangsnummer): **163** Vorgänge
 - ohne verwertbare Geometrie übersprungen: **0**
 
 ## Leere Pflichtfelder
@@ -30,9 +30,9 @@ _Automatisch beim Daten-Build erzeugt. Stand: 07.12.2026, 22:39._
 - **unbekannte art-Kategorien:** keine (alle als Klartext erkannt)
 
 - **erkannte Sperrung-Werte → Ampel:**
-  - „mit Verkehrsbehinderung" (100×) → teil
-  - „mit Vollsperrung" (35×) → voll
-  - „mit Sperrung in eine Fahrtrichtung" (13×) → teil
+  - „mit Verkehrsbehinderung" (102×) → teil
+  - „mit Vollsperrung" (34×) → voll
+  - „mit Sperrung in eine Fahrtrichtung" (15×) → teil
   - „keine Verkehrsbehinderung" (12×) → gering
 
 ## Geometrie & Identität
@@ -40,6 +40,6 @@ _Automatisch beim Daten-Build erzeugt. Stand: 07.12.2026, 22:39._
 
 - **Vorgänge ohne Vorgangsnummer (Dedup-Fallback):** keine
 
-- **Vorgänge mit Fläche (properties.area):** 160 von 160
+- **Vorgänge mit Fläche (properties.area):** 163 von 163
 
 - **Vorgänge ohne Fläche (nur Punkt-Geometrie):** keine

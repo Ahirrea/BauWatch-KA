@@ -2,6 +2,17 @@
 
 Automatisch von der Daten-Action gepflegt. Neueste Änderung zuerst.
 
+## 08.12.2026, 11:40 — 5 neu, 2 entfernt, 1 geändert (gesamt 163)
+
+- ➕ **Eisenlohrstraße zw. Kriegsstraße und Bunsenstraße**
+- ➕ **Eisenlohrstraße zw. Kriegsstraße und Gustav-Heller-Platz**
+- ➕ **Südendstraße zw. Brauerstraße und Lorenzstraße**
+- ➕ **Zähringerstraße 78**
+- ➕ **Lissenstraße zw. Zufahrt Getränkemarkt u. Killisfeldstraße Anliegerfahrbahn**
+- ➖ ~~Wielandtstr. 25 - 29~~
+- ➖ ~~Ellmendinger Straße im Einmündungsbereich zur Lissenstraße~~
+- ✏️ Hardtstraße zw. Lameystraße und Am Entenfang — Ende: 2026-12-11 → 2026-12-09
+
 ## 07.12.2026, 22:39 — 1 neu, 1 geändert (gesamt 160)
 
 - ➕ **Haid-und-Neu-Straße Höhe Haltestelle Sinzheimer Straße**
