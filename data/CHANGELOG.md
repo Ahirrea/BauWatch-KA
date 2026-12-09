@@ -2,6 +2,13 @@
 
 Automatisch von der Daten-Action gepflegt. Neueste Änderung zuerst.
 
+## 09.12.2026, 11:54 — 1 neu, 1 entfernt, 2 geändert (gesamt 161)
+
+- ➕ **Ostmarkstraße, Grazer Straße, Tiroler Straße**
+- ➖ ~~Südendstraße zw. Brauerstraße und Lorenzstraße~~
+- ✏️ Honsellstraße zw. B36/ Starckstraße und Kurzheckweg — Ende: 2026-12-09 → 2026-12-12; Info geändert
+- ✏️ Verbindungsbrücke zw. B 36 von Eggenstein kommend Richtung Linkenheimer Landstraße — Ende: 2026-12-15 → 2026-12-18
+
 ## 09.12.2026, 00:26 — 2 entfernt, 1 geändert (gesamt 161)
 
 - ➖ ~~Bahnhofsvorplatz~~
