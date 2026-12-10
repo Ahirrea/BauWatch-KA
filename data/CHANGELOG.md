@@ -2,6 +2,17 @@
 
 Automatisch von der Daten-Action gepflegt. Neueste Änderung zuerst.
 
+## 10.12.2026, 03:46 — 4 neu, 4 entfernt (gesamt 161)
+
+- ➕ **Wörthsraße zw. Bismarckstraße und Moltkestraße**
+- ➕ **Elfmorgenbruchstraße zw. Am Großmarkt und XXXLutz**
+- ➕ **Bergbahnstraße zw. Turmbergstraße und Kastellstraße**
+- ➕ **Gustav-Hofmann-Str. 19b-23**
+- ➖ ~~Hardtstraße zw. Lameystraße und Am Entenfang~~
+- ➖ ~~Herrenstraße zw. Zirkel und Kaiserstraße~~
+- ➖ ~~Fasanenstraße zw. Kaiserstraße und Fasanenplatz~~
+- ➖ ~~Turmbergstraße zw. Am Burgweg und Kastellstraße~~
+
 ## 09.12.2026, 11:54 — 1 neu, 1 entfernt, 2 geändert (gesamt 161)
 
 - ➕ **Ostmarkstraße, Grazer Straße, Tiroler Straße**
