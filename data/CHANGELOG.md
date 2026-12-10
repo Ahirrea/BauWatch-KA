@@ -2,6 +2,13 @@
 
 Automatisch von der Daten-Action gepflegt. Neueste Änderung zuerst.
 
+## 10.12.2026, 20:26 — 3 entfernt, 1 geändert (gesamt 158)
+
+- ➖ ~~Brücke über die B10/ Südtangente zw. Eggensteiner Straße und An der Rennbahn~~
+- ➖ ~~Wörthsraße zw. Bismarckstraße und Moltkestraße~~
+- ➖ ~~Durlacher Allee Brücke über die A5~~
+- ✏️ Östliche Rheinbrückenstraße zw Herweghstraße und Schulstraße — Ende: 2026-12-11 → 2026-12-15
+
 ## 10.12.2026, 03:46 — 4 neu, 4 entfernt (gesamt 161)
 
 - ➕ **Wörthsraße zw. Bismarckstraße und Moltkestraße**
