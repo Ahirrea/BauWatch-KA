@@ -2,6 +2,14 @@
 
 Automatisch von der Daten-Action gepflegt. Neueste Änderung zuerst.
 
+## 11.12.2026, 11:04 — 2 neu, 3 entfernt (gesamt 157)
+
+- ➕ **Geh- und Radwegverbingung zw. Weiherfeldstraße und Schwarzwaldstraße**
+- ➕ **Isoldestraße zw. Stösserstraße und Niebelungenstraße**
+- ➖ ~~Essenweinstraße zw. Sternbergstraße und Humboldtstraße~~
+- ➖ ~~Elfmorgenbruchstraße zw. Am Großmarkt und XXXLutz~~
+- ➖ ~~Gustav-Hofmann-Str. 19b-23~~
+
 ## 10.12.2026, 20:26 — 3 entfernt, 1 geändert (gesamt 158)
 
 - ➖ ~~Brücke über die B10/ Südtangente zw. Eggensteiner Straße und An der Rennbahn~~
