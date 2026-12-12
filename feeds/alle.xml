@@ -6,9 +6,16 @@
   <link rel="self" type="application/atom+xml" href="https://ahirrea.github.io/BauWatch-KA/feeds/alle.xml"/>
   <link rel="alternate" type="text/html" href="https://ahirrea.github.io/BauWatch-KA/"/>
   <icon>https://ahirrea.github.io/BauWatch-KA/icons/icon-192.png</icon>
-  <updated>2026-12-11T10:04:19.663Z</updated>
+  <updated>2026-12-12T05:41:19.007Z</updated>
   <author><name>BauWatch-KA</name></author>
   <rights>Datensatz „Baustellen&quot;, Stadt Karlsruhe, Lizenz CC-BY 4.0</rights>
+  <entry>
+    <id>tag:ahirrea.github.io,2026:BauWatch-KA/changes/2026-12-12T05:41:19.007Z</id>
+    <title>12.12.2026, 06:41 — 1 neu, 4 entfernt</title>
+    <updated>2026-12-12T05:41:19.007Z</updated>
+    <link rel="alternate" type="text/html" href="https://ahirrea.github.io/BauWatch-KA/"/>
+    <content type="html">&lt;ul&gt;&lt;li&gt;➕ &lt;strong&gt;Rintheim Gebietsausbau Freileitungsumbau&lt;/strong&gt; (Rintheim)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Emmy-Noether-Straße zw. Ada-Lovelace-Straße und Wilhem-Schickard-Straße&lt;/s&gt; (Rintheim)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Tiefentalstraße/ Rehbuckel zw. Straße des Roten Kreuzes und Zweibrücker Straße&lt;/s&gt; (Durlach)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Rheinhafenstraße Kreuzungsbereich Kirschstraße&lt;/s&gt; (Daxlanden)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Kreuzungspunkte im Stadtgebiet, Arbeiten an den Verkehrsleitsystemen&lt;/s&gt; (Beiertheim-Bulach)&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
   <entry>
     <id>tag:ahirrea.github.io,2026:BauWatch-KA/changes/2026-12-11T10:04:19.663Z</id>
     <title>11.12.2026, 11:04 — 2 neu, 3 entfernt</title>
@@ -344,19 +351,5 @@
     <updated>2026-11-12T06:52:56.128Z</updated>
     <link rel="alternate" type="text/html" href="https://ahirrea.github.io/BauWatch-KA/"/>
     <content type="html">&lt;ul&gt;&lt;li&gt;➕ &lt;strong&gt;Holländerstraße zw. Hinter der Kirche und Valentinstraße&lt;/strong&gt; (Daxlanden)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Kreuzungspunkte im Stadtgebiet, Arbeiten an den Verkehrsleitsystemen&lt;/strong&gt; (Beiertheim-Bulach)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Veilchenstraße zw. Gerwigstraße und Durlacher Allee&lt;/strong&gt; (Oststadt)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Hirschstraße zw. Amalienstraße und Kaiserstraße&lt;/s&gt; (Innenstadt-West)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Hirschstraße zw. Amalienstraße und Kaiserstraße&lt;/s&gt; (Innenstadt-West)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Ritterstraße zw. Zirkel und Kaiserstraße&lt;/s&gt; (Innenstadt-West)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Wielandtstraße zw. Rüppurrer Straße und Elisabeth-Großwendt-Straße&lt;/s&gt; (Südstadt)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Herdweg zw. K9659/ Gewerbegebiet Auf der Breit und Alte Weingartener Straße&lt;/s&gt; (Durlach)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Bahnübergang am Viehweg&lt;/s&gt; (Grötzingen)&lt;/li&gt;&lt;/ul&gt;</content>
-  </entry>
-  <entry>
-    <id>tag:ahirrea.github.io,2026:BauWatch-KA/changes/2026-11-11T22:38:03.875Z</id>
-    <title>11.11.2026, 23:38 — 1 entfernt</title>
-    <updated>2026-11-11T22:38:03.875Z</updated>
-    <link rel="alternate" type="text/html" href="https://ahirrea.github.io/BauWatch-KA/"/>
-    <content type="html">&lt;ul&gt;&lt;li&gt;➖ &lt;s&gt;Badener Straße zw. Karl-Weysser-Straße und Pfinztalstraße&lt;/s&gt; (Durlach)&lt;/li&gt;&lt;/ul&gt;</content>
-  </entry>
-  <entry>
-    <id>tag:ahirrea.github.io,2026:BauWatch-KA/changes/2026-11-11T16:00:02.057Z</id>
-    <title>11.11.2026, 17:00 — 2 neu, 2 entfernt, 2 geändert</title>
-    <updated>2026-11-11T16:00:02.057Z</updated>
-    <link rel="alternate" type="text/html" href="https://ahirrea.github.io/BauWatch-KA/"/>
-    <content type="html">&lt;ul&gt;&lt;li&gt;➕ &lt;strong&gt;Vorbergstraße zw. Hohenbergstraße/Quellenstraße und Ringstraße&lt;/strong&gt; (Wolfartsweier)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Badener Straße zw. Karl-Weysser-Straße und Pfinztalstraße&lt;/strong&gt; (Durlach)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;B10 Südtangente zwischen AS9 und AS10&lt;/s&gt; (Knielingen)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Eisenlohrstraße zw. Kriegsstraße und Gustav-Heller-Platz&lt;/s&gt; (Weststadt)&lt;/li&gt;&lt;li&gt;✏️ Reinhold-Frank-Straße zwischen Belfortstraße und Kaiserallee (Innenstadt-West) — Ende: 2026-12-04 → 2026-12-11&lt;/li&gt;&lt;li&gt;✏️ Rheinhafenstraße Kreuzungsbereich Kirschstraße (Daxlanden) — Ende: 2026-11-11 → 2026-12-11&lt;/li&gt;&lt;/ul&gt;</content>
   </entry>
 </feed>

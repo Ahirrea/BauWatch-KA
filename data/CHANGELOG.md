@@ -2,6 +2,14 @@
 
 Automatisch von der Daten-Action gepflegt. Neueste Änderung zuerst.
 
+## 12.12.2026, 06:41 — 1 neu, 4 entfernt (gesamt 154)
+
+- ➕ **Rintheim Gebietsausbau Freileitungsumbau**
+- ➖ ~~Emmy-Noether-Straße zw. Ada-Lovelace-Straße und Wilhem-Schickard-Straße~~
+- ➖ ~~Tiefentalstraße/ Rehbuckel zw. Straße des Roten Kreuzes und Zweibrücker Straße~~
+- ➖ ~~Rheinhafenstraße Kreuzungsbereich Kirschstraße~~
+- ➖ ~~Kreuzungspunkte im Stadtgebiet, Arbeiten an den Verkehrsleitsystemen~~
+
 ## 11.12.2026, 11:04 — 2 neu, 3 entfernt (gesamt 157)
 
 - ➕ **Geh- und Radwegverbingung zw. Weiherfeldstraße und Schwarzwaldstraße**
