@@ -6,9 +6,16 @@
   <link rel="self" type="application/atom+xml" href="https://ahirrea.github.io/BauWatch-KA/feeds/alle.xml"/>
   <link rel="alternate" type="text/html" href="https://ahirrea.github.io/BauWatch-KA/"/>
   <icon>https://ahirrea.github.io/BauWatch-KA/icons/icon-192.png</icon>
-  <updated>2026-12-12T05:41:19.007Z</updated>
+  <updated>2026-12-12T23:55:17.373Z</updated>
   <author><name>BauWatch-KA</name></author>
   <rights>Datensatz „Baustellen&quot;, Stadt Karlsruhe, Lizenz CC-BY 4.0</rights>
+  <entry>
+    <id>tag:ahirrea.github.io,2026:BauWatch-KA/changes/2026-12-12T23:55:17.373Z</id>
+    <title>13.12.2026, 00:55 — 5 entfernt</title>
+    <updated>2026-12-12T23:55:17.373Z</updated>
+    <link rel="alternate" type="text/html" href="https://ahirrea.github.io/BauWatch-KA/"/>
+    <content type="html">&lt;ul&gt;&lt;li&gt;➖ &lt;s&gt;Honsellstraße zw. B36/ Starckstraße und Kurzheckweg&lt;/s&gt; (Mühlburg)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Bonner Straße zw. Siemensallee und Karlsruher Straße&lt;/s&gt; (Nordweststadt)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Isoldestraße zw. Stösserstraße und Niebelungenstraße&lt;/s&gt; (Mühlburg)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Akademiestraße zw. Hans-Thoma-Straße und Karlstraße&lt;/s&gt; (Innenstadt-West)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Drosselsangweg 1 bis Rintheimer Hauptstraße&lt;/s&gt; (Rintheim)&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
   <entry>
     <id>tag:ahirrea.github.io,2026:BauWatch-KA/changes/2026-12-12T05:41:19.007Z</id>
     <title>12.12.2026, 06:41 — 1 neu, 4 entfernt</title>
@@ -337,19 +344,5 @@
     <updated>2026-11-13T00:58:48.675Z</updated>
     <link rel="alternate" type="text/html" href="https://ahirrea.github.io/BauWatch-KA/"/>
     <content type="html">&lt;ul&gt;&lt;li&gt;➖ &lt;s&gt;Holländerstraße zw. Hinter der Kirche und Valentinstraße&lt;/s&gt; (Daxlanden)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Veilchenstraße zw. Gerwigstraße und Durlacher Allee&lt;/s&gt; (Oststadt)&lt;/li&gt;&lt;/ul&gt;</content>
-  </entry>
-  <entry>
-    <id>tag:ahirrea.github.io,2026:BauWatch-KA/changes/2026-11-12T16:43:55.002Z</id>
-    <title>12.11.2026, 17:43 — 2 neu, 4 entfernt, 5 geändert</title>
-    <updated>2026-11-12T16:43:55.002Z</updated>
-    <link rel="alternate" type="text/html" href="https://ahirrea.github.io/BauWatch-KA/"/>
-    <content type="html">&lt;ul&gt;&lt;li&gt;➕ &lt;strong&gt;Gartenstraße zw. Brauerstraße und Einmündung Jollystraße&lt;/strong&gt; (Südweststadt)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Pfinztalstraße zw. Marstallstaße und Karlsburgstraße&lt;/strong&gt; (Durlach)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Gartenstraße zw. Lessingstraße und Brauerstraße&lt;/s&gt; (Südweststadt)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Gartenstraße zw. Jollystraße und Brauerstraße&lt;/s&gt; (Südweststadt)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Baumeisterstraße zw. Finterstraße und Ettinger Straße&lt;/s&gt; (Südstadt)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;L623/ Am Wetterbach zw. Zur Ziegelhütte und Bachstraße&lt;/s&gt; (Grünwettersbach)&lt;/li&gt;&lt;li&gt;✏️ Emmy-Noether-Straße zw. Ada-Lovelace-Straße und Wilhem-Schickard-Straße (Rintheim) — Sperrgrad: gering → teil; Ende: 2026-12-11 → 2026-12-02&lt;/li&gt;&lt;li&gt;✏️ Kriegsstraße zw. Leopoldstraße u. Lessingstraße, Reinhold-Frank-Straße zwischen Kriegstraße u. Viktoriastraße (Weststadt) — Ende: 2027-03-07 → 2027-03-28&lt;/li&gt;&lt;li&gt;✏️ Pfinztalstraße zw. Badener Straße u. Jägerstraße, Badener Straße zw. Karl-Weysser-Straße und Pfinztalstraße (Durlach) — Bezeichnung geändert; Info geändert&lt;/li&gt;&lt;li&gt;✏️ Sophienstraße Kreuzung Reinhold-Frank-Straße (Weststadt) — Ende: 2027-07-04 → 2027-08-08&lt;/li&gt;&lt;li&gt;✏️ Baumeisterstraße zw. Finterstraße und Ettinger Straße (Südstadt) — Ende: 2026-11-15 → 2026-12-13&lt;/li&gt;&lt;/ul&gt;</content>
-  </entry>
-  <entry>
-    <id>tag:ahirrea.github.io,2026:BauWatch-KA/changes/2026-11-12T06:52:56.128Z</id>
-    <title>12.11.2026, 07:52 — 3 neu, 6 entfernt</title>
-    <updated>2026-11-12T06:52:56.128Z</updated>
-    <link rel="alternate" type="text/html" href="https://ahirrea.github.io/BauWatch-KA/"/>
-    <content type="html">&lt;ul&gt;&lt;li&gt;➕ &lt;strong&gt;Holländerstraße zw. Hinter der Kirche und Valentinstraße&lt;/strong&gt; (Daxlanden)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Kreuzungspunkte im Stadtgebiet, Arbeiten an den Verkehrsleitsystemen&lt;/strong&gt; (Beiertheim-Bulach)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Veilchenstraße zw. Gerwigstraße und Durlacher Allee&lt;/strong&gt; (Oststadt)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Hirschstraße zw. Amalienstraße und Kaiserstraße&lt;/s&gt; (Innenstadt-West)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Hirschstraße zw. Amalienstraße und Kaiserstraße&lt;/s&gt; (Innenstadt-West)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Ritterstraße zw. Zirkel und Kaiserstraße&lt;/s&gt; (Innenstadt-West)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Wielandtstraße zw. Rüppurrer Straße und Elisabeth-Großwendt-Straße&lt;/s&gt; (Südstadt)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Herdweg zw. K9659/ Gewerbegebiet Auf der Breit und Alte Weingartener Straße&lt;/s&gt; (Durlach)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Bahnübergang am Viehweg&lt;/s&gt; (Grötzingen)&lt;/li&gt;&lt;/ul&gt;</content>
   </entry>
 </feed>

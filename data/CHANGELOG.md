@@ -2,6 +2,14 @@
 
 Automatisch von der Daten-Action gepflegt. Neueste Änderung zuerst.
 
+## 13.12.2026, 00:55 — 5 entfernt (gesamt 149)
+
+- ➖ ~~Honsellstraße zw. B36/ Starckstraße und Kurzheckweg~~
+- ➖ ~~Bonner Straße zw. Siemensallee und Karlsruher Straße~~
+- ➖ ~~Isoldestraße zw. Stösserstraße und Niebelungenstraße~~
+- ➖ ~~Akademiestraße zw. Hans-Thoma-Straße und Karlstraße~~
+- ➖ ~~Drosselsangweg 1 bis Rintheimer Hauptstraße~~
+
 ## 12.12.2026, 06:41 — 1 neu, 4 entfernt (gesamt 154)
 
 - ➕ **Rintheim Gebietsausbau Freileitungsumbau**
