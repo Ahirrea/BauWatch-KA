@@ -2,6 +2,18 @@
 
 Automatisch von der Daten-Action gepflegt. Neueste Änderung zuerst.
 
+## 14.12.2026, 07:16 — 8 neu, 1 entfernt (gesamt 156)
+
+- ➕ **B36/ unterhalb Brücke L605**
+- ➕ **Brücke über die B10/ Südtangente zw. Eggensteiner Straße und An der Rennbahn**
+- ➕ **Kirschstraße zw. Turnerstraße und Rehinhafenstraße**
+- ➕ **Vorholzstraße zw, Karlstraße und Hirschstraße**
+- ➕ **Wörthsraße zw. Bismarckstraße und Moltkestraße**
+- ➕ **Baumeisterstraße zw. Finterstraße und Ettinger Straße**
+- ➕ **Durlacher Allee Brücke über die A5**
+- ➕ **Schlossbergstraße zw. Steinkreuzstraße und Schwimmbad**
+- ➖ ~~Baumeisterstraße zw. Finterstraße und Ettinger Straße~~
+
 ## 13.12.2026, 00:55 — 5 entfernt (gesamt 149)
 
 - ➖ ~~Honsellstraße zw. B36/ Starckstraße und Kurzheckweg~~
