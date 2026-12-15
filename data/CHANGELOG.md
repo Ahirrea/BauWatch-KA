@@ -2,6 +2,20 @@
 
 Automatisch von der Daten-Action gepflegt. Neueste Änderung zuerst.
 
+## 15.12.2026, 05:51 — 5 neu, 4 entfernt, 2 geändert (gesamt 157)
+
+- ➕ **B10 zw. Elfmorgenbruch und Grötzingen**
+- ➕ **Pfalzstraße zw. Kirschstraße und Krämerstraße**
+- ➕ **Georg-Friedrich-Straße zw. Haid-und-Neu-Straße und Durlacher Allee**
+- ➕ **Elfmorgenbruchstraße zw. Am Großmarkt und XXXLutz**
+- ➕ **Pfarrer-Blink-Straße zw. Untermühlstraße und Alte Karlsruher Straße**
+- ➖ ~~Östliche Rheinbrückenstraße zw Herweghstraße und Schulstraße~~
+- ➖ ~~Albert-Schweitzer-Straße zw. Gustav-Heinemann-Allee und Bertha-von-Stuttner-Straße~~
+- ➖ ~~Schlossbergstraße zw. Steinkreuzstraße und Schwimmbad~~
+- ➖ ~~Pfarrer-Blink-Straße zw. Untermühlstraße und Alte Karlsruher Straße~~
+- ✏️ Weiherfeld Gebietsausbau — Ende: 2027-10-30 → 2027-08-31
+- ✏️ Geh- und Radwegverbingung zw. Weiherfeldstraße und Schwarzwaldstraße — Beginn: 2026-12-10 → 2026-12-13
+
 ## 14.12.2026, 07:16 — 8 neu, 1 entfernt (gesamt 156)
 
 - ➕ **B36/ unterhalb Brücke L605**

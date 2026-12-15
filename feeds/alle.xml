@@ -6,9 +6,16 @@
   <link rel="self" type="application/atom+xml" href="https://ahirrea.github.io/BauWatch-KA/feeds/alle.xml"/>
   <link rel="alternate" type="text/html" href="https://ahirrea.github.io/BauWatch-KA/"/>
   <icon>https://ahirrea.github.io/BauWatch-KA/icons/icon-192.png</icon>
-  <updated>2026-12-14T06:16:32.181Z</updated>
+  <updated>2026-12-15T04:51:39.328Z</updated>
   <author><name>BauWatch-KA</name></author>
   <rights>Datensatz „Baustellen&quot;, Stadt Karlsruhe, Lizenz CC-BY 4.0</rights>
+  <entry>
+    <id>tag:ahirrea.github.io,2026:BauWatch-KA/changes/2026-12-15T04:51:39.328Z</id>
+    <title>15.12.2026, 05:51 — 5 neu, 4 entfernt, 2 geändert</title>
+    <updated>2026-12-15T04:51:39.328Z</updated>
+    <link rel="alternate" type="text/html" href="https://ahirrea.github.io/BauWatch-KA/"/>
+    <content type="html">&lt;ul&gt;&lt;li&gt;➕ &lt;strong&gt;B10 zw. Elfmorgenbruch und Grötzingen&lt;/strong&gt; (Durlach)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Pfalzstraße zw. Kirschstraße und Krämerstraße&lt;/strong&gt; (Daxlanden)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Georg-Friedrich-Straße zw. Haid-und-Neu-Straße und Durlacher Allee&lt;/strong&gt; (Oststadt)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Elfmorgenbruchstraße zw. Am Großmarkt und XXXLutz&lt;/strong&gt; (Rintheim)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Pfarrer-Blink-Straße zw. Untermühlstraße und Alte Karlsruher Straße&lt;/strong&gt; (Durlach)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Östliche Rheinbrückenstraße zw Herweghstraße und Schulstraße&lt;/s&gt; (Knielingen)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Albert-Schweitzer-Straße zw. Gustav-Heinemann-Allee und Bertha-von-Stuttner-Straße&lt;/s&gt; (Waldstadt)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Schlossbergstraße zw. Steinkreuzstraße und Schwimmbad&lt;/s&gt; (Wolfartsweier)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Pfarrer-Blink-Straße zw. Untermühlstraße und Alte Karlsruher Straße&lt;/s&gt; (Durlach)&lt;/li&gt;&lt;li&gt;✏️ Weiherfeld Gebietsausbau (Weiherfeld-Dammerstock) — Ende: 2027-10-30 → 2027-08-31&lt;/li&gt;&lt;li&gt;✏️ Geh- und Radwegverbingung zw. Weiherfeldstraße und Schwarzwaldstraße (Weiherfeld-Dammerstock) — Beginn: 2026-12-10 → 2026-12-13&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
   <entry>
     <id>tag:ahirrea.github.io,2026:BauWatch-KA/changes/2026-12-14T06:16:32.181Z</id>
     <title>14.12.2026, 07:16 — 8 neu, 1 entfernt</title>
