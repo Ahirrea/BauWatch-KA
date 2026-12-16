@@ -2,6 +2,10 @@
 
 Automatisch von der Daten-Action gepflegt. Neueste Änderung zuerst.
 
+## 16.12.2026, 16:14 — 1 geändert (gesamt 156)
+
+- ✏️ Bannwaldallee zw. Junker-und-Ruh-Straße und Griesbachstraße — Ende: 2026-12-18 → 2027-02-28
+
 ## 16.12.2026, 04:37 — 5 neu, 6 entfernt, 2 geändert (gesamt 156)
 
 - ➕ **K9657/ Südtangente zw. AS 5 und AS 6**
