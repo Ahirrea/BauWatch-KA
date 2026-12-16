@@ -2,6 +2,22 @@
 
 Automatisch von der Daten-Action gepflegt. Neueste Änderung zuerst.
 
+## 16.12.2026, 04:37 — 5 neu, 6 entfernt, 2 geändert (gesamt 156)
+
+- ➕ **K9657/ Südtangente zw. AS 5 und AS 6**
+- ➕ **Ostmarkstraße zw. Fiduciastraße und Westmerkstraße**
+- ➕ **Verbindungsbrücke zw. B 36 von Eggenstein kommend Richtung Linkenheimer Landstraße**
+- ➕ **Parkplatz zw. Rastatterstraße Nr. 1 und Nr. 19**
+- ➕ **Baumeisterstraße zw. Finterstraße und Ettinger Straße**
+- ➖ ~~B10 zw. Elfmorgenbruch und Grötzingen~~
+- ➖ ~~Baumeisterstraße zw. Finterstraße und Ettinger Straße~~
+- ➖ ~~Georg-Friedrich-Straße zw. Haid-und-Neu-Straße und Durlacher Allee~~
+- ➖ ~~Haid-und-Neu-Straße zw. Tullastraße und Helmertstraße~~
+- ➖ ~~Elfmorgenbruchstraße zw. Am Großmarkt und XXXLutz~~
+- ➖ ~~Durlacher Allee Brücke über die A5~~
+- ✏️ Rastatter Straße 1 bis 103 — Ende: 2026-12-31 → 2027-06-30
+- ✏️ Schlössleweg zw. Badener Straße und Lußstraße, Lußstraße zw. Lußsteige und Schlössleweg — Ende: 2026-12-31 → 2027-02-26
+
 ## 15.12.2026, 05:51 — 5 neu, 4 entfernt, 2 geändert (gesamt 157)
 
 - ➕ **B10 zw. Elfmorgenbruch und Grötzingen**
