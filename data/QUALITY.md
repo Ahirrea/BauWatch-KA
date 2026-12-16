@@ -1,10 +1,10 @@
 # Datenqualitäts-Report
 
-_Automatisch beim Daten-Build erzeugt. Stand: 16.12.2026, 16:14._
+_Automatisch beim Daten-Build erzeugt. Stand: 16.12.2026, 23:58._
 
 ## Pipeline
-- Rohdaten: **756** Features
-- nach Gemeinde-Filter (Karlsruhe): **354**
+- Rohdaten: **758** Features
+- nach Gemeinde-Filter (Karlsruhe): **356**
 - nach Deduplizierung (Vorgangsnummer): **156** Vorgänge
 - ohne verwertbare Geometrie übersprungen: **0**
 
@@ -31,9 +31,9 @@ _Automatisch beim Daten-Build erzeugt. Stand: 16.12.2026, 16:14._
 
 - **erkannte Sperrung-Werte → Ampel:**
   - „mit Verkehrsbehinderung" (94×) → teil
-  - „mit Vollsperrung" (36×) → voll
+  - „mit Vollsperrung" (35×) → voll
+  - „mit Sperrung in eine Fahrtrichtung" (14×) → teil
   - „keine Verkehrsbehinderung" (13×) → gering
-  - „mit Sperrung in eine Fahrtrichtung" (13×) → teil
 
 ## Geometrie & Identität
 - **Koordinaten außerhalb des Karlsruher Rahmens:** keine

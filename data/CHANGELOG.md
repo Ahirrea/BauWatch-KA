@@ -2,6 +2,11 @@
 
 Automatisch von der Daten-Action gepflegt. Neueste Änderung zuerst.
 
+## 16.12.2026, 23:58 — 1 neu, 1 entfernt (gesamt 156)
+
+- ➕ **Rheinhafenstraße Kreuzungsbereich Kirschstraße**
+- ➖ ~~Pfalzstraße zw. Kirschstraße und Krämerstraße~~
+
 ## 16.12.2026, 16:14 — 1 geändert (gesamt 156)
 
 - ✏️ Bannwaldallee zw. Junker-und-Ruh-Straße und Griesbachstraße — Ende: 2026-12-18 → 2027-02-28
