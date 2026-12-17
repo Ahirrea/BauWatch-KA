@@ -2,6 +2,12 @@
 
 Automatisch von der Daten-Action gepflegt. Neueste Änderung zuerst.
 
+## 17.12.2026, 06:30 — 2 neu, 1 entfernt (gesamt 157)
+
+- ➕ **L623/ Am Wetterbach zw. Bachgasse u. Busenbacher Straße**
+- ➕ **Böhmerwaldstr.12**
+- ➖ ~~K9657/ Südtangente zw. AS 5 und AS 6~~
+
 ## 16.12.2026, 23:58 — 1 neu, 1 entfernt (gesamt 156)
 
 - ➕ **Rheinhafenstraße Kreuzungsbereich Kirschstraße**
