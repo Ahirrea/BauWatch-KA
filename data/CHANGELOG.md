@@ -2,6 +2,13 @@
 
 Automatisch von der Daten-Action gepflegt. Neueste Änderung zuerst.
 
+## 17.12.2026, 15:59 — 1 neu, 1 entfernt, 2 geändert (gesamt 157)
+
+- ➕ **Weberstraße und Maximilianstraße**
+- ➖ ~~Elisabeth-Großwendt-Straße zw. Philipp-Reis-Straße und Wielandstraße~~
+- ✏️ Weberstraße zw. Haydnplatz und Maximilianstraße — Ende: 2026-12-22 → 2027-01-29
+- ✏️ Zähringerstraße 78 — Ende: 2026-12-23 → 2027-02-26
+
 ## 17.12.2026, 06:30 — 2 neu, 1 entfernt (gesamt 157)
 
 - ➕ **L623/ Am Wetterbach zw. Bachgasse u. Busenbacher Straße**

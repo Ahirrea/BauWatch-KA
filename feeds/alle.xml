@@ -6,9 +6,16 @@
   <link rel="self" type="application/atom+xml" href="https://ahirrea.github.io/BauWatch-KA/feeds/alle.xml"/>
   <link rel="alternate" type="text/html" href="https://ahirrea.github.io/BauWatch-KA/"/>
   <icon>https://ahirrea.github.io/BauWatch-KA/icons/icon-192.png</icon>
-  <updated>2026-12-17T05:30:33.605Z</updated>
+  <updated>2026-12-17T14:59:02.593Z</updated>
   <author><name>BauWatch-KA</name></author>
   <rights>Datensatz „Baustellen&quot;, Stadt Karlsruhe, Lizenz CC-BY 4.0</rights>
+  <entry>
+    <id>tag:ahirrea.github.io,2026:BauWatch-KA/changes/2026-12-17T14:59:02.593Z</id>
+    <title>17.12.2026, 15:59 — 1 neu, 1 entfernt, 2 geändert</title>
+    <updated>2026-12-17T14:59:02.593Z</updated>
+    <link rel="alternate" type="text/html" href="https://ahirrea.github.io/BauWatch-KA/"/>
+    <content type="html">&lt;ul&gt;&lt;li&gt;➕ &lt;strong&gt;Weberstraße und Maximilianstraße&lt;/strong&gt; (Weststadt)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Elisabeth-Großwendt-Straße zw. Philipp-Reis-Straße und Wielandstraße&lt;/s&gt; (Südstadt)&lt;/li&gt;&lt;li&gt;✏️ Weberstraße zw. Haydnplatz und Maximilianstraße (Weststadt) — Ende: 2026-12-22 → 2027-01-29&lt;/li&gt;&lt;li&gt;✏️ Zähringerstraße 78 (Innenstadt-Ost) — Ende: 2026-12-23 → 2027-02-26&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
   <entry>
     <id>tag:ahirrea.github.io,2026:BauWatch-KA/changes/2026-12-17T05:30:33.605Z</id>
     <title>17.12.2026, 06:30 — 2 neu, 1 entfernt</title>
@@ -323,12 +330,5 @@
     <updated>2026-11-17T23:26:09.805Z</updated>
     <link rel="alternate" type="text/html" href="https://ahirrea.github.io/BauWatch-KA/"/>
     <content type="html">&lt;ul&gt;&lt;li&gt;➕ &lt;strong&gt;Belfortstraße zw. Reinhold-Frank-Straße und Leopoldstraße&lt;/strong&gt; (Innenstadt-West)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Herrenalber Str. Nähe Nr. 34&lt;/s&gt; (Rüppurr)&lt;/li&gt;&lt;li&gt;✏️ Reinhold-Frank-Straße zwischen Belfortstraße und Kaiserallee (Innenstadt-West) — Ende: 2026-12-11 → 2026-12-18&lt;/li&gt;&lt;li&gt;✏️ Kreuzungspunkte im Stadtgebiet, Arbeiten an den Verkehrsleitsystemen (Beiertheim-Bulach) — Info geändert&lt;/li&gt;&lt;/ul&gt;</content>
-  </entry>
-  <entry>
-    <id>tag:ahirrea.github.io,2026:BauWatch-KA/changes/2026-11-17T13:00:08.212Z</id>
-    <title>17.11.2026, 14:00 — 1 neu, 1 entfernt, 8 geändert</title>
-    <updated>2026-11-17T13:00:08.212Z</updated>
-    <link rel="alternate" type="text/html" href="https://ahirrea.github.io/BauWatch-KA/"/>
-    <content type="html">&lt;ul&gt;&lt;li&gt;➕ &lt;strong&gt;Stephanienstraße zw. Karlstraße u. Leopoldstraße&lt;/strong&gt; (Innenstadt-West)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Stephanienstraße zwischen Hans-Thoma-Straße und Kaiserplatz&lt;/s&gt; (Innenstadt-West)&lt;/li&gt;&lt;li&gt;✏️ Siemensallee zw. B36/ Neureuter Straße und Laubenweg (Mühlburg) — Info geändert&lt;/li&gt;&lt;li&gt;✏️ Augartenstraße Höhe Nr. 21 (Südstadt) — Ende: 2026-12-31 → 2027-09-30&lt;/li&gt;&lt;li&gt;✏️ Koellestraße 10-26 und 13-27a (Daxlanden) — Ende: 2026-12-31 → 2027-02-28&lt;/li&gt;&lt;li&gt;✏️ Seminarstraße zwischen Bismarckstraße und Moltkestraße (Innenstadt-West) — Beginn: 2026-10-25 → 2026-11-16&lt;/li&gt;&lt;li&gt;✏️ Moltkestraße zw. Wörthstraße u. Seminarstraße (Innenstadt-West) — Ende: 2027-03-24 → 2029-08-31; Bezeichnung geändert; Info geändert&lt;/li&gt;&lt;li&gt;✏️ Koyweg zw. Hinterwiesenweg und Elfmorgenbruch (Rintheim) — Ende: 2026-12-18 → 2026-11-25&lt;/li&gt;&lt;li&gt;✏️ Gleisübergänge Hinterwiesenweg zw. Kleingärtnerweg und Jagdstraße (Rintheim) — Ende: 2026-12-18 → 2026-11-25&lt;/li&gt;&lt;li&gt;✏️ Hauckstraße zw. Gymnasiumstraße und Karl-Weysser-Straße (Durlach) — Ende: 2026-11-22 → 2026-12-04&lt;/li&gt;&lt;/ul&gt;</content>
   </entry>
 </feed>
