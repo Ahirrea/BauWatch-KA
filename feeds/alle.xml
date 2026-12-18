@@ -6,9 +6,16 @@
   <link rel="self" type="application/atom+xml" href="https://ahirrea.github.io/BauWatch-KA/feeds/alle.xml"/>
   <link rel="alternate" type="text/html" href="https://ahirrea.github.io/BauWatch-KA/"/>
   <icon>https://ahirrea.github.io/BauWatch-KA/icons/icon-192.png</icon>
-  <updated>2026-12-18T04:55:57.852Z</updated>
+  <updated>2026-12-18T14:50:57.465Z</updated>
   <author><name>BauWatch-KA</name></author>
   <rights>Datensatz „Baustellen&quot;, Stadt Karlsruhe, Lizenz CC-BY 4.0</rights>
+  <entry>
+    <id>tag:ahirrea.github.io,2026:BauWatch-KA/changes/2026-12-18T14:50:57.465Z</id>
+    <title>18.12.2026, 15:50 — 6 geändert</title>
+    <updated>2026-12-18T14:50:57.465Z</updated>
+    <link rel="alternate" type="text/html" href="https://ahirrea.github.io/BauWatch-KA/"/>
+    <content type="html">&lt;ul&gt;&lt;li&gt;✏️ Gartenstraße zw. Lessingstraße und Brauerstraße (Südweststadt) — Ende: 2027-02-07 → 2027-02-14&lt;/li&gt;&lt;li&gt;✏️ Kriegsstraße zw. Leopoldstraße u. Lessingstraße, Reinhold-Frank-Straße zwischen Kriegstraße u. Viktoriastraße (Weststadt) — Ende: 2027-03-28 → 2027-05-09&lt;/li&gt;&lt;li&gt;✏️ Reinhold-Frank-Straße zwischen Belfortstraße und Kaiserallee (Innenstadt-West) — Ende: 2026-12-18 → 2026-12-22&lt;/li&gt;&lt;li&gt;✏️ Bannwaldallee zw. Junker-und-Ruh-Straße und Griesbachstraße (Grünwinkel) — Ende: 2027-02-28 → 2027-03-10&lt;/li&gt;&lt;li&gt;✏️ Knoten Brauerstraße / Reinhold-Frank-Straße / Kriegsstraße / Gartenstraße (Südweststadt) — Ende: 2027-03-14 → 2027-04-18&lt;/li&gt;&lt;li&gt;✏️ Böhmerwaldstraße zw. Thüringer Straßem und Mecklenburger Straße (Grünwettersbach) — Ende: 2027-07-29 → 2026-12-18&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
   <entry>
     <id>tag:ahirrea.github.io,2026:BauWatch-KA/changes/2026-12-18T04:55:57.852Z</id>
     <title>18.12.2026, 05:55 — 2 neu, 2 entfernt</title>
@@ -323,12 +330,5 @@
     <updated>2026-11-18T17:07:33.982Z</updated>
     <link rel="alternate" type="text/html" href="https://ahirrea.github.io/BauWatch-KA/"/>
     <content type="html">&lt;ul&gt;&lt;li&gt;➕ &lt;strong&gt;Südendstraße zw. Brauerstraße und Boeckhstraße&lt;/strong&gt; (Südweststadt)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Brücke über die Alb&lt;/strong&gt; (Rüppurr)&lt;/li&gt;&lt;li&gt;✏️ Goethestraße zw. Uhlandstraße und Yorckstraße (Weststadt) — Ende: 2026-11-20 → 2027-01-16&lt;/li&gt;&lt;li&gt;✏️ Seminarstraße zwischen Bismarckstraße und Moltkestraße (Innenstadt-West) — Beginn: 2026-11-16 → 2026-11-17; Ende: 2026-12-23 → 2027-02-26; Info geändert&lt;/li&gt;&lt;li&gt;✏️ Haid-und-Neu-Straße zw. Hirtenweg und Karlsruher Straße (Rintheim) — Ende: 2026-11-20 → 2026-11-27; Info geändert&lt;/li&gt;&lt;li&gt;✏️ Haid- u.-Neu-Straße zw. Hirtenweg und Am Sportpark (Rintheim) — Ende: 2026-11-20 → 2026-11-27&lt;/li&gt;&lt;/ul&gt;</content>
-  </entry>
-  <entry>
-    <id>tag:ahirrea.github.io,2026:BauWatch-KA/changes/2026-11-18T06:58:42.079Z</id>
-    <title>18.11.2026, 07:58 — 4 entfernt</title>
-    <updated>2026-11-18T06:58:42.079Z</updated>
-    <link rel="alternate" type="text/html" href="https://ahirrea.github.io/BauWatch-KA/"/>
-    <content type="html">&lt;ul&gt;&lt;li&gt;➖ &lt;s&gt;Bergbahnstraße Kreuzung Am Steinbruch&lt;/s&gt; (Durlach)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Breslauer Straße Kreuzungsbereich Grünbergstraße&lt;/s&gt; (Waldstadt)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Brücke über Pfinzentlastungskanal Stusenseer Allee&lt;/s&gt; (Waldstadt)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Am Storrenacker Höhe Interpneu&lt;/s&gt; (Hagsfeld)&lt;/li&gt;&lt;/ul&gt;</content>
   </entry>
 </feed>

@@ -1,9 +1,9 @@
 # Datenqualitäts-Report
 
-_Automatisch beim Daten-Build erzeugt. Stand: 18.12.2026, 05:55._
+_Automatisch beim Daten-Build erzeugt. Stand: 18.12.2026, 15:50._
 
 ## Pipeline
-- Rohdaten: **745** Features
+- Rohdaten: **746** Features
 - nach Gemeinde-Filter (Karlsruhe): **352**
 - nach Deduplizierung (Vorgangsnummer): **157** Vorgänge
 - ohne verwertbare Geometrie übersprungen: **0**

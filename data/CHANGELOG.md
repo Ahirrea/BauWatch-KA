@@ -2,6 +2,15 @@
 
 Automatisch von der Daten-Action gepflegt. Neueste Änderung zuerst.
 
+## 18.12.2026, 15:50 — 6 geändert (gesamt 157)
+
+- ✏️ Gartenstraße zw. Lessingstraße und Brauerstraße — Ende: 2027-02-07 → 2027-02-14
+- ✏️ Kriegsstraße zw. Leopoldstraße u. Lessingstraße, Reinhold-Frank-Straße zwischen Kriegstraße u. Viktoriastraße — Ende: 2027-03-28 → 2027-05-09
+- ✏️ Reinhold-Frank-Straße zwischen Belfortstraße und Kaiserallee — Ende: 2026-12-18 → 2026-12-22
+- ✏️ Bannwaldallee zw. Junker-und-Ruh-Straße und Griesbachstraße — Ende: 2027-02-28 → 2027-03-10
+- ✏️ Knoten Brauerstraße / Reinhold-Frank-Straße / Kriegsstraße / Gartenstraße — Ende: 2027-03-14 → 2027-04-18
+- ✏️ Böhmerwaldstraße zw. Thüringer Straßem und Mecklenburger Straße — Ende: 2027-07-29 → 2026-12-18
+
 ## 18.12.2026, 05:55 — 2 neu, 2 entfernt (gesamt 157)
 
 - ➕ **Gänsbergstraße zw. Werrenstraße und Wiesentalstraße**
