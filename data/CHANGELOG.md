@@ -2,6 +2,13 @@
 
 Automatisch von der Daten-Action gepflegt. Neueste Änderung zuerst.
 
+## 18.12.2026, 05:55 — 2 neu, 2 entfernt (gesamt 157)
+
+- ➕ **Gänsbergstraße zw. Werrenstraße und Wiesentalstraße**
+- ➕ **Pfarrer-Blink-Straße zw. Untermühlstraße und Alte Karlsruher Straße**
+- ➖ ~~Pfarrer-Blink-Straße zw. Untermühlstraße und Alte Karlsruher Straße~~
+- ➖ ~~Böhmerwaldstr.12~~
+
 ## 17.12.2026, 15:59 — 1 neu, 1 entfernt, 2 geändert (gesamt 157)
 
 - ➕ **Weberstraße und Maximilianstraße**
