@@ -2,6 +2,34 @@
 
 Automatisch von der Daten-Action gepflegt. Neueste Änderung zuerst.
 
+## 19.12.2026, 05:48 — 1 neu, 24 entfernt (gesamt 134)
+
+- ➕ **Bannwaldallee zw. Junker-und-Ruh-Straße und Griesbachstraße**
+- ➖ ~~Adlerstraße 7-13~~
+- ➖ ~~Rittnertstraße und Jean-Ritzert-Straße~~
+- ➖ ~~B36/ unterhalb Brücke L605~~
+- ➖ ~~Kaiserstraße zw. Ritterstraße und Herrenstraße~~
+- ➖ ~~Tullastraße Gleisüberfahrt Höhe Schückstraße~~
+- ➖ ~~Waldstadt~~
+- ➖ ~~Glogauer Straße zw. Lauenburger Straße und Kösliner Straße~~
+- ➖ ~~Haid-und-Neu-Straße Höhe Haltestelle Sinzheimer Straße~~
+- ➖ ~~Schweidnitzer Straße~~
+- ➖ ~~Badener Straße zw. Pfinztalstraße und Karl-Weyser-Straße~~
+- ➖ ~~Brücke über die B10/ Südtangente zw. Eggensteiner Straße und An der Rennbahn~~
+- ➖ ~~Bannwaldallee, Parkplatz Höhe Fuß- und Radweg Europahalle~~
+- ➖ ~~Belfortstraße zw. Reinhold-Frank-Straße und Leopoldstraße~~
+- ➖ ~~Stephanienstraße zw. Karlstraße u. Leopoldstraße~~
+- ➖ ~~Amalienstraße 32A~~
+- ➖ ~~Vorholzstraße zw, Karlstraße und Hirschstraße~~
+- ➖ ~~Karlstraße zw. Herrenstraße und Amalienstraße~~
+- ➖ ~~Karlstraße 21 - 21A und und Waldstraße 40A und 40B~~
+- ➖ ~~Verbindungsbrücke zw. B 36 von Eggenstein kommend Richtung Linkenheimer Landstraße~~
+- ➖ ~~Schückstraße zw. Tullastraße und Gustav-Specht-Straße~~
+- ➖ ~~Rußweg zw. Langenbruchweg und Mastweidenweg~~
+- ➖ ~~Waldenburger Straße~~
+- ➖ ~~Böhmerwaldstraße zw. Thüringer Straßem und Mecklenburger Straße~~
+- ➖ ~~Karl-Martin-Graff-Straße zw. Gustav-Hofmann-Straße und Winkler-Dentz-Straße~~
+
 ## 18.12.2026, 15:50 — 6 geändert (gesamt 157)
 
 - ✏️ Gartenstraße zw. Lessingstraße und Brauerstraße — Ende: 2027-02-07 → 2027-02-14

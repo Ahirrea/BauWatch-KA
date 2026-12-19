@@ -6,9 +6,16 @@
   <link rel="self" type="application/atom+xml" href="https://ahirrea.github.io/BauWatch-KA/feeds/alle.xml"/>
   <link rel="alternate" type="text/html" href="https://ahirrea.github.io/BauWatch-KA/"/>
   <icon>https://ahirrea.github.io/BauWatch-KA/icons/icon-192.png</icon>
-  <updated>2026-12-18T14:50:57.465Z</updated>
+  <updated>2026-12-19T04:48:22.928Z</updated>
   <author><name>BauWatch-KA</name></author>
   <rights>Datensatz „Baustellen&quot;, Stadt Karlsruhe, Lizenz CC-BY 4.0</rights>
+  <entry>
+    <id>tag:ahirrea.github.io,2026:BauWatch-KA/changes/2026-12-19T04:48:22.928Z</id>
+    <title>19.12.2026, 05:48 — 1 neu, 24 entfernt</title>
+    <updated>2026-12-19T04:48:22.928Z</updated>
+    <link rel="alternate" type="text/html" href="https://ahirrea.github.io/BauWatch-KA/"/>
+    <content type="html">&lt;ul&gt;&lt;li&gt;➕ &lt;strong&gt;Bannwaldallee zw. Junker-und-Ruh-Straße und Griesbachstraße&lt;/strong&gt; (Grünwinkel)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Adlerstraße 7-13&lt;/s&gt; (Innenstadt-Ost)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Rittnertstraße und Jean-Ritzert-Straße&lt;/s&gt; (Durlach)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;B36/ unterhalb Brücke L605&lt;/s&gt; (Neureut)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Kaiserstraße zw. Ritterstraße und Herrenstraße&lt;/s&gt; (Innenstadt-West)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Tullastraße Gleisüberfahrt Höhe Schückstraße&lt;/s&gt; (Oststadt)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Waldstadt&lt;/s&gt; (Waldstadt)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Glogauer Straße zw. Lauenburger Straße und Kösliner Straße&lt;/s&gt; (Waldstadt)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Haid-und-Neu-Straße Höhe Haltestelle Sinzheimer Straße&lt;/s&gt; (Rintheim)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Schweidnitzer Straße&lt;/s&gt; (Waldstadt)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Badener Straße zw. Pfinztalstraße und Karl-Weyser-Straße&lt;/s&gt; (Durlach)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Brücke über die B10/ Südtangente zw. Eggensteiner Straße und An der Rennbahn&lt;/s&gt; (Knielingen)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Bannwaldallee, Parkplatz Höhe Fuß- und Radweg Europahalle&lt;/s&gt; (Beiertheim-Bulach)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Belfortstraße zw. Reinhold-Frank-Straße und Leopoldstraße&lt;/s&gt; (Innenstadt-West)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Stephanienstraße zw. Karlstraße u. Leopoldstraße&lt;/s&gt; (Innenstadt-West)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Amalienstraße 32A&lt;/s&gt; (Innenstadt-West)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Vorholzstraße zw, Karlstraße und Hirschstraße&lt;/s&gt; (Südweststadt)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Karlstraße zw. Herrenstraße und Amalienstraße&lt;/s&gt; (Innenstadt-West)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Karlstraße 21 - 21A und und Waldstraße 40A und 40B&lt;/s&gt; (Innenstadt-West)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Verbindungsbrücke zw. B 36 von Eggenstein kommend Richtung Linkenheimer Landstraße&lt;/s&gt; (Neureut)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Schückstraße zw. Tullastraße und Gustav-Specht-Straße&lt;/s&gt; (Oststadt)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Rußweg zw. Langenbruchweg und Mastweidenweg&lt;/s&gt; (Durlach)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Waldenburger Straße&lt;/s&gt; (Waldstadt)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Böhmerwaldstraße zw. Thüringer Straßem und Mecklenburger Straße&lt;/s&gt; (Grünwettersbach)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Karl-Martin-Graff-Straße zw. Gustav-Hofmann-Straße und Winkler-Dentz-Straße&lt;/s&gt; (Grötzingen)&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
   <entry>
     <id>tag:ahirrea.github.io,2026:BauWatch-KA/changes/2026-12-18T14:50:57.465Z</id>
     <title>18.12.2026, 15:50 — 6 geändert</title>
@@ -316,19 +323,5 @@
     <updated>2026-11-19T12:44:59.765Z</updated>
     <link rel="alternate" type="text/html" href="https://ahirrea.github.io/BauWatch-KA/"/>
     <content type="html">&lt;ul&gt;&lt;li&gt;✏️ Hardtstraße zw. Lameystraße und Am Entenfang (Mühlburg) — Ende: 2026-12-09 → 2026-12-11&lt;/li&gt;&lt;li&gt;✏️ Bernhardusplatz (Oststadt) — Sperrgrad: voll → gering; Ende: 2026-12-31 → 2027-03-31&lt;/li&gt;&lt;li&gt;✏️ L623/ Am Wetterbach zw. Bachgasse u. Busenbacher Straße (Grünwettersbach) — Ende: 2027-01-30 → 2026-12-22; Bezeichnung geändert; Info geändert&lt;/li&gt;&lt;/ul&gt;</content>
-  </entry>
-  <entry>
-    <id>tag:ahirrea.github.io,2026:BauWatch-KA/changes/2026-11-19T01:48:56.371Z</id>
-    <title>19.11.2026, 02:48 — 2 neu, 2 entfernt</title>
-    <updated>2026-11-19T01:48:56.371Z</updated>
-    <link rel="alternate" type="text/html" href="https://ahirrea.github.io/BauWatch-KA/"/>
-    <content type="html">&lt;ul&gt;&lt;li&gt;➕ &lt;strong&gt;B36/ Neureuter Straße/ Anliegerfahrbahn&lt;/strong&gt; (Mühlburg)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Douglasstraße zw. Kaiserstraße und Akademiestraße&lt;/strong&gt; (Innenstadt-West)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Brücke über die Alb&lt;/s&gt; (Rüppurr)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Karlsruher Straße Höhe Hagdornstraße/ Julius-Bender-Starße&lt;/s&gt; (Hagsfeld)&lt;/li&gt;&lt;/ul&gt;</content>
-  </entry>
-  <entry>
-    <id>tag:ahirrea.github.io,2026:BauWatch-KA/changes/2026-11-18T17:07:33.982Z</id>
-    <title>18.11.2026, 18:07 — 2 neu, 4 geändert</title>
-    <updated>2026-11-18T17:07:33.982Z</updated>
-    <link rel="alternate" type="text/html" href="https://ahirrea.github.io/BauWatch-KA/"/>
-    <content type="html">&lt;ul&gt;&lt;li&gt;➕ &lt;strong&gt;Südendstraße zw. Brauerstraße und Boeckhstraße&lt;/strong&gt; (Südweststadt)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Brücke über die Alb&lt;/strong&gt; (Rüppurr)&lt;/li&gt;&lt;li&gt;✏️ Goethestraße zw. Uhlandstraße und Yorckstraße (Weststadt) — Ende: 2026-11-20 → 2027-01-16&lt;/li&gt;&lt;li&gt;✏️ Seminarstraße zwischen Bismarckstraße und Moltkestraße (Innenstadt-West) — Beginn: 2026-11-16 → 2026-11-17; Ende: 2026-12-23 → 2027-02-26; Info geändert&lt;/li&gt;&lt;li&gt;✏️ Haid-und-Neu-Straße zw. Hirtenweg und Karlsruher Straße (Rintheim) — Ende: 2026-11-20 → 2026-11-27; Info geändert&lt;/li&gt;&lt;li&gt;✏️ Haid- u.-Neu-Straße zw. Hirtenweg und Am Sportpark (Rintheim) — Ende: 2026-11-20 → 2026-11-27&lt;/li&gt;&lt;/ul&gt;</content>
   </entry>
 </feed>
