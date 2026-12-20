@@ -2,6 +2,16 @@
 
 Automatisch von der Daten-Action gepflegt. Neueste Änderung zuerst.
 
+## 20.12.2026, 05:37 — 1 neu, 6 entfernt (gesamt 129)
+
+- ➕ **Pastor-Felke-Straße zw. Werthmannstraße und Sebastian-Kneipp-Straße**
+- ➖ ~~Tiroler Straße, Voralberger Straße, Wasgaustraße, Memeler Straße~~
+- ➖ ~~Jagdstraße von Rintheimer Hauptstr. bis Hinterwiesenweg~~
+- ➖ ~~Sonnenstraße zw. Hardtstraße und Steubenstraße~~
+- ➖ ~~Wörthsraße zw. Bismarckstraße und Moltkestraße~~
+- ➖ ~~Bürgerstraße zw. Blumenstraße und Erbprinzenstraße~~
+- ➖ ~~An der Roßweid 18~~
+
 ## 19.12.2026, 05:48 — 1 neu, 24 entfernt (gesamt 134)
 
 - ➕ **Bannwaldallee zw. Junker-und-Ruh-Straße und Griesbachstraße**
