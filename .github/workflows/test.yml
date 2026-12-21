@@ -16,6 +16,11 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
+    # The runner's own zone is UTC, where local and UTC midnight coincide, so
+    # the date regression tests in test-format and test-build-data could never
+    # fail here (#62). Berlin is east of UTC and is where the app is used.
+    env:
+      TZ: Europe/Berlin
     steps:
       - name: Check out the repository
         uses: actions/checkout@v5

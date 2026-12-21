@@ -10,7 +10,7 @@ Suggested labels: `setup`, `data`, `frontend`, `a11y`, `docs`, `enhancement`.
 > [refinement process](./PROZESS.md).
 
 **Status legend:** ✅ done · 🟡 partial / open · ⬜ open
-**As of:** 2026-12-21 (**#56, #57, #59 and #61 done, #58 and #60 partial**,
+**As of:** 2026-12-21 (**#56, #57, #59, #61 and #62 done, #58 and #60 partial**,
 see the list below; **#77 added and done** the same day: the data workflow
 now uses `actions/checkout` and `actions/setup-node` `@v5`, like the Tests
 workflow, the follow-up noted in #61; **2026-10-18: #40–#76 added:** the 37 findings of a
@@ -20,10 +20,12 @@ number plus 39.
   precache, other sites' caches, the full-sheet camera, the marker-tap scroll,
   "bus" in street names, the legal pages' back links, the growing search bar
   and the CHANGELOG intro.
-- **#49–#76 are open**, except: **#56, #57, #59 and #61 are done**
+- **#49–#76 are open**, except: **#56, #57, #59, #61 and #62 are done**
   (2026-12-21: a malformed numeric entity no longer stops the data run; the
   feed drops characters XML forbids; the data commit is rebased onto whatever
-  landed during the run; the data build runs on Node 22 like CI). **#58 is
+  landed during the run; the data build runs on Node 22 like CI; the Tests
+  workflow runs in `Europe/Berlin`, so the time-zone regression tests can
+  fail there). **#58 is
   partial** (cron moved to minute 17; the one-week comparison is due a week
   after it lands on `main`, 2026-12-28 at the earliest). **#60 is partial**
   (`paths-ignore` removed from the Tests workflow; the proof, a data-only
@@ -1168,13 +1170,24 @@ left as they are, a possible follow-up. That follow-up is now
 [#77](#-77-the-data-workflow-uses-older-action-versions-than-ci), done the
 same day.
 
-### ⬜ #62 The time-zone regression tests cannot fail in CI
-Status: ready-for-agent (review finding 23)
+### ✅ #62 The time-zone regression tests cannot fail in CI
+Status: done (review finding 23)
 
 `test-format` and `test-build-data` guard two old date bugs that show only
 outside UTC, and the CI job runs in UTC; `test-format.mjs`'s header says so
 itself. **Fix:** `env: TZ: Europe/Berlin` on the test job.
 **DoD:** reverting either date fix turns CI red. (Label: `setup`)
+
+**Done 2026-12-21.** The test job in `.github/workflows/test.yml` sets
+`env: TZ: Europe/Berlin` at job level; nothing else in the workflow changed.
+Proved locally by reverting each fix in turn. Removing the date-only ISO branch
+from `parseDate()` (`src/lib/format.js`) passes `test-format.mjs` with
+`TZ=UTC` and fails it with `TZ=Europe/Berlin` (2 failures: ISO and dd.mm.yyyy
+give different instants; ISO is not local midnight). Going back to
+`toISOString()` in `toIso()` (`scripts/build-data.mjs`) passes
+`test-build-data.mjs` with `TZ=UTC` and fails it with `TZ=Europe/Berlin`
+(2 failures: both dates lose a calendar day). The full `npm test` is green in
+both zones, with the expected placeholder-address WARN.
 
 ### ⬜ #63 The Sperrgrad note for the feed is untested
 Status: ready-for-agent (review finding 24)
