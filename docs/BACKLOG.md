@@ -11,7 +11,9 @@ Suggested labels: `setup`, `data`, `frontend`, `a11y`, `docs`, `enhancement`.
 
 **Status legend:** ✅ done · 🟡 partial / open · ⬜ open
 **As of:** 2026-12-21 (**#56, #57, #59 and #61 done, #58 and #60 partial**,
-see the list below; **2026-10-18: #40–#76 added:** the 37 findings of a
+see the list below; **#77 added and done** the same day: the data workflow
+now uses `actions/checkout` and `actions/setup-node` `@v5`, like the Tests
+workflow, the follow-up noted in #61; **2026-10-18: #40–#76 added:** the 37 findings of a
 `ponytail-review` of the whole repository; each backlog number is the review
 number plus 39.
 - **#40–#48 are done.** They cover multi-part cases reordered by the WFS, the
@@ -1162,7 +1164,9 @@ run. Node 20 has been out of support since 2026-04-30. **Fix:**
 **Done 2026-12-21.** `update-data.yml` now sets `node-version: "22"`, the
 same as `test.yml`. The action versions still differ (`actions/checkout` and
 `actions/setup-node` `@v4` in the data workflow, `@v5` in the Tests workflow);
-left as they are, a possible follow-up.
+left as they are, a possible follow-up. That follow-up is now
+[#77](#-77-the-data-workflow-uses-older-action-versions-than-ci), done the
+same day.
 
 ### ⬜ #62 The time-zone regression tests cannot fail in CI
 Status: ready-for-agent (review finding 23)
@@ -1304,6 +1308,27 @@ copies must change when a language is added. **Fix:** delete `getMap()` and
 import `STAND_LOCALE` from `text.js` (about −5 lines).
 **DoD:** one locale table, and `npm test` and a browser smoke check pass.
 (Label: `frontend`)
+
+### ✅ #77 The data workflow uses older action versions than CI
+Status: done (follow-up from #61)
+
+`update-data.yml` used `actions/checkout@v4` and `actions/setup-node@v4`,
+`test.yml` already `@v5` for both. Code that only works under one set is
+tested on a different setup from the one that writes the data. **Fix:** `@v5`
+for both actions in `update-data.yml`; nothing else changes.
+**DoD:** both workflows name the same action versions. (Label: `setup`)
+
+**Done 2026-12-21.** Both workflows now use `actions/checkout@v5` and
+`actions/setup-node@v5`. The v5 release notes list no change the commit step
+depends on: checkout v5 only moves the action to the Node 24 runtime (runner
+≥ v2.327.1, which GitHub-hosted runners have) and keeps `persist-credentials`
+and the shallow `fetch-depth: 1` default, so #59's
+`git pull --rebase --autostash` and `git push origin HEAD:<branch>` work as
+before. setup-node v5 also moves to Node 24 and caches dependencies
+automatically, but only when `package.json` has a `packageManager` field,
+which this repo's does not have. The real check is the first scheduled data
+run after this lands on `main`, since scheduled runs always use `main`'s
+copy of the workflow.
 
 ---
 
