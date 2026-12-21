@@ -48,7 +48,7 @@ import {
 import { clearSearch, wireSearch } from './ui/search.js';
 import { districtFeature, loadDistricts, renderDistrictOptions, wireDistrictFilter } from './ui/districts.js';
 import { initFeed, loadChangelog, renderChangelogBody } from './ui/feed.js';
-import { initPanel, isDesktop, setSheet, sheetState, syncHandleLabel } from './ui/panel.js';
+import { initPanel, isDesktop, setSheet, sheetState, syncHandleLabel, whenSheetSettled } from './ui/panel.js';
 import { wireMenu } from './ui/menu.js';
 import { refreshStats, showStats } from './ui/stats.js';
 import { initServiceWorker } from './ui/pwa.js';
@@ -88,7 +88,13 @@ function selectFeature(key, { fromList, fromMarker } = {}) {
   // half so the popup has room (A-14/E9). The sheet moves — the camera does
   // not (A-11): setSheet() reports the target geometry before the popup
   // opens, so autoPan already pads for the lowered sheet.
-  if (fromList && !isDesktop() && sheetState() === 'full') setSheet('half');
+  if (fromList && !isDesktop() && sheetState() === 'full') {
+    setSheet('half');
+    // The lowered sheet hides the lower rows — and with them, after a keyboard
+    // selection, the focused one (WCAG 2.4.11, #69). Bring it back into view
+    // once the sheet has settled.
+    whenSheetSettled(() => scrollListItemIntoView(key));
+  }
   openPopup(key);
   if (fromMarker) {
     // Nur den Scroll-Container der Liste bewegen, nie die Seite (A-14: die

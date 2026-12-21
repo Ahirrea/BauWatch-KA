@@ -106,6 +106,32 @@ export function setSheet(next) {
   handlers.onChromeChange(chromeInsets(next));
 }
 
+/**
+ * Runs `cb` once the sheet's height transition has settled — at once (next
+ * frame) when there is none (reduced motion, desktop). A timeout backs up the
+ * transitionend that never fires when the height did not actually change.
+ */
+export function whenSheetSettled(cb) {
+  const panel = el('panel');
+  const ms = parseFloat(getComputedStyle(panel).transitionDuration) * 1000 || 0;
+  if (isDesktop() || ms === 0) {
+    requestAnimationFrame(() => cb());
+    return;
+  }
+  let done = false;
+  const finish = () => {
+    if (done) return;
+    done = true;
+    panel.removeEventListener('transitionend', onEnd);
+    cb();
+  };
+  const onEnd = (e) => {
+    if (e.target === panel && e.propertyName === 'height') finish();
+  };
+  panel.addEventListener('transitionend', onEnd);
+  setTimeout(finish, ms + 100);
+}
+
 function cycleSheet() {
   const states = sheetStates();
   setSheet(states[(states.indexOf(sheet) + 1) % states.length]);
@@ -254,6 +280,14 @@ export function initPanel({ onChromeChange, onTabChange }) {
   wireTabs();
 
   el('panel-collapse').addEventListener('click', () => setPanelCollapsed(true));
+  // The collapsed panel is inert, so the skip link's jump to #liste would
+  // leave focus on <body> (#70): open the panel first, then let the link's
+  // default jump move focus into the list.
+  document.querySelector('.skip-link')?.addEventListener('click', () => {
+    if (isDesktop() && document.body.classList.contains('panel-collapsed')) {
+      setPanelCollapsed(false, { moveFocus: false });
+    }
+  });
   el('panel-open').addEventListener('click', () => setPanelCollapsed(false));
 
   // Crossing the breakpoint: a phone has no collapsed side panel, a desktop no

@@ -10,7 +10,7 @@ Suggested labels: `setup`, `data`, `frontend`, `a11y`, `docs`, `enhancement`.
 > [refinement process](./PROZESS.md).
 
 **Status legend:** ✅ done · 🟡 partial / open · ⬜ open
-**As of:** 2026-12-21 (**#49, #51, #52, #53, #54, #56, #57, #59, #61, #62, #63–#67, #71, #72, #73 and #74–#76 done, #58 and #60 partial**,
+**As of:** 2026-12-21 (**#49, #51, #52, #53, #54, #56, #57, #59, #61, #62, #63–#67, #69, #70, #71, #72, #73 and #74–#76 done, #58 and #60 partial**,
 see the list below; **#77 added and done** the same day: the data workflow
 now uses `actions/checkout` and `actions/setup-node` `@v5`, like the Tests
 workflow, the follow-up noted in #61; **2026-10-18: #40–#76 added:** the 37 findings of a
@@ -21,10 +21,10 @@ number plus 39.
   "bus" in street names, the legal pages' back links, the growing search bar
   and the CHANGELOG intro.
 - **#49–#76 are open**, except: **#49, #51, #52, #53, #54, #56, #57, #59, #61, #62,
-  #63–#67, #71, #72, #73 and #74–#76 are done** (2026-12-21: after a failed
+  #63–#67, #69, #70, #71, #72, #73 and #74–#76 are done** (2026-12-21: after a failed
   load the status line keeps its error through filter clicks and the language
   switch; a late search answer no longer replaces a district chosen after it;
-  on a landscape phone a row tap shows its popup above the lowered sheet; "Neu laden" works in a second window; offline, a link to a page
+  on a landscape phone a row tap shows its popup above the lowered sheet; a keyboard selection from a full sheet scrolls the focused row back into view once the sheet has settled (#69); the skip link opens the collapsed desktop panel before it jumps (#70); "Neu laden" works in a second window; offline, a link to a page
   that is not cached, the feed for one, redirects to the working start page; a malformed numeric entity no longer stops the data
   run; the feed drops characters XML forbids; the data commit is rebased onto
   whatever landed during the run; the data build runs on Node 22 like CI; the
@@ -107,7 +107,7 @@ and dragging the outer one scrolled the whole feed out of the frame.)
 > optional), #37 (light-mode Teil marker contrast on the map), #38 (new
 > portal preview images, after the A-14 release) and #49–#76, the review's
 > remaining findings (#49–#67 "should fix", #68–#76 "nice to have"; #50 and
-> #55 still need a decision). **#36** (CI test run) was
+> #55 still need a decision) — except those the "As of" list above marks done (2026-12-21). **#36** (CI test run) was
 > added and done on 2026-10-17, as step 0 of the interface rebuild A-14.
 > **A-14 and A-15 are implemented**. #23, #33 and #35 are moot since then and
 > stay ✅ with a dated note. **A-16, A-2 and A-17 followed on 2026-10-18**, and
@@ -991,7 +991,7 @@ These are the review's other 28 findings. Their numbers follow the review: the
 backlog number is the review number plus 39, as for #40–#48. Each case below
 was checked at the lines it names, and each fix is the smallest the review
 found. The review counts #49–#67 as "should fix" (rarer bugs, risks and
-missing tests) and #68–#76 as "nice to have". None is fixed yet.
+missing tests) and #68–#76 as "nice to have". Those done on 2026-12-21 are marked ✅ below.
 
 ### ✅ #49 After a load error the status line gives the wrong advice
 Status: done (review finding 10)
@@ -1350,8 +1350,8 @@ English. The German text prints the radius as "1.5 km" (`km: RADIUS_KM` in
 the language callback, and format the radius with `toLocaleString`.
 **DoD:** checked in DE and EN. (Label: `frontend`)
 
-### ⬜ #69 Keyboard: after a selection from a full sheet the focused row is hidden
-Status: ready-for-agent (review finding 30)
+### ✅ #69 Keyboard: after a selection from a full sheet the focused row is hidden
+Status: done (2026-12-21) (review finding 30)
 
 A list selection lowers a full sheet to half (`src/app.js:90`), and the row
 with keyboard focus ends up below the screen edge (WCAG 2.4.11). **Fix:**
@@ -1359,14 +1359,32 @@ scroll the row into view once the sheet has settled.
 **DoD:** checked with Enter on the lowest visible row of a full sheet.
 (Label: `a11y`)
 
-### ⬜ #70 The skip link does nothing while the desktop panel is collapsed
-Status: ready-for-agent (review finding 31)
+**Done:** `selectFeature()` now calls `whenSheetSettled()` (new in
+`src/ui/panel.js`: the panel's `height` transitionend, a timeout as backup,
+the next frame when there is no transition) and then
+`scrollListItemIntoView()`. Checked in Playwright at 414 × 896 with Enter on
+the lowest fully visible row of a full sheet: in the `before/` checkout the
+focused row ended at 1032–1172 px, below the 896-px screen; now it sits at
+747–887 px inside the half sheet's body, focus ring visible.
+`CACHE_SHELL` → `v35`.
+
+### ✅ #70 The skip link does nothing while the desktop panel is collapsed
+Status: done (2026-12-21) (review finding 31)
 
 The collapsed panel is `inert` (`src/ui/panel.js:204`), so "Zur
 Baustellen-Liste springen" leaves focus on `<body>`. **Fix:** a click on the
 skip link opens the panel first.
 **DoD:** with the panel collapsed, the skip link lands focus in the list.
 (Label: `a11y`)
+
+**Done:** `initPanel()` hears a click on `.skip-link`; on desktop with the
+panel collapsed it calls `setPanelCollapsed(false, { moveFocus: false })`, so
+`inert` is gone before the link's default jump to `#liste`. Checked in
+Playwright at 1280 × 800 with Enter on the skip link: in the `before/`
+checkout focus stayed on `<body>` and the panel stayed collapsed; now the
+panel opens, focus is on `#liste` and the next Tab reaches the first row. The
+open panel and the phone's collapsed sheet behave as before.
+`CACHE_SHELL` → `v35`.
 
 ### ✅ #71 The quality report misdates sites in a local run
 Status: done (review finding 32)
