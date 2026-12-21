@@ -15,6 +15,8 @@
 //
 // Eingabe: normalisierte Records (von build-data.mjs erzeugt) + Zähler-Statistik.
 
+import { parseDate } from '../src/lib/format.js';
+
 const KA_BBOX = { lonMin: 8.2, lonMax: 8.6, latMin: 48.9, latMax: 49.1 };
 const MAX_EXAMPLES = 10;
 
@@ -54,8 +56,10 @@ export function analyzeQuality(records, stats, now = new Date()) {
 
     if (r.von && r.bis && r.bis < r.von) dateIssues.endeVorBeginn.push(`${label(r)} (${r.von} → ${r.bis})`);
     if (r.bis) {
-      const end = new Date(r.bis);
-      if (!isNaN(end) && end < today) dateIssues.abgelaufen.push(`${label(r)} (bis ${r.bis})`);
+      // parseDate, not new Date: a date-only string would be UTC midnight,
+      // compared here with local midnight (#71).
+      const end = parseDate(r.bis);
+      if (end && end < today) dateIssues.abgelaufen.push(`${label(r)} (bis ${r.bis})`);
     }
     // A-12/E6: Vorgänge, die erst später beginnen. Kein Mangel — die Beobachtung
     // selbst. Der WFS liefert bisher ausschließlich laufende Vorgänge, weshalb
@@ -65,8 +69,8 @@ export function analyzeQuality(records, stats, now = new Date()) {
     // neu bewerten. Bewusst NICHT in summarizeQuality()s problems-Summe (gleiche
     // Trennung wie bei hasArea, A-7/E9).
     if (r.von) {
-      const start = new Date(r.von);
-      if (!isNaN(start) && start > today) dateIssues.startetSpaeter.push(`${label(r)} (ab ${r.von})`);
+      const start = parseDate(r.von);
+      if (start && start > today) dateIssues.startetSpaeter.push(`${label(r)} (ab ${r.von})`);
     }
 
     if (

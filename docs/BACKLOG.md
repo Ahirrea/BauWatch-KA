@@ -10,7 +10,7 @@ Suggested labels: `setup`, `data`, `frontend`, `a11y`, `docs`, `enhancement`.
 > [refinement process](./PROZESS.md).
 
 **Status legend:** ✅ done · 🟡 partial / open · ⬜ open
-**As of:** 2026-12-21 (**#56, #57, #59, #61 and #62 done, #58 and #60 partial**,
+**As of:** 2026-12-21 (**#56, #57, #59, #61, #62 and #71 done, #58 and #60 partial**,
 see the list below; **#77 added and done** the same day: the data workflow
 now uses `actions/checkout` and `actions/setup-node` `@v5`, like the Tests
 workflow, the follow-up noted in #61; **2026-10-18: #40–#76 added:** the 37 findings of a
@@ -20,12 +20,13 @@ number plus 39.
   precache, other sites' caches, the full-sheet camera, the marker-tap scroll,
   "bus" in street names, the legal pages' back links, the growing search bar
   and the CHANGELOG intro.
-- **#49–#76 are open**, except: **#56, #57, #59, #61 and #62 are done**
+- **#49–#76 are open**, except: **#56, #57, #59, #61, #62 and #71 are done**
   (2026-12-21: a malformed numeric entity no longer stops the data run; the
   feed drops characters XML forbids; the data commit is rebased onto whatever
   landed during the run; the data build runs on Node 22 like CI; the Tests
   workflow runs in `Europe/Berlin`, so the time-zone regression tests can
-  fail there). **#58 is
+  fail there; a local quality report no longer lists sites starting today as
+  starting later). **#58 is
   partial** (cron moved to minute 17; the one-week comparison is due a week
   after it lands on `main`, 2026-12-28 at the earliest). **#60 is partial**
   (`paths-ignore` removed from the Tests workflow; the proof, a data-only
@@ -1266,8 +1267,8 @@ skip link opens the panel first.
 **DoD:** with the panel collapsed, the skip link lands focus in the list.
 (Label: `a11y`)
 
-### ⬜ #71 The quality report misdates sites in a local run
-Status: ready-for-agent (review finding 32)
+### ✅ #71 The quality report misdates sites in a local run
+Status: done (review finding 32)
 
 `new Date(r.bis)` and `new Date(r.von)` (`scripts/quality-report.mjs:57`, `:68`)
 read date-only strings as UTC midnight but compare them with local midnight. A
@@ -1276,6 +1277,19 @@ The Action's UTC runner is unaffected. **Fix:** use `parseDate` from
 `src/lib/format.js`.
 **DoD:** `test-quality.mjs` passes under `TZ=Europe/Berlin` with a site
 starting today. (Label: `data`)
+
+**Done 2026-12-21.** `analyzeQuality()` (`scripts/quality-report.mjs`) reads
+`von` and `bis` with `parseDate()` from `src/lib/format.js` (local midnight for
+date-only ISO) instead of `new Date()`; those were the file's only date-only
+parses, and it has no `toISOString()` day logic. `test-quality.mjs` adds a site
+starting today and one ending today, built from the runner's local date.
+Reverting the fix passes the test with `TZ=UTC` and fails it with
+`TZ=Europe/Berlin` (1 failure: the start today is listed as "beginnt erst
+später"); the end-today case shows the mirror bug west of UTC
+(`TZ=America/New_York`: listed as "abgelaufen"). With the fix it passes in all
+three zones. The full `npm test` is green with `TZ=Europe/Berlin` and in the
+default zone (UTC), with the expected placeholder-address WARN. `data/QUALITY.md`
+is unaffected: the Action runs in UTC, where both parses agree.
 
 ### ⬜ #72 A comment containing "/*" can hide modules from the UI guards
 Status: ready-for-agent (review finding 33)

@@ -71,6 +71,21 @@ check('… und wird trotzdem gezählt', mitZukunft.dateIssues.startetSpaeter.len
 // Der heutige Normalfall: keiner beginnt später, der Block sagt „keine".
 check('sauberer Datensatz -> niemand beginnt später', ohneZukunft.dateIssues.startetSpaeter.length === 0);
 
+// #71: a site starting or ending today, built from the runner's LOCAL date
+// (toISOString() would shift the day east of UTC). new Date('yyyy-mm-dd') is
+// UTC midnight, so east of UTC a start today looked like "beginnt erst später"
+// and west of UTC an end today like "abgelaufen". CI runs in Europe/Berlin.
+const jetzt = new Date();
+const pad = (n) => String(n).padStart(2, '0');
+const heute = `${jetzt.getFullYear()}-${pad(jetzt.getMonth() + 1)}-${pad(jetzt.getDate())}`;
+const heuteRep = analyzeQuality(
+  [rec({ vorgang: 'VH1', von: heute, bis: '2099-12-31' }), rec({ vorgang: 'VH2', von: '2020-01-01', bis: heute })],
+  stats,
+  jetzt,
+);
+check(`Beginn heute (${heute}) -> nicht „beginnt erst später"`, heuteRep.dateIssues.startetSpaeter.length === 0);
+check(`Ende heute (${heute}) -> nicht „abgelaufen"`, heuteRep.dateIssues.abgelaufen.length === 0);
+
 check('Sperrung-Werte aggregiert', r.sperrungWerte.some((w) => w.wert === 'mit Verkehrsbehinderung'));
 check('summarizeQuality liefert Text', typeof summarizeQuality(r) === 'string' && summarizeQuality(r).length > 0);
 check('renderQualityMarkdown enthält Überschrift', renderQualityMarkdown(r, '15.07.2026').startsWith('# Datenqualitäts-Report'));
