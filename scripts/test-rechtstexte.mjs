@@ -194,17 +194,17 @@ if (istPlatzhalter) {
 
 // --- 5. Drift „Code → Text": externe Hosts --------------------------------
 
-function jsDateien(verzeichnis) {
+function dateien(verzeichnis, endung) {
   const treffer = [];
   for (const eintrag of readdirSync(join(ROOT, verzeichnis))) {
     const rel = `${verzeichnis}/${eintrag}`;
-    if (statSync(join(ROOT, rel)).isDirectory()) treffer.push(...jsDateien(rel));
-    else if (eintrag.endsWith('.js')) treffer.push(rel);
+    if (statSync(join(ROOT, rel)).isDirectory()) treffer.push(...dateien(rel, endung));
+    else if (eintrag.endsWith(endung)) treffer.push(rel);
   }
   return treffer;
 }
 
-const frontend = jsDateien('src');
+const frontend = dateien('src', '.js');
 check('Frontend-Quellen gefunden (Absicherung greift)', frontend.length > 0);
 
 const hosts = new Set();
@@ -213,11 +213,40 @@ for (const datei of frontend) {
 }
 check('externe Hosts im Frontend gefunden (Absicherung greift)', hosts.size > 0);
 
+// #67: a browser fetches more than what the JS fetches. A stylesheet, script,
+// image or frame tag in index.html, and an @import or url() in the CSS, load
+// from their host on every visit (a web font sends every visitor's IP to its
+// host). Links (<a>) are not loaded until clicked and stay out. Comments are
+// stripped first: a commented-out tag loads nothing.
+const hostAus = (url) => url.trim().match(/^(?:https?:)?\/\/([a-z0-9.-]+)/i)?.[1].toLowerCase();
+const ressourcenHosts = new Map(); // host → where it was found
+const merke = (url, wo) => {
+  const host = hostAus(url);
+  if (host && !ressourcenHosts.has(host)) ressourcenHosts.set(host, wo);
+};
+const indexOhneKommentare = index.replace(/<!--[\s\S]*?-->/g, '');
+let ressourcenTags = 0;
+for (const tag of indexOhneKommentare.matchAll(/<(?:link|script|img|iframe|source)\b[^>]*>/gi)) {
+  ressourcenTags++;
+  for (const a of tag[0].matchAll(/\s(?:href|src|srcset)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/gi)) {
+    for (const teil of (a[1] ?? a[2] ?? a[3]).split(',')) merke(teil.trim().split(/\s+/)[0], 'index.html');
+  }
+}
+check('Ressourcen-Tags in index.html gefunden (Absicherung greift)', ressourcenTags > 0);
+const css = dateien('src', '.css');
+check('CSS-Quellen gefunden (Absicherung greift)', css.length > 0);
+for (const datei of css) {
+  const code = lies(datei).replace(/\/\*[\s\S]*?\*\//g, '');
+  for (const m of code.matchAll(/url\(\s*(?:"([^"]*)"|'([^']*)'|([^)]*))\s*\)/gi)) merke(m[1] ?? m[2] ?? m[3], datei);
+  for (const m of code.matchAll(/@import\s+(?:"([^"]*)"|'([^']*)')/gi)) merke(m[1] ?? m[2], datei);
+}
+for (const host of ressourcenHosts.keys()) hosts.add(host);
+
 for (const host of [...hosts].sort()) {
   check(
     `Drittdienst „${host}" ist im Datenschutzhinweis genannt`,
     datenschutz.toLowerCase().includes(host),
-    'neuer Drittdienst im Code, aber nicht im Hinweis beschrieben'
+    `neuer Drittdienst im Code (${ressourcenHosts.get(host) ?? 'src/**/*.js'}), aber nicht im Hinweis beschrieben`
   );
 }
 
@@ -265,13 +294,23 @@ function extractLocalStorageKeys(code) {
       continue;
     }
     const ident = arg.match(/^[A-Za-z_$][\w$]*$/);
-    if (!ident) continue;
-    const assign = code.match(new RegExp(`(?:const|let|var)\\s+${arg}\\s*=\\s*['"]([^'"]+)['"]`));
+    const assign =
+      ident && code.match(new RegExp(`(?:const|let|var)\\s+${arg}\\s*=\\s*['"]([^'"]+)['"]`));
     if (assign) keys.add(assign[1]);
+    // #73: anything else (a template string, KEYS.x, a call) used to be
+    // skipped, so its key could go live undocumented. Like a computed str()
+    // key in test-i18n, it fails: spell the key out or name a constant.
+    else unresolved.push(arg);
   }
   return keys;
 }
+const unresolved = [];
 const localStorageKeys = extractLocalStorageKeys(clientCode);
+check(
+  'jeder localStorage-Schlüssel ist ein Literal oder eine benannte Konstante (#73)',
+  unresolved.length === 0,
+  `nicht auflösbar: ${unresolved.join(', ')}`
+);
 check('localStorage-Nutzung im Frontend gefunden (Absicherung greift)', localStorageKeys.size > 0);
 const speicherAbschnitt =
   (datenschutz.match(/<h2>Speicherung auf Ihrem Gerät<\/h2>([\s\S]*?)(?=<h2>|$)/) || [])[1] || '';

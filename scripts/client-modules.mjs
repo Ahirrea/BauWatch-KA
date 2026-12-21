@@ -18,9 +18,12 @@ export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const ENTRY = 'src/app.js';
 
 // Comments are stripped before scanning, so a comment that mentions an import
-// doesn't add a phantom module. Naive on purpose: a `//` inside a string would
-// cut the rest of that line, which can only ever drop text, never an import.
-export const withoutComments = (s) => s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/[^\n]*/g, '');
+// doesn't add a phantom module. One pass, whichever comment opens first wins:
+// stripping block comments first let a `/*` inside a line comment (a path like
+// src/ui/ followed by an asterisk) swallow everything up to the next `*/`,
+// imports included (#72). Naive on purpose: a `//` inside a string still cuts
+// the rest of that line, which can only ever drop text, never an import.
+export const withoutComments = (s) => s.replace(/\/\*[\s\S]*?\*\/|\/\/[^\n]*/g, '');
 
 // Static `import … from`, bare `import '…'`, `export … from`, and dynamic
 // `import('…')` — relative specifiers only (the client has no bare imports).

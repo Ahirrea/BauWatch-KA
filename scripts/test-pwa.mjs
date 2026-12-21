@@ -12,7 +12,7 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { clientModules, functionBody } from './client-modules.mjs';
+import { clientModules, functionBody, withoutComments } from './client-modules.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -254,6 +254,27 @@ check('src/app.js has relative imports (the guard engages)', clientModule.length
 check('every client import resolves to a file', fehlendeModule.length === 0, fehlendeModule.join(', '));
 for (const { path } of clientModule) {
   check(`client module is precached: ${path}`, shellSet.has(path), path);
+}
+
+// #72: a line comment that contains "/*" (a path like src/ui/ plus an
+// asterisk) must not open a block comment that swallows the imports below it
+// — the graph would lose those modules and every guard built on it with them.
+{
+  const fixture = [
+    '// The feature modules live in src/ui/*, wired up here.',
+    "import { a } from './ui/a.js';",
+    "import './ui/b.js';",
+    '/* a real block comment */',
+    "export { c } from './ui/c.js';",
+  ].join('\n');
+  const stripped = withoutComments(fixture);
+  check(
+    'withoutComments keeps the imports after a line comment containing "/*" (#72)',
+    ["from './ui/a.js'", "import './ui/b.js'", "from './ui/c.js'"].every((x) => stripped.includes(x)) &&
+      !stripped.includes('src/ui/') &&
+      !stripped.includes('real block comment'),
+    JSON.stringify(stripped)
+  );
 }
 
 // --- Registrierung ---------------------------------------------------------

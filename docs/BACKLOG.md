@@ -10,7 +10,7 @@ Suggested labels: `setup`, `data`, `frontend`, `a11y`, `docs`, `enhancement`.
 > [refinement process](./PROZESS.md).
 
 **Status legend:** ✅ done · 🟡 partial / open · ⬜ open
-**As of:** 2026-12-21 (**#56, #57, #59, #61, #62, #63–#66 and #71 done, #58 and #60 partial**,
+**As of:** 2026-12-21 (**#56, #57, #59, #61, #62, #63–#67, #71, #72 and #73 done, #58 and #60 partial**,
 see the list below; **#77 added and done** the same day: the data workflow
 now uses `actions/checkout` and `actions/setup-node` `@v5`, like the Tests
 workflow, the follow-up noted in #61; **2026-10-18: #40–#76 added:** the 37 findings of a
@@ -20,15 +20,18 @@ number plus 39.
   precache, other sites' caches, the full-sheet camera, the marker-tap scroll,
   "bus" in street names, the legal pages' back links, the growing search bar
   and the CHANGELOG intro.
-- **#49–#76 are open**, except: **#56, #57, #59, #61, #62, #63–#66 and #71
-  are done** (2026-12-21: a malformed numeric entity no longer stops the data
+- **#49–#76 are open**, except: **#56, #57, #59, #61, #62, #63–#67, #71,
+  #72 and #73 are done** (2026-12-21: a malformed numeric entity no longer stops the data
   run; the feed drops characters XML forbids; the data commit is rebased onto
   whatever landed during the run; the data build runs on Node 22 like CI; the
   Tests workflow runs in `Europe/Berlin`, so the time-zone regression tests can
   fail there; tests now guard that each watched field reaches the feed, that
   the snapshot carries the attribution, that a site's id is its
   vorgangsnummer and that an unreadable history file is left alone; a local
-  quality report no longer lists sites starting today as starting later).
+  quality report no longer lists sites starting today as starting later; the
+  privacy-notice check also reads the resource tags of `index.html` and the
+  CSS, a `/*` inside a line comment no longer hides modules from the UI
+  guards, and a localStorage key the check cannot resolve fails it).
   **#58 is
   partial** (cron moved to minute 17; the one-week comparison is due a week
   after it lands on `main`, 2026-12-28 at the earliest). **#60 is partial**
@@ -1258,8 +1261,8 @@ Changing the non-array `null` to `[]` fails the `{}` case, changing the
 catch's `null` to `[]` fails the broken case, and returning `null` for a
 missing file fails the missing case (1 failure each).
 
-### ⬜ #67 The privacy-notice check reads only JavaScript
-Status: ready-for-agent (review finding 28)
+### ✅ #67 The privacy-notice check reads only JavaScript
+Status: done (review finding 28)
 
 `test-rechtstexte.mjs` collects external hosts only from `src/**/*.js`. A
 Google Font in `index.html`, or one pulled in by `@import` in the CSS, would
@@ -1268,6 +1271,16 @@ also scan resource tags in `index.html` (`link`, `script`, `img`, `iframe`;
 not `a`) and `src/**/*.css`.
 **DoD:** a font link from an undocumented host fails the test. (Label:
 `docs`)
+
+**Done 2026-12-21.** `test-rechtstexte.mjs` also collects hosts from the
+`href`/`src`/`srcset` of `link`, `script`, `img`, `iframe` and `source` tags in
+`index.html` (HTML comments stripped, `<a>` left out) and from `url(…)` and
+`@import` in `src/**/*.css` (CSS comments stripped); protocol-relative URLs
+count. The current code has no such host. A Google Fonts `<link>` in
+`index.html`, an `@import url("https://fonts.googleapis.com/…")` in
+`src/shell.css` and an `@import '…'` in `src/styles.css` each fail the test
+(1 failure: `fonts.googleapis.com` not named, with the file it was found in);
+the old test passed all three.
 
 ### ⬜ #68 The language switch leaves the search line German; German shows "1.5 km"
 Status: ready-for-agent (review finding 29)
@@ -1321,8 +1334,8 @@ three zones. The full `npm test` is green with `TZ=Europe/Berlin` and in the
 default zone (UTC), with the expected placeholder-address WARN. `data/QUALITY.md`
 is unaffected: the Action runs in UTC, where both parses agree.
 
-### ⬜ #72 A comment containing "/*" can hide modules from the UI guards
-Status: ready-for-agent (review finding 33)
+### ✅ #72 A comment containing "/*" can hide modules from the UI guards
+Status: done (review finding 33)
 
 `withoutComments()` (`scripts/client-modules.mjs:23`) strips block comments
 first, so `/*` inside a `//` comment (for example "src/ui/*") swallows
@@ -1330,14 +1343,34 @@ everything up to the next `*/`, imports included. No such comment exists
 today. **Fix:** strip whole `//` lines first, then block comments.
 **DoD:** a fixture with such a comment keeps its imports. (Label: `setup`)
 
-### ⬜ #73 The storage-key check skips keys it cannot resolve
-Status: ready-for-agent (review finding 34)
+**Done 2026-12-21.** `withoutComments()` strips both kinds in one pass,
+whichever opens first (`/\/\*[\s\S]*?\*\/|\/\/[^\n]*/g`), so a `/*` inside a
+line comment stays part of that line; a `//` inside a string cuts the line as
+before. `test-pwa.mjs` checks a fixture (a `// … src/ui/*` line above two
+imports, a block comment, an `export … from`): the old function kept only the
+last line (1 failure), the new one keeps all three. Seeded in `src/app.js` (the
+comment above the imports, a block comment after them), the old function
+shrank the module graph from 22 modules to 1: `test-pwa`, `test-theme` and
+`test-changelog-feed` failed, while `test-attribution` and `test-i18n` stayed
+green over the single file. With the fix the graph stays at 22 and all five
+are green.
+
+### ✅ #73 The storage-key check skips keys it cannot resolve
+Status: done (review finding 34)
 
 The localStorage key check (`scripts/test-rechtstexte.mjs:266`) resolves only
 string literals and `const` names. It skips a template string or `KEYS.filter`
 without failing, so such a key could go live undocumented. **Fix:** fail on an
 argument it cannot resolve, as `test-i18n` does for `str()`.
 **DoD:** `localStorage.setItem(KEYS.x, …)` fails the test. (Label: `docs`)
+
+**Done 2026-12-21.** `extractLocalStorageKeys()` collects every argument that
+is neither a string literal nor the name of a `const`/`let`/`var` assigned a
+string, and a new check fails on any of them. The current code passes (both
+keys go through `SPRACHE_KEY`/`THEME_KEY` or a literal). A
+`localStorage.setItem(KEYS.x, '1')` and a ``localStorage.setItem(`bauwatch.${n}`, '1')``
+seeded in `src/ui/theme.js` each fail it (1 failure, naming the argument); the
+old test passed both.
 
 ### ⬜ #74 Dead bootstrap block in the build
 Status: ready-for-agent (review finding 35)
