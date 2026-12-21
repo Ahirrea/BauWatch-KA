@@ -6,9 +6,16 @@
   <link rel="self" type="application/atom+xml" href="https://ahirrea.github.io/BauWatch-KA/feeds/alle.xml"/>
   <link rel="alternate" type="text/html" href="https://ahirrea.github.io/BauWatch-KA/"/>
   <icon>https://ahirrea.github.io/BauWatch-KA/icons/icon-192.png</icon>
-  <updated>2026-12-21T05:04:25.865Z</updated>
+  <updated>2026-12-21T17:53:38.976Z</updated>
   <author><name>BauWatch-KA</name></author>
   <rights>Datensatz „Baustellen&quot;, Stadt Karlsruhe, Lizenz CC-BY 4.0</rights>
+  <entry>
+    <id>tag:ahirrea.github.io,2026:BauWatch-KA/changes/2026-12-21T17:53:38.976Z</id>
+    <title>21.12.2026, 18:53 — 1 entfernt, 3 geändert</title>
+    <updated>2026-12-21T17:53:38.976Z</updated>
+    <link rel="alternate" type="text/html" href="https://ahirrea.github.io/BauWatch-KA/"/>
+    <content type="html">&lt;ul&gt;&lt;li&gt;➖ &lt;s&gt;Kirschstraße zw. Turnerstraße und Rehinhafenstraße&lt;/s&gt; (Daxlanden)&lt;/li&gt;&lt;li&gt;✏️ Gartenstraße zw. Brauerstraße u. Kriegstraße (Südweststadt) — Ende: 2027-02-21 → 2027-04-20&lt;/li&gt;&lt;li&gt;✏️ Knoten Brauerstraße / Reinhold-Frank-Straße / Kriegsstraße / Gartenstraße (Südweststadt) — Ende: 2027-04-18 → 2027-04-17&lt;/li&gt;&lt;li&gt;✏️ Schlossplatz zw. Herrenstraße u. Zirkel (Innenstadt-West) — Ende: 2027-07-30 → 2027-07-31&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
   <entry>
     <id>tag:ahirrea.github.io,2026:BauWatch-KA/changes/2026-12-21T05:04:25.865Z</id>
     <title>21.12.2026, 06:04 — 1 entfernt</title>

@@ -2,6 +2,13 @@
 
 Automatisch von der Daten-Action gepflegt. Neueste Änderung zuerst.
 
+## 21.12.2026, 18:53 — 1 entfernt, 3 geändert (gesamt 127)
+
+- ➖ ~~Kirschstraße zw. Turnerstraße und Rehinhafenstraße~~
+- ✏️ Gartenstraße zw. Brauerstraße u. Kriegstraße — Ende: 2027-02-21 → 2027-04-20
+- ✏️ Knoten Brauerstraße / Reinhold-Frank-Straße / Kriegsstraße / Gartenstraße — Ende: 2027-04-18 → 2027-04-17
+- ✏️ Schlossplatz zw. Herrenstraße u. Zirkel — Ende: 2027-07-30 → 2027-07-31
+
 ## 21.12.2026, 06:04 — 1 entfernt (gesamt 128)
 
 - ➖ ~~Pastor-Felke-Straße Kreuzungsbereich Werthmannstraße~~
