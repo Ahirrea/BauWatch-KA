@@ -400,10 +400,11 @@ function writeAtomic(path, content) {
 // The existing data/history.json (A-16). Missing → the history starts here.
 // Unreadable → null: this run leaves the file alone rather than replace a
 // long history with a single day (the backfill or Git can restore it).
-function loadHistory() {
-  if (!existsSync(HISTORY_FILE)) return [];
+// Exported with a path parameter for test-history.mjs (#66).
+function loadHistory(file = HISTORY_FILE) {
+  if (!existsSync(file)) return [];
   try {
-    const parsed = JSON.parse(readFileSync(HISTORY_FILE, 'utf8'));
+    const parsed = JSON.parse(readFileSync(file, 'utf8'));
     return Array.isArray(parsed) ? parsed : null;
   } catch {
     return null;
@@ -646,4 +647,4 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   });
 }
 
-export { pick, isKarlsruhe, buildFeature, buildArea, dedupeFeatures, representativePoint, prependChangelogText, main };
+export { pick, isKarlsruhe, buildFeature, buildArea, dedupeFeatures, representativePoint, prependChangelogText, loadHistory, main };

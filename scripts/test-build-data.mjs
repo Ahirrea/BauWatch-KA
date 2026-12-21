@@ -138,6 +138,11 @@ check(
 check('geometry bleibt der Marker-Punkt (E1)', mitFlaeche.geometry.type === 'Point');
 check('Ring bleibt geschlossen', mitFlaeche.properties.area.coordinates[0].length === RING.length);
 
+// #65: the feature id is the vorgangsnummer, not the per-geometry WFS id —
+// the diff keys on it, so swapping the two would report every site as
+// removed and added in the next run.
+check('id ist die vorgangsnummer (V-1), nicht die Geometrie-id', mitFlaeche.properties.id === 'V-1');
+
 for (const [name, leer] of [
   ['leeres Array', []],
   ['null', null],

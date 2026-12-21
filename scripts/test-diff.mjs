@@ -1,7 +1,7 @@
 // Testscript für diff-data.mjs — prüft die Änderungserkennung.
 // Ausführen: node scripts/test-diff.mjs (Exit 0 = ok, 1 = Fehler)
 
-import { diffFeatures, hasChanges, summaryLine, summaryMarkdown } from './diff-data.mjs';
+import { changelogEntry, diffFeatures, hasChanges, summaryLine, summaryMarkdown } from './diff-data.mjs';
 
 let failed = 0;
 function check(name, cond) {
@@ -58,6 +58,26 @@ const dateMd = summaryMarkdown(
 );
 check('konkrete Notiz nennt das Feld', dateMd.includes('Ende:'));
 check('keine generische Notiz bei konkretem Feld', !dateMd.includes('sonstige Angaben aktualisiert'));
+
+// #63: each of the six WATCH_FIELDS reaches the feed on its own. Only a change
+// in a watched field gets a concrete note, and changelogEntry() drops cases
+// whose only note is the generic one — so a field deleted from WATCH_FIELDS
+// vanishes from "Neu" and the feed (Teil → Voll, for ampel) without this.
+const watched = [
+  ['ampel', 'Sperrgrad', 'voll'],
+  ['von', 'Beginn', '2026-07-15'],
+  ['bis', 'Ende', '2026-08-01'],
+  ['titel', 'Bezeichnung', 'Y'],
+  ['verursacher', 'Verursacher', 'Z'],
+  ['info', 'Info', 'neue Info'],
+];
+for (const [field, label, value] of watched) {
+  const base = mk('A', 'X', '2026-07-25');
+  const changed = { ...base, properties: { ...base.properties, [field]: value } };
+  const entry = changelogEntry(diffFeatures([base], [changed]), '2026-07-20T00:00:00Z', 1);
+  const notes = entry.geaendert.length === 1 ? entry.geaendert[0].changes : [];
+  check(`Feed-Eintrag bei geändertem ${field} nennt ${label}`, notes.some((n) => n.startsWith(label)));
+}
 
 if (failed > 0) {
   console.error(`\n${failed} Test(s) fehlgeschlagen.`);

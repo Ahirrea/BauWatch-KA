@@ -10,7 +10,7 @@ Suggested labels: `setup`, `data`, `frontend`, `a11y`, `docs`, `enhancement`.
 > [refinement process](./PROZESS.md).
 
 **Status legend:** ✅ done · 🟡 partial / open · ⬜ open
-**As of:** 2026-12-21 (**#56, #57, #59, #61, #62 and #71 done, #58 and #60 partial**,
+**As of:** 2026-12-21 (**#56, #57, #59, #61, #62, #63–#66 and #71 done, #58 and #60 partial**,
 see the list below; **#77 added and done** the same day: the data workflow
 now uses `actions/checkout` and `actions/setup-node` `@v5`, like the Tests
 workflow, the follow-up noted in #61; **2026-10-18: #40–#76 added:** the 37 findings of a
@@ -20,13 +20,16 @@ number plus 39.
   precache, other sites' caches, the full-sheet camera, the marker-tap scroll,
   "bus" in street names, the legal pages' back links, the growing search bar
   and the CHANGELOG intro.
-- **#49–#76 are open**, except: **#56, #57, #59, #61, #62 and #71 are done**
-  (2026-12-21: a malformed numeric entity no longer stops the data run; the
-  feed drops characters XML forbids; the data commit is rebased onto whatever
-  landed during the run; the data build runs on Node 22 like CI; the Tests
-  workflow runs in `Europe/Berlin`, so the time-zone regression tests can
-  fail there; a local quality report no longer lists sites starting today as
-  starting later). **#58 is
+- **#49–#76 are open**, except: **#56, #57, #59, #61, #62, #63–#66 and #71
+  are done** (2026-12-21: a malformed numeric entity no longer stops the data
+  run; the feed drops characters XML forbids; the data commit is rebased onto
+  whatever landed during the run; the data build runs on Node 22 like CI; the
+  Tests workflow runs in `Europe/Berlin`, so the time-zone regression tests can
+  fail there; tests now guard that each watched field reaches the feed, that
+  the snapshot carries the attribution, that a site's id is its
+  vorgangsnummer and that an unreadable history file is left alone; a local
+  quality report no longer lists sites starting today as starting later).
+  **#58 is
   partial** (cron moved to minute 17; the one-week comparison is due a week
   after it lands on `main`, 2026-12-28 at the earliest). **#60 is partial**
   (`paths-ignore` removed from the Tests workflow; the proof, a data-only
@@ -1190,8 +1193,8 @@ give different instants; ISO is not local midnight). Going back to
 (2 failures: both dates lose a calendar day). The full `npm test` is green in
 both zones, with the expected placeholder-address WARN.
 
-### ⬜ #63 The Sperrgrad note for the feed is untested
-Status: ready-for-agent (review finding 24)
+### ✅ #63 The Sperrgrad note for the feed is untested
+Status: done (review finding 24)
 
 Only changes to the six `WATCH_FIELDS` (`scripts/diff-data.mjs`) reach "Neu"
 and the feed (#28). The test checks only that an ampel change counts as a
@@ -1200,16 +1203,29 @@ change. If `['ampel', 'Sperrgrad']` is deleted, the suite stays green and Teil
 and assert the entry reaches the feed.
 **DoD:** deleting any watched field fails `test-diff.mjs`. (Label: `data`)
 
-### ⬜ #64 The licence check skips a missing attribution
-Status: ready-for-agent (review finding 25)
+**Done 2026-12-21.** `test-diff.mjs` changes each of the six fields in turn
+and asserts that the `changelogEntry()` result has one changed case whose
+notes name the field's label. Deleting each watched field from `WATCH_FIELDS`
+in turn fails the test: `['ampel', 'Sperrgrad']`, `von`, `titel`,
+`verursacher` and `info` with 1 failure each (the new feed check for that
+field), `bis` with 4 (the three older checks on "Ende" fail too).
+
+### ✅ #64 The licence check skips a missing attribution
+Status: done (review finding 25)
 
 `if (attrConst && daten.attribution)` (`scripts/test-attribution.mjs:157`)
 checks only when the field exists. If the build drops `attribution` from the
 snapshot, the suite stays green. **Fix:** `if (attrConst)`.
 **DoD:** a snapshot without `attribution` fails the test. (Label: `data`)
 
-### ⬜ #65 No test checks that a site's id is its vorgangsnummer
-Status: ready-for-agent (review finding 26)
+**Done 2026-12-21.** `scripts/test-attribution.mjs` checks `if (attrConst)`.
+With `attribution` dropped from a temporary copy of `data/baustellen.geojson`
+the test fails (1 failure: `Datei: "undefined"`); with the old condition
+restored the same snapshot passes. The committed snapshot was restored
+unchanged.
+
+### ✅ #65 No test checks that a site's id is its vorgangsnummer
+Status: done (review finding 26)
 
 Swap the two `pick()` calls in `buildFeature()` (`scripts/build-data.mjs:351`)
 and the suite stays green. The next run would then report all 166 sites as
@@ -1217,8 +1233,13 @@ removed and added. **Fix:** one assertion in `test-build-data.mjs`: `id ===
 'V-1'` (the fixture's per-geometry `id` differs).
 **DoD:** swapping the two picks fails the test. (Label: `data`)
 
-### ⬜ #66 The history file's protection is untested
-Status: ready-for-agent (review finding 27)
+**Done 2026-12-21.** `test-build-data.mjs` asserts `properties.id === 'V-1'`
+on a built feature (the fixture's per-geometry `id` is
+`baustellen_aktuell.1`). Swapping the two `pick()` calls in `buildFeature()`
+fails it (1 failure).
+
+### ✅ #66 The history file's protection is untested
+Status: done (review finding 27)
 
 `loadHistory()` returns `null` for an unreadable file, so the run leaves the
 file alone (ADR-006). If it returned `[]` like its neighbour
@@ -1227,6 +1248,15 @@ days with one. **Fix:** export it with a path parameter and test three cases:
 broken → `null`, `{}` → `null`, missing → `[]`.
 **DoD:** changing either `null` to `[]` fails `test-history.mjs`. (Label:
 `data`)
+
+**Done 2026-12-21.** `loadHistory(file = HISTORY_FILE)` is exported from
+`scripts/build-data.mjs`; the build still calls it without an argument, and
+the module still does nothing on import. `test-history.mjs` writes a broken
+file and `{}` to a temporary directory in the OS temp dir (removed
+afterwards) and checks broken → `null`, `{}` → `null`, missing → `[]`.
+Changing the non-array `null` to `[]` fails the `{}` case, changing the
+catch's `null` to `[]` fails the broken case, and returning `null` for a
+missing file fails the missing case (1 failure each).
 
 ### ⬜ #67 The privacy-notice check reads only JavaScript
 Status: ready-for-agent (review finding 28)

@@ -7,10 +7,12 @@
 // the workflow commits an explicit file list, and a history it does not list
 // is never committed — silently.
 
-import { readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { historyEntry, serializeHistory, upsertHistory } from './history.mjs';
+import { loadHistory } from './build-data.mjs';
 import { berlinDate, changeOver, fillHistory, historyExtremes, summarize } from '../src/lib/stats.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -129,6 +131,25 @@ check('historyEntry: an unknown Sperrgrad still counts toward total', historyEnt
     addLines.some((l) => l.split(/\s+/).includes('data/history.json')),
     addLines.join(' | ')
   );
+}
+
+// --- loadHistory: an unreadable file is left alone (ADR-006, #66) ----------
+// null tells the build to skip the history this run; [] would make it write a
+// one-day history over the long one. Only a missing file starts afresh.
+{
+  const dir = mkdtempSync(join(tmpdir(), 'bauwatch-history-'));
+  try {
+    const broken = join(dir, 'broken.json');
+    writeFileSync(broken, '[{"datum": "2026-12-20"', 'utf8');
+    const object = join(dir, 'object.json');
+    writeFileSync(object, '{}', 'utf8');
+    check('loadHistory: broken JSON → null (file left alone)', loadHistory(broken) === null);
+    check('loadHistory: {} → null (file left alone)', loadHistory(object) === null);
+    const missing = loadHistory(join(dir, 'missing.json'));
+    check('loadHistory: missing file → [] (history starts here)', Array.isArray(missing) && missing.length === 0);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 }
 
 if (failed > 0) {

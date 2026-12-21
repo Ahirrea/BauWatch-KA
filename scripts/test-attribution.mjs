@@ -151,10 +151,10 @@ if (attrConst && existsSync(join(ROOT, 'feeds', 'alle.xml'))) {
   check('feeds/alle.xml: <rights> ist wortgleich mit ATTRIBUTION', decoded === attrConst[1], `Feed: "${decoded}"`);
 }
 
-// Der Datenschnappschuss selbst führt dasselbe Feld — mitprüfen, solange er da ist.
+// The data snapshot carries the same field; a missing one fails too (#64).
 try {
   const daten = JSON.parse(lies('data/baustellen.geojson'));
-  if (attrConst && daten.attribution) {
+  if (attrConst) {
     check(
       'data/baustellen.geojson trägt dieselbe Namensnennung',
       daten.attribution === attrConst[1],
