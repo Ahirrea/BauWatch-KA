@@ -27,6 +27,10 @@ async function geocode(query) {
 }
 
 let searchBusy = false;
+// Every search gets a number; clearSearch() moves it on too. An answer whose
+// number is no longer current is dropped: a district chosen while Nominatim
+// was still answering would otherwise be replaced by the late search (#51).
+let searchSeq = 0;
 
 /**
  * Wires the search form. `onResult(hit)` runs after state.search is set,
@@ -43,12 +47,14 @@ export function wireSearch({ onResult, onReset }) {
     e.preventDefault();
     const q = input.value.trim();
     if (!q || searchBusy) return;
+    const seq = ++searchSeq;
     searchBusy = true;
     btn.disabled = true;
     status.classList.remove('is-error');
     status.textContent = str('searchStatusSearching');
     try {
       const hit = await geocode(q);
+      if (seq !== searchSeq) return;
       if (!hit) {
         status.classList.add('is-error');
         status.textContent = str('searchStatusNotFound');
@@ -59,12 +65,17 @@ export function wireSearch({ onResult, onReset }) {
       resetBtn.hidden = false;
       onResult(hit);
     } catch (err) {
+      if (seq !== searchSeq) return;
       status.classList.add('is-error');
       status.textContent = str('searchStatusError');
       console.error(err);
     } finally {
-      searchBusy = false;
-      netzZustand();
+      // A stale search leaves the busy flag alone: clearSearch() released it,
+      // and a newer search may hold it by now.
+      if (seq === searchSeq) {
+        searchBusy = false;
+        netzZustand();
+      }
     }
   });
 
@@ -103,6 +114,11 @@ export function wireSearch({ onResult, onReset }) {
  * reset button adds the camera move on top.
  */
 export function clearSearch() {
+  // Drops a search still waiting for Nominatim as well (#51), and frees the
+  // button it was holding.
+  searchSeq++;
+  searchBusy = false;
+  el('search-btn').disabled = !navigator.onLine;
   state.search = null;
   el('search-reset').hidden = true;
   el('search-status').textContent = '';

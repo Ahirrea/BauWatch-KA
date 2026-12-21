@@ -243,10 +243,10 @@ wireDistrictFilter((name) => {
     clearDistrictOutline();
     setViewInVisibleArea(KA_CENTER, 13, { animate });
   } else {
-    if (state.search) {
-      clearSearch();
-      clearSearchCircle();
-    }
+    // Always, not only with a result on screen: a search still waiting for
+    // its answer would otherwise replace the district when it lands (#51).
+    clearSearch();
+    clearSearchCircle();
     const bounds = showDistrictOutline(districtFeature(name));
     if (bounds) fitInVisibleArea(bounds, { animate });
   }

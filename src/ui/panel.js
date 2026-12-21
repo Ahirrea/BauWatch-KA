@@ -93,7 +93,10 @@ export function syncHandleLabel() {
 
 export function setSheet(next) {
   if (isDesktop()) return;
-  if (!sheetStates().includes(next)) next = openState();
+  // No half sheet on short screens: a step down to "half" (a list
+  // selection from the full sheet) goes to collapsed, or the popup would open
+  // behind a full sheet (#52). Anything else unknown opens the sheet.
+  if (!sheetStates().includes(next)) next = next === 'half' ? 'collapsed' : openState();
   sheet = next;
   el('panel').dataset.sheet = next;
   el('sheet-handle').setAttribute('aria-expanded', String(next !== 'collapsed'));

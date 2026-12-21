@@ -100,10 +100,20 @@ export function setChromeInsets(next) {
 // autoPan padding (A-11/E2, amended by A-14/E9): Leaflet's default autoPan
 // stays the only thing that ever moves the map on a selection — it just has to
 // know that part of the map is covered now.
+//
+// maxHeight (#52): a popup taller than the uncovered map cannot be panned into
+// view — on a landscape phone (390 px) the collapsed sheet leaves a strip of
+// ~150 px, and a long description pushed tip and marker under the sheet. The
+// content scrolls instead (Leaflet's own maxHeight); POPUP_FRAME is the tip
+// plus the wrapper's padding around the content.
+const POPUP_FRAME = 56;
+const POPUP_MIN_HEIGHT = 60;
 function popupPadding() {
+  const free = window.innerHeight - insets.top - insets.bottom - POPUP_FRAME;
   return {
     autoPanPaddingTopLeft: L.point(insets.left, insets.top),
     autoPanPaddingBottomRight: L.point(insets.right, insets.bottom),
+    maxHeight: Math.max(POPUP_MIN_HEIGHT, Math.floor(free)),
   };
 }
 

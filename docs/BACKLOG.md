@@ -10,7 +10,7 @@ Suggested labels: `setup`, `data`, `frontend`, `a11y`, `docs`, `enhancement`.
 > [refinement process](./PROZESS.md).
 
 **Status legend:** ✅ done · 🟡 partial / open · ⬜ open
-**As of:** 2026-12-21 (**#49, #53, #54, #56, #57, #59, #61, #62, #63–#67, #71, #72, #73 and #74–#76 done, #58 and #60 partial**,
+**As of:** 2026-12-21 (**#49, #51, #52, #53, #54, #56, #57, #59, #61, #62, #63–#67, #71, #72, #73 and #74–#76 done, #58 and #60 partial**,
 see the list below; **#77 added and done** the same day: the data workflow
 now uses `actions/checkout` and `actions/setup-node` `@v5`, like the Tests
 workflow, the follow-up noted in #61; **2026-10-18: #40–#76 added:** the 37 findings of a
@@ -20,10 +20,11 @@ number plus 39.
   precache, other sites' caches, the full-sheet camera, the marker-tap scroll,
   "bus" in street names, the legal pages' back links, the growing search bar
   and the CHANGELOG intro.
-- **#49–#76 are open**, except: **#49, #53, #54, #56, #57, #59, #61, #62,
+- **#49–#76 are open**, except: **#49, #51, #52, #53, #54, #56, #57, #59, #61, #62,
   #63–#67, #71, #72, #73 and #74–#76 are done** (2026-12-21: after a failed
   load the status line keeps its error through filter clicks and the language
-  switch; "Neu laden" works in a second window; offline, a link to a page
+  switch; a late search answer no longer replaces a district chosen after it;
+  on a landscape phone a row tap shows its popup above the lowered sheet; "Neu laden" works in a second window; offline, a link to a page
   that is not cached, the feed for one, redirects to the working start page; a malformed numeric entity no longer stops the data
   run; the feed drops characters XML forbids; the data commit is rebased onto
   whatever landed during the run; the data build runs on Node 22 like CI; the
@@ -1028,8 +1029,8 @@ last fetch is older than an hour.
 **DoD:** a decided threshold, and a resumed page shows the current snapshot and
 today's day counts. (Label: `frontend`)
 
-### ⬜ #51 A slow search answer overrides a district chosen after it
-Status: ready-for-agent (review finding 12)
+### ✅ #51 A slow search answer overrides a district chosen after it
+Status: done (review finding 12)
 
 `wireSearch()` does not check, after `await geocode(q)`
 (`src/ui/search.js:51`), whether something else was chosen in the meantime.
@@ -1039,14 +1040,37 @@ answer, and choosing a district always clears the search (`src/app.js:244`).
 **DoD:** checked in the browser with a delayed Nominatim stand-in. (Label:
 `frontend`)
 
-### ⬜ #52 Landscape phone: the popup opens behind the sheet
-Status: ready-for-agent (review finding 13)
+**Done 2026-12-21.** `wireSearch()` (`src/ui/search.js`) numbers every
+search; `clearSearch()` moves the number on, frees the busy flag and the
+search button, and an answer (or error) whose number is stale is dropped.
+Choosing a district now calls `clearSearch()` and `clearSearchCircle()`
+always, not only with a result on screen (`src/app.js`). Browser check at
+1280 px: Nominatim stood in by `page.route` with a 2 s delay and a made-up
+hit, search "Kaiserstraße", Durlach chosen 200 ms later. Durlach stays, no
+search result, no reset button, the button is free; an ordinary search
+afterwards still works and replaces the district. In the old checkout the
+late answer replaced Durlach.
+
+### ✅ #52 Landscape phone: the popup opens behind the sheet
+Status: done (review finding 13)
 
 Below 500 px of height there is no half sheet, so `setSheet('half')` from a
 list selection is turned into "full" (`src/ui/panel.js:92`), and the popup lies
 entirely behind the sheet. **Fix:** on short screens fall back to collapsed,
 not full.
 **DoD:** at 844 × 390 a row tap shows its popup. (Label: `frontend`)
+
+**Done 2026-12-21.** `setSheet()` (`src/ui/panel.js`) turns a "half" that
+short screens lack into "collapsed"; any other unknown state still opens the
+sheet. That alone was not enough: at 390 px the collapsed head leaves about
+150 px of map, and a long description pushed the popup's tip and marker under
+the sheet. Popups therefore get Leaflet's `maxHeight`, set with the autoPan
+padding from the uncovered map (`popupPadding()` in `src/ui/map.js`), so a
+tall one scrolls inside. Browser check at 844 × 390: full sheet, row tap, the
+sheet drops to collapsed and popup and tip lie between search bar and sheet;
+the handle still opens to full. Portrait (414 × 860) still steps full → half
+with the popup above the sheet. In the old checkout the sheet stayed full and
+the popup lay behind it.
 
 ### ✅ #53 "Neu laden" does nothing in a second window
 Status: done (review finding 14)
