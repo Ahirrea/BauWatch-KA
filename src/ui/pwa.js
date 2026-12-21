@@ -22,6 +22,13 @@ function zeigeUpdateBanner(worker) {
   btn.textContent = str('updateBannerButton');
   btn.addEventListener('click', () => {
     btn.disabled = true;
+    // With the app open twice, the other window's click has already activated
+    // this worker: SKIP_WAITING changes nothing and no controllerchange
+    // follows here, so the button would grey out and the banner stay (#53).
+    if (worker.state === 'activated') {
+      location.reload();
+      return;
+    }
     reloadErlaubt = true;
     worker.postMessage({ type: 'SKIP_WAITING' });
   });

@@ -72,7 +72,23 @@ export function markSelected(key) {
 
 export function renderStatus(list) {
   const status = el('list-status');
-  status.classList.remove('is-error');
+  // The load outcome comes first (#49): an empty list after a failed load, or
+  // before the data arrived, is no reason to loosen the filters — and
+  // loadData() no longer writes the line itself, so a filter click or the
+  // language switch cannot replace the error with the filter advice.
+  status.classList.toggle('is-error', state.loadError);
+  if (state.loadError) {
+    status.textContent = str('listStatusLoadError');
+    return;
+  }
+  if (!state.geladen) {
+    status.textContent = str('listStatusLoading');
+    return;
+  }
+  if (state.features.length === 0) {
+    status.textContent = str('listStatusNoData');
+    return;
+  }
   // Search and district replace each other (A-17/E5): at most one "where".
   const district = state.filters.district !== 'alle' ? state.filters.district : null;
   if (list.length === 0) {

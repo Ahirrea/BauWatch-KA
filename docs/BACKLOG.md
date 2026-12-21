@@ -10,7 +10,7 @@ Suggested labels: `setup`, `data`, `frontend`, `a11y`, `docs`, `enhancement`.
 > [refinement process](./PROZESS.md).
 
 **Status legend:** ✅ done · 🟡 partial / open · ⬜ open
-**As of:** 2026-12-21 (**#56, #57, #59, #61, #62, #63–#67, #71, #72, #73 and #74–#76 done, #58 and #60 partial**,
+**As of:** 2026-12-21 (**#49, #53, #54, #56, #57, #59, #61, #62, #63–#67, #71, #72, #73 and #74–#76 done, #58 and #60 partial**,
 see the list below; **#77 added and done** the same day: the data workflow
 now uses `actions/checkout` and `actions/setup-node` `@v5`, like the Tests
 workflow, the follow-up noted in #61; **2026-10-18: #40–#76 added:** the 37 findings of a
@@ -20,8 +20,11 @@ number plus 39.
   precache, other sites' caches, the full-sheet camera, the marker-tap scroll,
   "bus" in street names, the legal pages' back links, the growing search bar
   and the CHANGELOG intro.
-- **#49–#76 are open**, except: **#56, #57, #59, #61, #62, #63–#67, #71,
-  #72, #73 and #74–#76 are done** (2026-12-21: a malformed numeric entity no longer stops the data
+- **#49–#76 are open**, except: **#49, #53, #54, #56, #57, #59, #61, #62,
+  #63–#67, #71, #72, #73 and #74–#76 are done** (2026-12-21: after a failed
+  load the status line keeps its error through filter clicks and the language
+  switch; "Neu laden" works in a second window; offline, a link to a page
+  that is not cached, the feed for one, redirects to the working start page; a malformed numeric entity no longer stops the data
   run; the feed drops characters XML forbids; the data commit is rebased onto
   whatever landed during the run; the data build runs on Node 22 like CI; the
   Tests workflow runs in `Europe/Berlin`, so the time-zone regression tests can
@@ -989,8 +992,8 @@ was checked at the lines it names, and each fix is the smallest the review
 found. The review counts #49–#67 as "should fix" (rarer bugs, risks and
 missing tests) and #68–#76 as "nice to have". None is fixed yet.
 
-### ⬜ #49 After a load error the status line gives the wrong advice
-Status: ready-for-agent (review finding 10)
+### ✅ #49 After a load error the status line gives the wrong advice
+Status: done (review finding 10)
 
 `renderStatus()` (`src/ui/list.js:73-95`) knows only "list empty". After a
 failed load, the next filter click replaces "konnten nicht geladen werden"
@@ -1000,6 +1003,18 @@ verfügbar" into "wird geladen …" for good. **Fix:** `renderStatus()` checks
 status itself.
 **DoD:** after a failed load the error survives filter clicks and the language
 switch, in DE and EN. (Label: `frontend`)
+
+**Done 2026-12-21.** `renderStatus()` (`src/ui/list.js`) now decides the line
+from the load outcome first: load error, still loading, no data at all, and
+only then the filter counts and advice. It also sets `is-error`. `loadData()`
+no longer writes the line itself; it calls `renderStatus()`. The language
+switch puts `#stand` back to "nicht verfügbar" after `applyI18n()` has reset
+it to its `data-i18n` text. The same fix covers a third case the review did
+not name: with an empty snapshot, the first filter click replaced "Zurzeit
+sind keine Baustellendaten vorhanden" with "Filter lockern …". Browser check
+with the data request aborted: the error and "nicht verfügbar" survive three
+filter clicks and the switch to EN and back. The old checkout fails 6 of
+these 8 checks, and a normal load still shows the count in DE and EN.
 
 ### ⬜ #50 A page left open never loads newer data
 Status: needs-triage (review finding 11; visible behaviour, and the threshold
@@ -1033,8 +1048,8 @@ entirely behind the sheet. **Fix:** on short screens fall back to collapsed,
 not full.
 **DoD:** at 844 × 390 a row tap shows its popup. (Label: `frontend`)
 
-### ⬜ #53 "Neu laden" does nothing in a second window
-Status: ready-for-agent (review finding 14)
+### ✅ #53 "Neu laden" does nothing in a second window
+Status: done (review finding 14)
 
 With the app open twice, the first click activates the new worker. In the
 second window the captured worker is already active, so `SKIP_WAITING`
@@ -1044,8 +1059,15 @@ button greys out and the banner stays. **Fix:** if `worker.state ===
 **DoD:** checked with two contexts sharing one service worker. (Label:
 `frontend`)
 
-### ⬜ #54 Offline, the feed link opens a dead page
-Status: ready-for-agent (review finding 15)
+**Done 2026-12-21.** The banner button (`src/ui/pwa.js`) reloads directly
+when its worker is already `activated`. Otherwise it sends `SKIP_WAITING` as
+before. Browser check: two pages of one context, both controlled, then a
+bumped `CACHE_SHELL` in the served copy. Both pages show the banner; after A's
+click, B's click reloads B. In the old checkout B's banner stays. A static
+guard in `test-pwa.mjs` keeps the direct reload in `zeigeUpdateBanner()`.
+
+### ✅ #54 Offline, the feed link opens a dead page
+Status: done (review finding 15)
 
 The offline fallback returns the start page's body under the requested path
 (`sw.js`, `navigationAntwort()`). Under `feeds/alle.xml` every relative path
@@ -1053,6 +1075,16 @@ points into `feeds/`, so the page is unstyled and stays at "wird geladen …".
 **Fix:** `return Response.redirect(INDEX_URL, 302)` instead of the body.
 **DoD:** offline, `feeds/alle.xml` lands on the working start page. (Label:
 `frontend`)
+
+**Done 2026-12-21.** `navigationAntwort()` (`sw.js`) answers an offline
+navigation it has no page for with `Response.redirect(INDEX_URL, 302)`, as
+long as the start page is cached. Browser check served under the
+`/BauWatch-KA/` sub-path, with same-origin cut off by `context.route`:
+`feeds/alle.xml` ends at `…/BauWatch-KA/`, styled, with the list from the
+cached snapshot. The old checkout stays at `…/feeds/alle.xml` with no list.
+A static guard in `test-pwa.mjs` checks the redirect. The `sw.js` comment
+names "the Atom feed", not its path: `test-feed.mjs` fails on any `feeds/`
+in `sw.js`, comments included. `CACHE_SHELL` `v32` → `v33` for the package.
 
 ### ⬜ #55 An HTTP error or a stalled response shows no data despite a cached copy
 Status: needs-triage (review finding 16; the stall timeout needs a number)

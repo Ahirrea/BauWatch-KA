@@ -22,7 +22,7 @@
 // echtes Push", siehe A-2): kein `push`-, kein
 // `notificationclick`-, kein `sync`-/`periodicsync`-Handler.
 
-const CACHE_SHELL = 'bauwatch-shell-v32';
+const CACHE_SHELL = 'bauwatch-shell-v33';
 const CACHE_DATA = 'bauwatch-data-v1';
 
 // App-Shell. `'./'` ist der Navigations-Einstieg (liefert index.html aus) und
@@ -189,9 +189,11 @@ async function navigationAntwort(request) {
     return await fetch(request);
   } catch (netzfehler) {
     // Offline und keine passende Seite im Cache — die Startseite ist die
-    // brauchbarere Antwort als die Browser-Fehlerseite.
-    const start = await caches.match(INDEX_URL);
-    if (start) return start;
+    // brauchbarere Antwort als die Browser-Fehlerseite. A redirect, not the
+    // start page's body (#54): served under the requested path, e.g. the
+    // Atom feed's, every relative path of the page pointed into that path's
+    // folder, and it stayed unstyled at "wird geladen …".
+    if (await caches.match(INDEX_URL)) return Response.redirect(INDEX_URL, 302);
     throw netzfehler;
   }
 }

@@ -179,6 +179,13 @@ if (navFn) {
     posShell !== -1 && (posIndex === -1 || posShell < posIndex),
     'INDEX_URL zuerst = jede Navigation bekäme wieder index.html'
   );
+  // #54: the offline fallback redirects to the start page. Its body served
+  // under another path (feeds/alle.xml) resolves every relative path of the
+  // page against that path's folder — a dead, unstyled page.
+  check(
+    'navigationAntwort() redirects to INDEX_URL offline instead of serving its body (#54)',
+    /Response\.redirect\(\s*INDEX_URL/.test(rumpf) && !/return\s+start\b/.test(rumpf)
+  );
 }
 
 // --- Precachete HTML-Seiten gegen die SHELL-Liste --------------------------
@@ -331,6 +338,17 @@ check('sw.js setzt den Offline-Header X-Bauwatch-Cache', /X-Bauwatch-Cache/.test
 // The body is found by brace matching wherever loadData() lives; until A-14 it
 // was a slice up to a section comment, which became an empty — and silently
 // passing — string the moment the comment moved.
+// #53: with the app open twice, the other window's click has already
+// activated the waiting worker; SKIP_WAITING then changes nothing and no
+// controllerchange follows. The banner button must reload directly.
+const banner = functionBody(clientModule, 'zeigeUpdateBanner');
+check(
+  "the update button reloads directly when the worker is already 'activated' (#53)",
+  Boolean(banner) &&
+    /state\s*===\s*'activated'\s*\)\s*\{\s*location\.reload\(\)/.test(ohneKommentare(banner.body)),
+  banner ? banner.path : 'zeigeUpdateBanner() not found'
+);
+
 const loadData = functionBody(clientModule, 'loadData');
 check('the client defines loadData() (the guard engages)', Boolean(loadData));
 check(

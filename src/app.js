@@ -155,8 +155,7 @@ let letzteCollection = null;
 let letzterAusCache = false;
 
 async function loadData() {
-  const status = el('list-status');
-  status.textContent = str('listStatusLoading');
+  renderStatus([]); // "wird geladen …" — the status line is renderStatus()'s alone (#49)
   try {
     const res = await fetch(DATA_URL, { cache: 'no-cache' });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -181,14 +180,10 @@ async function loadData() {
     // The "Neu" tab links only sites in the snapshot (A-19/E4); if it was
     // rendered before the data arrived, its links appear now.
     renderChangelogBody();
-    if (state.features.length === 0) {
-      status.textContent = str('listStatusNoData');
-    }
   } catch (err) {
     console.error(err);
     state.loadError = true;
-    status.classList.add('is-error');
-    status.textContent = str('listStatusLoadError');
+    renderStatus([]);
     el('stand').textContent = str('standUnavailable');
     refreshStats();
   }
@@ -222,6 +217,9 @@ wireLanguageToggle(() => {
   // Footer text (Stand/sample-data hint) depends on the last-loaded
   // collection, not just on filters — re-apply it in the new language.
   if (letzteCollection) setFooter(letzteCollection, { ausCache: letzterAusCache });
+  // applyI18n() has just put #stand back to its data-i18n text, "wird geladen
+  // …" — after a failed load that would stay for good (#49).
+  else if (state.loadError) el('stand').textContent = str('standUnavailable');
   syncHandleLabel();
   render();
   refreshStats();
