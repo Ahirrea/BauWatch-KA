@@ -10,7 +10,7 @@ Suggested labels: `setup`, `data`, `frontend`, `a11y`, `docs`, `enhancement`.
 > [refinement process](./PROZESS.md).
 
 **Status legend:** ✅ done · 🟡 partial / open · ⬜ open
-**As of:** 2026-12-21 (**#49, #51, #52, #53, #54, #56, #57, #59, #61, #62, #63–#67, #69, #70, #71, #72, #73 and #74–#76 done, #58 and #60 partial**,
+**As of:** 2026-12-21 (**#49, #51, #52, #53, #54, #56, #57, #59, #61, #62, #63–#70, #71, #72, #73 and #74–#76 done, #58 and #60 partial**,
 see the list below; **#77 added and done** the same day: the data workflow
 now uses `actions/checkout` and `actions/setup-node` `@v5`, like the Tests
 workflow, the follow-up noted in #61; **2026-10-18: #40–#76 added:** the 37 findings of a
@@ -21,10 +21,10 @@ number plus 39.
   "bus" in street names, the legal pages' back links, the growing search bar
   and the CHANGELOG intro.
 - **#49–#76 are open**, except: **#49, #51, #52, #53, #54, #56, #57, #59, #61, #62,
-  #63–#67, #69, #70, #71, #72, #73 and #74–#76 are done** (2026-12-21: after a failed
+  #63–#70, #71, #72, #73 and #74–#76 are done** (2026-12-21: after a failed
   load the status line keeps its error through filter clicks and the language
   switch; a late search answer no longer replaces a district chosen after it;
-  on a landscape phone a row tap shows its popup above the lowered sheet; a keyboard selection from a full sheet scrolls the focused row back into view once the sheet has settled (#69); the skip link opens the collapsed desktop panel before it jumps (#70); "Neu laden" works in a second window; offline, a link to a page
+  on a landscape phone a row tap shows its popup above the lowered sheet; a keyboard selection from a full sheet scrolls the focused row back into view once the sheet has settled (#69); the skip link opens the collapsed desktop panel before it jumps (#70); the search line and the update banner follow the language switch, and German prints the radius as "1,5 km" (#68); "Neu laden" works in a second window; offline, a link to a page
   that is not cached, the feed for one, redirects to the working start page; a malformed numeric entity no longer stops the data
   run; the feed drops characters XML forbids; the data commit is rebased onto
   whatever landed during the run; the data build runs on Node 22 like CI; the
@@ -1340,8 +1340,8 @@ count. The current code has no such host. A Google Fonts `<link>` in
 (1 failure: `fonts.googleapis.com` not named, with the file it was found in);
 the old test passed all three.
 
-### ⬜ #68 The language switch leaves the search line German; German shows "1.5 km"
-Status: ready-for-agent (review finding 29)
+### ✅ #68 The language switch leaves the search line German; German shows "1.5 km"
+Status: done (2026-12-21) (review finding 29)
 
 The search message and the update banner are written once
 (`src/ui/search.js`, `src/ui/pwa.js`), so they stay German after a switch to
@@ -1349,6 +1349,19 @@ English. The German text prints the radius as "1.5 km" (`km: RADIUS_KM` in
 `search.js:58` and `list.js:80`). **Fix:** re-apply the last search message in
 the language callback, and format the radius with `toLocaleString`.
 **DoD:** checked in DE and EN. (Label: `frontend`)
+
+**Done (2026-12-21):** `search.js` keeps the line's current message as a
+function (`showStatus()`), and the language callback in `app.js` writes it
+again through `refreshSearchStatus()`, error class included. The update
+banner's text and button carry `data-i18n`, so `applyI18n()` swaps them like
+the static texts. `formatKm()` in `src/ui/text.js` formats the radius with
+`toLocaleString` in the UI's locale; the search line and the empty-search
+list line use it. `test-i18n.mjs` section 5 fails on a `km:` parameter outside
+`formatKm()` and on a missing banner `data-i18n` key; against the old code it
+reports both. `CACHE_SHELL` v35 → v36. Browser check at 414 and 1280 px,
+light and dark, Nominatim mocked and the banner triggered by a `CACHE_SHELL`
+bump in a served copy: 36/36 green, the `before/` checkout 12/36 (the 12 are
+checks that hold either way, such as the German banner).
 
 ### ✅ #69 Keyboard: after a selection from a full sheet the focused row is hidden
 Status: done (2026-12-21) (review finding 30)

@@ -17,9 +17,13 @@ function zeigeUpdateBanner(worker) {
 
   const text = document.createElement('span');
   text.textContent = str('updateBannerText');
+  // data-i18n lets applyI18n() swap both texts on a language switch (#68);
+  // written once, the banner stayed German after a switch to English.
+  text.dataset.i18n = 'updateBannerText';
   const btn = document.createElement('button');
   btn.type = 'button';
   btn.textContent = str('updateBannerButton');
+  btn.dataset.i18n = 'updateBannerButton';
   btn.addEventListener('click', () => {
     btn.disabled = true;
     // With the app open twice, the other window's click has already activated

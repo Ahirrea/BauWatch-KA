@@ -142,6 +142,26 @@ const direkt = clientModule
   .map((m) => m.path);
 check('no UI module indexes STRINGS past str()', direkt.length === 0, direkt.join(', '));
 
+// --- 5. Numbers and late data-i18n keys (#68) -------------------------------
+// A bare number in a template prints "1.5 km" in German too: every `km:`
+// parameter goes through formatKm(). And a data-i18n key set from JavaScript
+// (the update banner) must exist, since applyI18n() swaps it on a switch.
+const rohKm = [];
+const spaetKeys = [];
+for (const { path, source } of clientModule) {
+  if (path.startsWith('src/lib/')) continue;
+  const code = withoutComments(source);
+  for (const m of code.matchAll(/\bkm:\s*([^,}]+)/g)) {
+    if (!/^formatKm\(/.test(m[1].trim())) rohKm.push(`${path}: km: ${m[1].trim()}`);
+  }
+  for (const m of code.matchAll(/\.dataset\.i18n\s*=\s*(['"])(\w+)\1/g)) spaetKeys.push(m[2]);
+}
+check('every km: parameter is formatted with formatKm()', rohKm.length === 0, rohKm.join('; '));
+check('the update banner sets its data-i18n keys (guard is active)', spaetKeys.length >= 2);
+for (const key of spaetKeys) {
+  check(`dataset.i18n '${key}' exists in STRINGS.de/en`, key in STRINGS.de && key in STRINGS.en);
+}
+
 if (failed > 0) {
   console.error(`\n${failed} test(s) failed.`);
   process.exit(1);

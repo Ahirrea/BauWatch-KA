@@ -18,6 +18,14 @@ const SPRACHE_KEY = 'bauwatch.sprache';
 // numbers and dates with it too (#76).
 export const STAND_LOCALE = { de: 'de-DE', en: 'en-GB' };
 
+/**
+ * A distance in km in the current language's number format: "1,5" in German,
+ * "1.5" in English (#68). A bare number in a template prints "1.5" in both.
+ */
+export function formatKm(km) {
+  return km.toLocaleString(STAND_LOCALE[state.lang]);
+}
+
 /** The current language's string for `key`, with `{name}` placeholders filled. */
 export function str(key, params) {
   return t(STRINGS[state.lang][key], params);

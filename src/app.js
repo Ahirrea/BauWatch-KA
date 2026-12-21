@@ -45,7 +45,7 @@ import {
   scrollListItemIntoView,
   setRowHovered,
 } from './ui/list.js';
-import { clearSearch, wireSearch } from './ui/search.js';
+import { clearSearch, refreshSearchStatus, wireSearch } from './ui/search.js';
 import { districtFeature, loadDistricts, renderDistrictOptions, wireDistrictFilter } from './ui/districts.js';
 import { initFeed, loadChangelog, renderChangelogBody } from './ui/feed.js';
 import { initPanel, isDesktop, setSheet, sheetState, syncHandleLabel, whenSheetSettled } from './ui/panel.js';
@@ -227,6 +227,7 @@ wireLanguageToggle(() => {
   // …" — after a failed load that would stay for good (#49).
   else if (state.loadError) el('stand').textContent = str('standUnavailable');
   syncHandleLabel();
+  refreshSearchStatus();
   render();
   refreshStats();
   // "Was ist neu?" chrome (loading/empty/error/labels) re-renders too;

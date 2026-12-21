@@ -4,7 +4,7 @@
 import { state } from './state.js';
 import { el, hoverFaehig, prefersReducedMotion } from './dom.js';
 import { RADIUS_KM } from './geo.js';
-import { str } from './text.js';
+import { formatKm, str } from './text.js';
 import { listItemHtml } from './feature-html.js';
 
 const listItemById = new Map(); // key -> <li>
@@ -93,7 +93,7 @@ export function renderStatus(list) {
   const district = state.filters.district !== 'alle' ? state.filters.district : null;
   if (list.length === 0) {
     if (state.search) {
-      status.textContent = str('listStatusEmptySearch', { km: RADIUS_KM, label: state.search.label });
+      status.textContent = str('listStatusEmptySearch', { km: formatKm(RADIUS_KM), label: state.search.label });
     } else if (district) {
       status.textContent = str('listStatusEmptyDistrict', { district });
     } else {

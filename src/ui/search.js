@@ -4,7 +4,7 @@
 import { state } from './state.js';
 import { el } from './dom.js';
 import { RADIUS_KM } from './geo.js';
-import { str } from './text.js';
+import { formatKm, str } from './text.js';
 
 async function geocode(query) {
   // Bounding-Box grob um Karlsruhe, um Treffer zu fokussieren.
@@ -32,6 +32,23 @@ let searchBusy = false;
 // was still answering would otherwise be replaced by the late search (#51).
 let searchSeq = 0;
 
+// The status line's current message, kept as a function so a language switch
+// can write it again in the new language (#68) — written once, it stayed
+// German after a switch to English. null = empty line.
+let currentMessage = null;
+
+function showStatus(message, { error = false } = {}) {
+  currentMessage = message;
+  const status = el('search-status');
+  status.classList.toggle('is-error', error);
+  status.textContent = message ? message() : '';
+}
+
+/** Writes the search line again in the current language (language callback). */
+export function refreshSearchStatus() {
+  showStatus(currentMessage, { error: el('search-status').classList.contains('is-error') });
+}
+
 /**
  * Wires the search form. `onResult(hit)` runs after state.search is set,
  * `onReset()` after it is cleared — the entry module moves the map and renders.
@@ -41,7 +58,6 @@ export function wireSearch({ onResult, onReset }) {
   const input = el('search-input');
   const btn = el('search-btn');
   const resetBtn = el('search-reset');
-  const status = el('search-status');
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -50,24 +66,21 @@ export function wireSearch({ onResult, onReset }) {
     const seq = ++searchSeq;
     searchBusy = true;
     btn.disabled = true;
-    status.classList.remove('is-error');
-    status.textContent = str('searchStatusSearching');
+    showStatus(() => str('searchStatusSearching'));
     try {
       const hit = await geocode(q);
       if (seq !== searchSeq) return;
       if (!hit) {
-        status.classList.add('is-error');
-        status.textContent = str('searchStatusNotFound');
+        showStatus(() => str('searchStatusNotFound'), { error: true });
         return;
       }
       state.search = hit;
-      status.textContent = str('searchStatusResult', { km: RADIUS_KM, label: hit.label });
+      showStatus(() => str('searchStatusResult', { km: formatKm(RADIUS_KM), label: hit.label }));
       resetBtn.hidden = false;
       onResult(hit);
     } catch (err) {
       if (seq !== searchSeq) return;
-      status.classList.add('is-error');
-      status.textContent = str('searchStatusError');
+      showStatus(() => str('searchStatusError'), { error: true });
       console.error(err);
     } finally {
       // A stale search leaves the busy flag alone: clearSearch() released it,
@@ -89,12 +102,11 @@ export function wireSearch({ onResult, onReset }) {
     input.disabled = offline;
     btn.disabled = offline || searchBusy;
     if (offline) {
-      status.classList.remove('is-error');
-      status.textContent = str('searchOfflineHint');
+      showStatus(() => str('searchOfflineHint'));
       offlineHinweis = true;
     } else if (offlineHinweis) {
       // Nur den eigenen Hinweis zurücknehmen, keine echte Suchmeldung überschreiben.
-      status.textContent = '';
+      showStatus(null);
       offlineHinweis = false;
     }
   }
@@ -121,6 +133,6 @@ export function clearSearch() {
   el('search-btn').disabled = !navigator.onLine;
   state.search = null;
   el('search-reset').hidden = true;
-  el('search-status').textContent = '';
+  showStatus(null);
   el('search-input').value = '';
 }
