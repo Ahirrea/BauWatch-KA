@@ -10,19 +10,22 @@ Suggested labels: `setup`, `data`, `frontend`, `a11y`, `docs`, `enhancement`.
 > [refinement process](./PROZESS.md).
 
 **Status legend:** ✅ done · 🟡 partial / open · ⬜ open
-**As of:** 2026-12-21 (**#56 and #59 done, #58 partial**, see the list
-below; **2026-10-18: #40–#76 added:** the 37 findings of a
+**As of:** 2026-12-21 (**#56, #57, #59 and #61 done, #58 and #60 partial**,
+see the list below; **2026-10-18: #40–#76 added:** the 37 findings of a
 `ponytail-review` of the whole repository; each backlog number is the review
 number plus 39.
 - **#40–#48 are done.** They cover multi-part cases reordered by the WFS, the
   precache, other sites' caches, the full-sheet camera, the marker-tap scroll,
   "bus" in street names, the legal pages' back links, the growing search bar
   and the CHANGELOG intro.
-- **#49–#76 are open**, except: **#56 and #59 are done** (2026-12-21: a
-  malformed numeric entity no longer stops the data run; the data commit is
-  rebased onto whatever landed during the run). **#58 is partial** (cron moved
-  to minute 17; the one-week comparison is due a week after it lands on
-  `main`, 2026-12-28 at the earliest).
+- **#49–#76 are open**, except: **#56, #57, #59 and #61 are done**
+  (2026-12-21: a malformed numeric entity no longer stops the data run; the
+  feed drops characters XML forbids; the data commit is rebased onto whatever
+  landed during the run; the data build runs on Node 22 like CI). **#58 is
+  partial** (cron moved to minute 17; the one-week comparison is due a week
+  after it lands on `main`, 2026-12-28 at the earliest). **#60 is partial**
+  (`paths-ignore` removed from the Tests workflow; the proof, a data-only
+  push that runs it, comes with the next hand-made data commit on `main`).
 
 Earlier the same day, **#39 added
 and done:** focus rings in the filter row were cut off. On a phone the district select's ring lost its top edge, and at
@@ -1068,8 +1071,8 @@ decimal and hex, a surrogate, NUL, valid decimal, hex and astral); five of them
 fail against the old code, one with the RangeError. `CACHE_SHELL` `v30` →
 `v31`, since `src/lib/format.js` is shell.
 
-### ⬜ #57 Control characters make the Atom feed invalid
-Status: ready-for-agent (review finding 18)
+### ✅ #57 Control characters make the Atom feed invalid
+Status: done (review finding 18)
 
 `xml()` (`scripts/feed.mjs:32-37`) escapes `& < > "` but passes characters XML
 forbids, such as U+000B from Word. One such title makes `feeds/alle.xml`
@@ -1077,6 +1080,18 @@ invalid for 30 days. None of the 248 snapshots has one so far. **Fix:** strip
 `[\u0000-\u0008\u000B\u000C\u000E-\u001F￾￿]` in `xml()`.
 **DoD:** a title with U+000B still gives well-formed XML (`test-feed.mjs`).
 (Label: `data`)
+
+**Done 2026-12-21.** `xml()` in `scripts/feed.mjs` strips `XML_FORBIDDEN`
+before escaping: C0 controls except tab, LF and CR, U+FFFE/U+FFFF, and lone
+surrogates (the regex has the `u` flag, so a valid surrogate pair is one code
+point and survives). Without that, Node would have written a lone surrogate as
+U+FFFD, valid but silently changed. `test-feed.mjs`'s `wellFormed()` now also
+rejects any character outside XML 1.0's `Char` production, and a new case
+renders titles, a change note and a district with U+000B, NUL, U+001F,
+U+000C, U+FFFF and a lone surrogate. Against the old `xml()` three checks fail
+("character U+000B is not allowed in XML 1.0"); with the fix all pass. The
+committed `feeds/alle.xml` regenerates byte-identical (no snapshot had such a
+character). `feed.mjs` is not shell, so no `CACHE_SHELL` bump.
 
 ### 🟡 #58 The data run often starts hours late or not at all
 Status: ready-for-human (review finding 19; cron changed, the one-week comparison is open)
@@ -1115,8 +1130,8 @@ script, cut verbatim from the YAML and run with `bash -e`, put both commits on
 the remote (release, then the data commit on top). The same replay with
 `main`'s old step was rejected and lost the data commit.
 
-### ⬜ #60 Hand-made data commits skip the tests
-Status: ready-for-agent (review finding 21)
+### 🟡 #60 Hand-made data commits skip the tests
+Status: ready-for-human (review finding 21; fix in, the proof on a data-only push is open)
 
 `paths-ignore: data/**` (`.github/workflows/test.yml`) skips CI for pushes
 that touch only `data/`. The Action's own pushes start no workflow anyway, so
@@ -1126,13 +1141,28 @@ check. **Fix:** delete both `paths-ignore` blocks and the comment sentence
 that justifies them.
 **DoD:** a data-only push runs the Tests workflow. (Label: `setup`)
 
-### ⬜ #61 CI tests on Node 22, the data build runs on Node 20
-Status: ready-for-agent (review finding 22)
+**Partial, 2026-12-21.** Both `paths-ignore` blocks and the sentence that
+justified them are gone from `test.yml`; its header comment now says why
+data-only pushes are tested and that the Action's own pushes still start no
+run (`GITHUB_TOKEN`). The `npm test` line in `CLAUDE.md` and the CI section in
+`README.md` no longer say "touches more than `data/`". The DoD is open on
+purpose: no artificial data-only commit was made to prove it. The proof is the
+next hand-made data commit on `main` (a history backfill, a district
+annotation or a #28-style cleanup) — check in the Actions tab that it started
+a Tests run, then mark this done.
+
+### ✅ #61 CI tests on Node 22, the data build runs on Node 20
+Status: done (review finding 22)
 
 Code using a newer API (`Map.groupBy`, say) passes CI and crashes every data
 run. Node 20 has been out of support since 2026-04-30. **Fix:**
 `node-version: "22"` in `update-data.yml`.
 **DoD:** both workflows name the same version. (Label: `setup`)
+
+**Done 2026-12-21.** `update-data.yml` now sets `node-version: "22"`, the
+same as `test.yml`. The action versions still differ (`actions/checkout` and
+`actions/setup-node` `@v4` in the data workflow, `@v5` in the Tests workflow);
+left as they are, a possible follow-up.
 
 ### ⬜ #62 The time-zone regression tests cannot fail in CI
 Status: ready-for-agent (review finding 23)

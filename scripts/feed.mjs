@@ -29,8 +29,16 @@ export const FEED_PATH = 'feeds/alle.xml';
 // Tag URIs (RFC 4151): identities that survive a move to another domain.
 const TAG = 'tag:ahirrea.github.io,2026:BauWatch-KA/changes';
 
+// Characters XML 1.0 forbids even as entities (its Char production): C0
+// controls other than tab, LF and CR — U+000B arrives from Word —, the
+// non-characters U+FFFE/U+FFFF, and lone surrogates (with the u flag a
+// surrogate range matches only an unpaired half; pairs are one code point).
+// One of them in a title would make the whole feed invalid for 30 days (#57).
+const XML_FORBIDDEN = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF\uD800-\uDFFF]/gu;
+
 const xml = (s) =>
   String(s ?? '')
+    .replace(XML_FORBIDDEN, '')
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')

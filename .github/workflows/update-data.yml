@@ -24,7 +24,7 @@ jobs:
       - name: Node einrichten
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
 
       # Das Build-Skript nutzt nur die geteilten, abhängigkeitsfreien Module
       # aus src/lib/ (siehe ADR-001) — kein npm install nötig.

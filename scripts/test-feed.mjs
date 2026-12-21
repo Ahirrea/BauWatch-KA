@@ -22,9 +22,16 @@ function check(name, cond, detail) {
   if (!cond) failed++;
 }
 
-// A small well-formedness check, enough for what the generator emits: tags
-// balance, one root, and every & in text or attributes starts an entity.
+// A small well-formedness check, enough for what the generator emits: only
+// characters XML 1.0 allows (#57), tags balance, one root, and every & in
+// text or attributes starts an entity.
+// XML 1.0 Char: tab, LF, CR, U+0020–U+D7FF, U+E000–U+FFFD, U+10000–U+10FFFF.
+// With the u flag a surrogate pair is one code point, so only a lone half is
+// outside these ranges.
+const NOT_XML_CHAR = /[^\t\n\r\u0020-\uD7FF\uE000-\uFFFD\u{10000}-\u{10FFFF}]/u;
 function wellFormed(text) {
+  const bad = text.match(NOT_XML_CHAR);
+  if (bad) return `character U+${bad[0].codePointAt(0).toString(16).toUpperCase().padStart(4, '0')} is not allowed in XML 1.0`;
   const body = text.replace(/^<\?xml[^?]*\?>\s*/, '');
   const stack = [];
   let roots = 0;
@@ -86,6 +93,21 @@ check(
   entryHtml({ hinzugefuegt: [{ titel: 'Pfinztalstraße', district: 'Durlach' }], entfernt: ['Ohne'], geaendert: [] }) ===
     '<ul><li>➕ <strong>Pfinztalstraße</strong> (Durlach)</li><li>➖ <s>Ohne</s></li></ul>'
 );
+{
+  // #57: a title pasted from Word carries U+000B; one such title made the
+  // whole feed invalid for 30 days. Other forbidden characters ride along:
+  // NUL, U+001F, the non-character U+FFFF and a lone surrogate. Tab, an
+  // astral character (a surrogate pair) and U+FFFD must survive.
+  const dirty = [
+    { stand: STAND_A, firstFill: false, hinzugefuegt: ['Kaiser\u000Bstraße'], entfernt: ['A\u0000B\u001FC'], geaendert: [{ titel: 'X\uFFFFY\uD800Z', changes: ['Ende:\u000C 31.10.2026'] }] },
+    { stand: STAND_B, firstFill: false, hinzugefuegt: [{ titel: 'Tab\there \u{1F6A7} \uFFFD', district: 'Dur\u000Blach' }], entfernt: [], geaendert: [] },
+  ];
+  const dirtyFeed = renderAtomFeed(dirty, opts);
+  check('a title with U+000B (and other forbidden characters) still gives well-formed XML (#57)', wellFormed(dirtyFeed) === true, String(wellFormed(dirtyFeed)));
+  const content = unescape(dirtyFeed.match(/<content type="html">([^<]*)<\/content>/)?.[1] ?? '');
+  check('forbidden characters are dropped, the text around them kept (#57)', content.includes('Kaiserstraße') && content.includes('ABC') && content.includes('XYZ') && content.includes('Ende: 31.10.2026'), content);
+  check('tab, astral characters and U+FFFD survive (#57)', dirtyFeed.includes('Tab\there \u{1F6A7} \uFFFD') && dirtyFeed.includes('(Durlach)'));
+}
 {
   const empty = renderAtomFeed([], opts);
   check('an empty window is a valid feed without entries', wellFormed(empty) === true && !empty.includes('<entry>'));
