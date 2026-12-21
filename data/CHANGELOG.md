@@ -2,6 +2,10 @@
 
 Automatisch von der Daten-Action gepflegt. Neueste Änderung zuerst.
 
+## 21.12.2026, 06:04 — 1 entfernt (gesamt 128)
+
+- ➖ ~~Pastor-Felke-Straße Kreuzungsbereich Werthmannstraße~~
+
 ## 20.12.2026, 05:37 — 1 neu, 6 entfernt (gesamt 129)
 
 - ➕ **Pastor-Felke-Straße zw. Werthmannstraße und Sebastian-Kneipp-Straße**
