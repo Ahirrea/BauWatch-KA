@@ -10,7 +10,7 @@ Suggested labels: `setup`, `data`, `frontend`, `a11y`, `docs`, `enhancement`.
 > [refinement process](./PROZESS.md).
 
 **Status legend:** ✅ done · 🟡 partial / open · ⬜ open
-**As of:** 2026-12-21 (**#49, #51, #52, #53, #54, #56, #57, #59, #61, #62, #63–#70, #71, #72, #73 and #74–#76 done, #58 and #60 partial**,
+**As of:** 2026-12-21 (**#49, #50, #51, #52, #53, #54, #56, #57, #59, #61, #62, #63–#70, #71, #72, #73 and #74–#76 done, #58 and #60 partial**,
 see the list below; **#77 added and done** the same day: the data workflow
 now uses `actions/checkout` and `actions/setup-node` `@v5`, like the Tests
 workflow, the follow-up noted in #61; **2026-10-18: #40–#76 added:** the 37 findings of a
@@ -20,10 +20,11 @@ number plus 39.
   precache, other sites' caches, the full-sheet camera, the marker-tap scroll,
   "bus" in street names, the legal pages' back links, the growing search bar
   and the CHANGELOG intro.
-- **#49–#76 are open**, except: **#49, #51, #52, #53, #54, #56, #57, #59, #61, #62,
+- **#49–#76 are open**, except: **#49, #50, #51, #52, #53, #54, #56, #57, #59, #61, #62,
   #63–#70, #71, #72, #73 and #74–#76 are done** (2026-12-21: after a failed
   load the status line keeps its error through filter clicks and the language
-  switch; a late search answer no longer replaces a district chosen after it;
+  switch; a page made visible again fetches the snapshot anew when the last
+  fresh one is an hour old or from another day (#50); a late search answer no longer replaces a district chosen after it;
   on a landscape phone a row tap shows its popup above the lowered sheet; a keyboard selection from a full sheet scrolls the focused row back into view once the sheet has settled (#69); the skip link opens the collapsed desktop panel before it jumps (#70); the search line and the update banner follow the language switch, and German prints the radius as "1,5 km" (#68); "Neu laden" works in a second window; offline, a link to a page
   that is not cached, the feed for one, redirects to the working start page; a malformed numeric entity no longer stops the data
   run; the feed drops characters XML forbids; the data commit is rebased onto
@@ -106,8 +107,8 @@ and dragging the outer one scrolled the whole feed out of the frame.)
 > **Open:** #17 (.ics export, optional), #19 (public-transit routing,
 > optional), #37 (light-mode Teil marker contrast on the map), #38 (new
 > portal preview images, after the A-14 release) and #49–#76, the review's
-> remaining findings (#49–#67 "should fix", #68–#76 "nice to have"; #50 and
-> #55 still need a decision) — except those the "As of" list above marks done (2026-12-21). **#36** (CI test run) was
+> remaining findings (#49–#67 "should fix", #68–#76 "nice to have"; #55 still
+> needs a decision, #50 was decided on 2026-12-21) — except those the "As of" list above marks done (2026-12-21). **#36** (CI test run) was
 > added and done on 2026-10-17, as step 0 of the interface rebuild A-14.
 > **A-14 and A-15 are implemented**. #23, #33 and #35 are moot since then and
 > stay ✅ with a dated note. **A-16, A-2 and A-17 followed on 2026-10-18**, and
@@ -1017,10 +1018,9 @@ with the data request aborted: the error and "nicht verfügbar" survive three
 filter clicks and the switch to EN and back. The old checkout fails 6 of
 these 8 checks, and a normal load still shows the count in DE and EN.
 
-### ⬜ #50 A page left open never loads newer data
-Status: needs-triage (review finding 11; visible behaviour, and the threshold
-is open, so the [process](./PROZESS.md#requirement-or-task-the-test) may make
-it a requirement)
+### ✅ #50 A page left open never loads newer data
+Status: done (review finding 11). **Decided by the user on 2026-12-21:** a
+technical task, not a requirement, with a threshold of one hour.
 
 `loadData()` runs only at boot (`src/app.js`). An installed app resumed after
 hours shows the old snapshot. After midnight a site still says "noch 1 Tag"
@@ -1028,6 +1028,25 @@ instead of "endet heute". **Proposal:** on `visibilitychange`, reload when the
 last fetch is older than an hour.
 **DoD:** a decided threshold, and a resumed page shows the current snapshot and
 today's day counts. (Label: `frontend`)
+
+**Done 2026-12-21.** `src/app.js` listens for `visibilitychange` (and a
+`pageshow` from the back/forward cache). A page becoming visible fetches the
+snapshot again when `needsReload()` (the new pure `src/lib/refresh.js`,
+tested by `scripts/test-refresh.mjs`) says so: no fresh answer yet, the last
+one at least an hour old (`RELOAD_AFTER_MS`), or the local calendar day
+changed since. The day rule is an addition to the decided threshold: without
+it, a 20-minute break across midnight would keep "noch 1 Tag". Only network
+answers count as fresh; an offline answer from the service worker's cache
+does not hold off the next try. One load at a time: a resume during a load
+joins it. A refresh keeps the list on screen (no "wird geladen …"), and
+`render()` keeps filters, district, search and selection; the selected
+site's popup is reopened, since `render()` rebuilds the markers; the sheet is
+not touched. A failed refresh keeps the snapshot on screen without an error
+line. After a failed first load (#49), the next resume retries and a success
+clears `state.loadError`. If the "Neu" tab is shown, its feed is fetched
+again too. `CACHE_SHELL` v37. Browser check against a `before/` checkout
+(fixed clock, scripted visibility, data via `page.route`): 19/19 green after,
+8 of the 19 fail before (no fetch, old stand, "noch 1 Tag", no retry).
 
 ### ✅ #51 A slow search answer overrides a district chosen after it
 Status: done (review finding 12)

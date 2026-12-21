@@ -29,6 +29,7 @@ import {
   fitInVisibleArea,
   getMap,
   initMap,
+  isPopupOpen,
   openPopup,
   renderAreas,
   renderMarkers,
@@ -52,6 +53,7 @@ import { initPanel, isDesktop, setSheet, sheetState, syncHandleLabel, whenSheetS
 import { wireMenu } from './ui/menu.js';
 import { refreshStats, showStats } from './ui/stats.js';
 import { initServiceWorker } from './ui/pwa.js';
+import { needsReload } from './lib/refresh.js';
 
 const DATA_URL = 'data/baustellen.geojson';
 
@@ -159,9 +161,27 @@ function setFooter(collection, { ausCache = false } = {}) {
 
 let letzteCollection = null;
 let letzterAusCache = false;
+// Time of the last answer from the network, not from the service worker's
+// cache (#50): an offline answer must not hold off the next try for an hour.
+let letzterFrischerAbruf = null;
+// The load in flight, so a resume during the boot load (or two quick resumes)
+// never starts a second fetch (#50).
+let laufenderAbruf = null;
 
-async function loadData() {
-  renderStatus([]); // "wird geladen …" — the status line is renderStatus()'s alone (#49)
+function loadData({ refresh = false } = {}) {
+  if (!laufenderAbruf) {
+    laufenderAbruf = ladeSnapshot({ refresh }).finally(() => {
+      laufenderAbruf = null;
+    });
+  }
+  return laufenderAbruf;
+}
+
+async function ladeSnapshot({ refresh }) {
+  // A refresh keeps the list on screen while it fetches; only the first load
+  // (or a retry after a failed one) says "wird geladen …" — and the status
+  // line is renderStatus()'s alone (#49).
+  if (!refresh || !state.geladen) renderStatus([]);
   try {
     const res = await fetch(DATA_URL, { cache: 'no-cache' });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -172,6 +192,10 @@ async function loadData() {
     const collection = await res.json();
     letzteCollection = collection;
     letzterAusCache = ausCache;
+    if (!ausCache) letzterFrischerAbruf = Date.now();
+    // render() rebuilds the markers and with them the open popup; a refresh
+    // reopens it on the same site, so a resumed page keeps its selection.
+    const popupKey = state.selectedId && isPopupOpen(state.selectedId) ? state.selectedId : null;
     state.features = (collection.features || []).map((f, i) => {
       f._key = featureKey(f, i);
       return f;
@@ -181,13 +205,19 @@ async function loadData() {
     // vor diesem Punkt hieße „noch nichts geladen", sähe aber aus wie „keine
     // Baustelle dieser Stufe". Im catch-Zweig bleibt es deshalb bei false.
     state.geladen = true;
+    // A retry after a failed load that now succeeds clears the error (#49).
+    state.loadError = false;
     render();
+    if (popupKey && state.selectedId === popupKey) openPopup(popupKey);
     refreshStats();
     // The "Neu" tab links only sites in the snapshot (A-19/E4); if it was
     // rendered before the data arrived, its links appear now.
     renderChangelogBody();
   } catch (err) {
     console.error(err);
+    // A failed refresh keeps the snapshot already on screen: the status line
+    // stays a count, not an error for data that is in fact shown.
+    if (refresh && state.geladen) return;
     state.loadError = true;
     renderStatus([]);
     el('stand').textContent = str('standUnavailable');
@@ -342,4 +372,21 @@ initList({ onSelect: selectFeature, onHover: setHoverKey });
 // is rebuilt on every render, so whichever of the two loads lands last wins.
 loadDistricts().then(() => renderDistrictOptions());
 loadData();
+// A page left open — an installed app resumed after hours — fetches the
+// snapshot again when it becomes visible and the last fresh answer is an hour
+// old or from another day (#50). render() keeps filters, search, district and
+// selection; the sheet is not touched. The "Neu" tab, if it is the one shown,
+// fetches its feed again too (it does so on every opening anyway).
+function beimWiederaufnehmen() {
+  if (document.visibilityState !== 'visible') return;
+  if (!needsReload(letzterFrischerAbruf, Date.now())) return;
+  loadData({ refresh: true });
+  if (document.getElementById('tab-neu')?.getAttribute('aria-selected') === 'true') loadChangelog();
+}
+document.addEventListener('visibilitychange', beimWiederaufnehmen);
+// A page restored from the back/forward cache is resumed too, and may not
+// see a visibilitychange.
+window.addEventListener('pageshow', (e) => {
+  if (e.persisted) beimWiederaufnehmen();
+});
 initServiceWorker();

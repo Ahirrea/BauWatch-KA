@@ -274,6 +274,10 @@ export function openPopup(key) {
   markerById.get(key)?.openPopup();
 }
 
+export function isPopupOpen(key) {
+  return markerById.get(key)?.isPopupOpen() ?? false;
+}
+
 export function drawSearchCircle(center) {
   searchLayer.clearLayers();
   L.circle(center, {
