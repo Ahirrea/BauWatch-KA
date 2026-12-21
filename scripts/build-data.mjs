@@ -557,21 +557,9 @@ async function main() {
 
   if (prev && !prev.sample && !hasChanges(diff)) {
     console.log(`Keine Änderung (${features.length} Baustellen unverändert). Datei bleibt wie sie ist.`);
-    // Keine Datenänderung -> kein Snapshot-/Changelog-Update. Den Qualitäts-Report
-    // aber einmalig anlegen, falls er noch fehlt (Bootstrap), damit data/QUALITY.md
-    // existiert, ohne bei jedem Lauf einen Rausch-Commit zu erzeugen.
-    if (!existsSync(QUALITY_FILE)) {
-      writeFileSync(QUALITY_FILE, qualityMd, 'utf8');
-      writeFileSync(BUILD_SUMMARY_FILE, 'chore(data): Datenqualitäts-Report ergänzt\n');
-      console.log('Datenqualitäts-Report erstmalig erzeugt (data/QUALITY.md).');
-    }
-    // Dasselbe Bootstrap-Muster für data/changelog.json (A-6): ein leeres Array,
-    // damit ein frischer Fork/eine frische Umgebung den echten leeren Zustand
-    // zeigt ("keine Änderungen") statt eines fehlenden/404-Datensatzes.
-    if (!existsSync(CHANGELOG_JSON_FILE)) {
-      writeAtomic(CHANGELOG_JSON_FILE, '[]\n');
-      console.log('data/changelog.json erstmalig angelegt (leer).');
-    }
+    // No data change -> nothing is written. (A no-change run used to create a
+    // missing QUALITY.md/changelog.json here; the workflow never commits an
+    // untracked file, so that write went nowhere — removed in #74.)
     return;
   }
 

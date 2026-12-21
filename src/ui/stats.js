@@ -26,15 +26,14 @@ import {
 } from '../lib/stats.js';
 import { state } from './state.js';
 import { el, escapeHtml } from './dom.js';
-import { str } from './text.js';
+import { STAND_LOCALE, str } from './text.js';
 import { renderHistory } from './history.js';
 import { districtNames } from './districts.js';
 
-const LOCALE = { de: 'de-DE', en: 'en-GB' };
 let gezeichnet = false; // rendered once → re-render on new data / language
 
 const zahl = (n, digits = 0) =>
-  n.toLocaleString(LOCALE[state.lang], { maximumFractionDigits: digits, minimumFractionDigits: 0 });
+  n.toLocaleString(STAND_LOCALE[state.lang], { maximumFractionDigits: digits, minimumFractionDigits: 0 });
 
 // "Typische Bauzeit" is a median (E8): days below 60, months (one decimal) up
 // to two years, years (one decimal) beyond.

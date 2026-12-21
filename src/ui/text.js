@@ -14,7 +14,8 @@ const SPRACHE_KEY = 'bauwatch.sprache';
 
 // Word-based date/time (unlike format.js's numeric dd.mm.yyyy, A-5/E5) — the
 // locale follows the UI language so month names don't stay German in an
-// English UI.
+// English UI. The one locale table: stats.js and history.js format their
+// numbers and dates with it too (#76).
 export const STAND_LOCALE = { de: 'de-DE', en: 'en-GB' };
 
 /** The current language's string for `key`, with `{name}` placeholders filled. */

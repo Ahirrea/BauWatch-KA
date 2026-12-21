@@ -10,7 +10,7 @@ Suggested labels: `setup`, `data`, `frontend`, `a11y`, `docs`, `enhancement`.
 > [refinement process](./PROZESS.md).
 
 **Status legend:** ✅ done · 🟡 partial / open · ⬜ open
-**As of:** 2026-12-21 (**#56, #57, #59, #61, #62, #63–#67, #71, #72 and #73 done, #58 and #60 partial**,
+**As of:** 2026-12-21 (**#56, #57, #59, #61, #62, #63–#67, #71, #72, #73 and #74–#76 done, #58 and #60 partial**,
 see the list below; **#77 added and done** the same day: the data workflow
 now uses `actions/checkout` and `actions/setup-node` `@v5`, like the Tests
 workflow, the follow-up noted in #61; **2026-10-18: #40–#76 added:** the 37 findings of a
@@ -21,7 +21,7 @@ number plus 39.
   "bus" in street names, the legal pages' back links, the growing search bar
   and the CHANGELOG intro.
 - **#49–#76 are open**, except: **#56, #57, #59, #61, #62, #63–#67, #71,
-  #72 and #73 are done** (2026-12-21: a malformed numeric entity no longer stops the data
+  #72, #73 and #74–#76 are done** (2026-12-21: a malformed numeric entity no longer stops the data
   run; the feed drops characters XML forbids; the data commit is rebased onto
   whatever landed during the run; the data build runs on Node 22 like CI; the
   Tests workflow runs in `Europe/Berlin`, so the time-zone regression tests can
@@ -31,7 +31,9 @@ number plus 39.
   quality report no longer lists sites starting today as starting later; the
   privacy-notice check also reads the resource tags of `index.html` and the
   CSS, a `/*` inside a line comment no longer hides modules from the UI
-  guards, and a localStorage key the check cannot resolve fails it).
+  guards, and a localStorage key the check cannot resolve fails it; the build's dead
+  bootstrap block, `classify.js`'s empty override table and unused colours,
+  and the duplicated locale tables are gone — `getMap()` stays, A-19 uses it).
   **#58 is
   partial** (cron moved to minute 17; the one-week comparison is due a week
   after it lands on `main`, 2026-12-28 at the earliest). **#60 is partial**
@@ -1372,8 +1374,8 @@ keys go through `SPRACHE_KEY`/`THEME_KEY` or a literal). A
 seeded in `src/ui/theme.js` each fail it (1 failure, naming the argument); the
 old test passed both.
 
-### ⬜ #74 Dead bootstrap block in the build
-Status: ready-for-agent (review finding 35)
+### ✅ #74 Dead bootstrap block in the build
+Status: done (review finding 35)
 
 When QUALITY.md or changelog.json is missing, a no-change run creates it
 (`scripts/build-data.mjs`, the `existsSync(QUALITY_FILE)` block). The
@@ -1381,16 +1383,34 @@ workflow's gate never sees untracked files, though, so nothing it creates is
 committed. **Fix:** delete the block (about −15 lines).
 **DoD:** the block is gone and `npm test` passes. (Label: `data`)
 
-### ⬜ #75 Empty override table and unused colours in classify.js
-Status: ready-for-agent (review finding 36)
+**Done 2026-12-21.** The two `existsSync()` writes in the no-change branch of
+`scripts/build-data.mjs` are gone (−15 lines, one comment in their place);
+that branch now only logs and returns. One test depended on the block:
+`test-changelog-feed.mjs` required the no-change branch to bootstrap an empty
+`changelog.json`. It now asserts the opposite — the branch writes no file —
+and fails against the old `build-data.mjs`. `npm test` passes, with
+`TZ=Europe/Berlin` and with the default zone.
+
+### ✅ #75 Empty override table and unused colours in classify.js
+Status: done (review finding 36)
 
 `ART_MAP` is empty, and nothing reads `AMPEL.*.color` (`src/lib/classify.js`).
 **Fix:** delete both (about −16 lines); the snapshot does not change.
 **DoD:** a rebuild from the same input gives byte-identical features. (Label:
 `data`)
 
-### ⬜ #76 Dead export and a locale table written three times
-Status: ready-for-agent (review finding 37)
+**Done 2026-12-21.** `ART_MAP`, its lookup in `classifyArt()` and the three
+`color` fields of `AMPEL` are gone from `src/lib/classify.js` (−15/+7 lines);
+a repo-wide grep found no reader of either. The WFS is out of reach here, so
+the DoD was proven offline: a scratch script imported `buildFeature()` and the
+three `classify*()` functions from a pre-change checkout and from the changed
+tree, rebuilt raw WFS properties from every distinct feature in all 363
+committed snapshots of `data/baustellen.geojson` (2,745 features, each with
+six `sperrung` values incl. none) plus cryptic and override-like `art` codes,
+and compared the JSON output: 19,854 comparisons, 0 differences.
+
+### ✅ #76 Dead export and a locale table written three times
+Status: done (review finding 37)
 
 `getMap()` (`src/ui/map.js:34-36`) has no caller. `{ de: 'de-DE', en: 'en-GB' }`
 is written three times (`text.js`, `stats.js`, `history.js`), and all three
@@ -1398,6 +1418,17 @@ copies must change when a language is added. **Fix:** delete `getMap()` and
 import `STAND_LOCALE` from `text.js` (about −5 lines).
 **DoD:** one locale table, and `npm test` and a browser smoke check pass.
 (Label: `frontend`)
+
+**Done 2026-12-21.** `src/ui/stats.js` and `src/ui/history.js` import
+`STAND_LOCALE` from `src/ui/text.js` and lost their own copies; the table is
+now written once (`src/lib/` has none, so the DOM-free constraint is not
+touched). **`getMap()` stays:** since A-19 (after the review) the "Neu" tab's
+jump to a site calls it in `src/app.js`, so deleting it would break that.
+`CACHE_SHELL` → `v32`. `npm test` passes in both zones; a Playwright smoke
+check at 414 and 1280 px rendered 128 rows and markers, the Statistik tab's
+history chart and figures in German (`20.07.2026`, `4,7 Monate`) and after
+switching to English (`20/07/2026`, `4.7 months`, English month labels), with
+no console errors besides the intercepted tiles.
 
 ### ✅ #77 The data workflow uses older action versions than CI
 Status: done (follow-up from #61)

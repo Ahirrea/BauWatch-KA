@@ -20,10 +20,9 @@
 import { berlinDate, changeOver, fillHistory, historyExtremes } from '../lib/stats.js';
 import { state } from './state.js';
 import { escapeHtml } from './dom.js';
-import { str } from './text.js';
+import { STAND_LOCALE, str } from './text.js';
 
 const HISTORY_URL = 'data/history.json';
-const LOCALE = { de: 'de-DE', en: 'en-GB' };
 const CHANGE_DAYS = 30;
 const KEYS = ['total', 'voll'];
 // Chart geometry in CSS pixels; the SVG is drawn at the section's width.
@@ -38,14 +37,14 @@ let observer = null;
 let lastWidth = 0;
 let current = null; // { rows, scales } of the last paint, for the readout
 
-const zahl = (n) => n.toLocaleString(LOCALE[state.lang]);
+const zahl = (n) => n.toLocaleString(STAND_LOCALE[state.lang]);
 const signed = (n) => (n > 0 ? `+${zahl(n)}` : n < 0 ? `−${zahl(-n)}` : '±0');
 // Noon UTC, formatted in UTC: the calendar day stays the same in every client
 // time zone.
 const asDate = (d) => new Date(`${d}T12:00:00Z`);
 const dayText = (d) =>
-  asDate(d).toLocaleDateString(LOCALE[state.lang], { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'UTC' });
-const monthText = (d) => asDate(d).toLocaleDateString(LOCALE[state.lang], { month: 'short', timeZone: 'UTC' });
+  asDate(d).toLocaleDateString(STAND_LOCALE[state.lang], { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'UTC' });
+const monthText = (d) => asDate(d).toLocaleDateString(STAND_LOCALE[state.lang], { month: 'short', timeZone: 'UTC' });
 const titleText = (key) => (key === 'total' ? str('statsHistoryTotal') : str('statsHistoryVoll'));
 
 /** Clean y-ticks around [min, max]: 3–5 round numbers, the data inside. */

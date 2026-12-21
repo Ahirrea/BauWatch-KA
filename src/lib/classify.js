@@ -12,7 +12,7 @@
 // Verkehrsmittel garantiert, arbeiten (2) und (3) schlüsselwortbasiert über den
 // kombinierten Klartext (art-Label + zusatzinfo). Das ist robust gegenüber
 // wechselnden Feldnamen und lässt sich leicht erweitern. Die art-Codes selbst
-// werden über eine Tabelle übersetzt; unbekannte Codes bekommen einen
+// werden als Klartext übernommen; unbekannte Codes bekommen einen
 // generischen, aber ehrlichen Fallback (siehe Backlog #15).
 
 // ---------------------------------------------------------------------------
@@ -24,13 +24,8 @@
 // „Straßenbau", „Kanalbau", „Gleisbau", „Brückenbau", „Tunnelbau", „Stützwand",
 // „Abbruch/Rückbau", „Haltestellenumbau mit Straßenumgestaltung", „Kraneinsatz",
 // „Baugrunduntersuchung", „geänderte Verkehrsführung im Zuge von Baumaßnahmen").
-// Solche Werte werden unverändert übernommen. ART_MAP ist nur der Override-Punkt,
-// falls eine Kategorie doch umformuliert werden soll; Schlüssel werden
-// case-insensitiv und ohne Leer-/Sonderzeichen verglichen.
-export const ART_MAP = {
-  // Beispiel-Override (aktuell keiner nötig):
-  // 'sonstiges': 'Sonstige Baustelle',
-};
+// Such values are taken over unchanged. (The empty override table ART_MAP
+// was removed in #75; a rewording would go back in here.)
 
 // Unterscheidet echten Klartext (enthält Kleinbuchstaben, z. B. „Straßenbau",
 // „Stützwand") von einem kryptischen Code (z. B. „K12", „STRB-3", „0815").
@@ -46,9 +41,6 @@ function looksReadable(s) {
 export function classifyArt(art) {
   const code = String(art ?? '').trim();
   if (!code) return { code: '', label: 'Baustelle', known: false };
-  const key = code.toLowerCase().replace(/[\s_-]+/g, '');
-  const override = ART_MAP[code] ?? ART_MAP[code.toLowerCase()] ?? ART_MAP[key];
-  if (override) return { code, label: override, known: true };
   // Bereits lesbare Kategorie -> direkt übernehmen.
   if (looksReadable(code)) return { code, label: code, known: true };
   // Ehrlicher Fallback: kryptischen Code sichtbar lassen, damit er auffällt.
@@ -59,9 +51,9 @@ export function classifyArt(art) {
 // 2. Sperrgrad -> Ampel
 // ---------------------------------------------------------------------------
 export const AMPEL = {
-  VOLL: { level: 'voll', color: 'red', label: 'Vollsperrung' },
-  TEIL: { level: 'teil', color: 'amber', label: 'Teilsperrung' },
-  GERING: { level: 'gering', color: 'green', label: 'Geringe Behinderung' },
+  VOLL: { level: 'voll', label: 'Vollsperrung' },
+  TEIL: { level: 'teil', label: 'Teilsperrung' },
+  GERING: { level: 'gering', label: 'Geringe Behinderung' },
 };
 
 // Explizit „ohne/keine Behinderung" -> muss VOR der Teilsperrung geprüft werden,
@@ -82,7 +74,7 @@ const TEIL_RE =
  * Reihenfolge: „ohne Behinderung" -> Vollsperrung -> Teilsperrung/Behinderung ->
  * sonst geringe Behinderung.
  * @param {string} text sperrung-Feld + art-Label + zusatzinfo (HTML-bereinigt)
- * @returns {{level: string, color: string, label: string}}
+ * @returns {{level: string, label: string}}
  */
 export function classifySperrgrad(text) {
   const t = String(text ?? '');

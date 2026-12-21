@@ -237,8 +237,7 @@ check('build-data.mjs defines a data/changelog.json output path', /CHANGELOG_JSO
 // already writes on a real change (after prependChangelog(), same run),
 // never in the no-change early-return branch above it.
 const prependIdx = build.indexOf('prependChangelog(md)');
-// The bootstrap-if-missing write in the no-change branch comes first in the
-// file — search for the real-change write AFTER prependChangelog(md).
+// Search for the real-change write AFTER prependChangelog(md).
 const changelogWriteIdx = prependIdx === -1 ? -1 : build.indexOf('writeAtomic(CHANGELOG_JSON_FILE', prependIdx);
 check('build-data.mjs writes data/changelog.json (guard is active)', changelogWriteIdx !== -1);
 check(
@@ -251,12 +250,14 @@ const noChangeBranch = build.slice(
   build.indexOf('const collection = {')
 );
 check(
-  'no-change branch does not run changelogEntry()/pruneChangelogEntries() (only bootstraps an empty file if missing)',
+  'no-change branch does not run changelogEntry()/pruneChangelogEntries()',
   !/changelogEntry\(/.test(noChangeBranch) && !/pruneChangelogEntries\(/.test(noChangeBranch)
 );
+// #74: the no-change branch writes no file at all — the workflow never
+// commits an untracked file, so a bootstrap write there went nowhere.
 check(
-  'no-change branch bootstraps data/changelog.json as an empty array if missing (fresh-fork edge case)',
-  /CHANGELOG_JSON_FILE/.test(noChangeBranch) && /\[\]/.test(noChangeBranch)
+  'no-change branch writes no file (#74)',
+  noChangeBranch.length > 0 && !/writeFileSync\(|writeAtomic\(/.test(noChangeBranch)
 );
 
 // --- 6. #28 wiring on both sides (static source checks) ---------------------
