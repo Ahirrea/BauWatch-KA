@@ -10,14 +10,19 @@ Suggested labels: `setup`, `data`, `frontend`, `a11y`, `docs`, `enhancement`.
 > [refinement process](./PROZESS.md).
 
 **Status legend:** ✅ done · 🟡 partial / open · ⬜ open
-**As of:** 2026-10-18 (**#40–#76 added:** the 37 findings of a
+**As of:** 2026-12-21 (**#56 and #59 done, #58 partial**, see the list
+below; **2026-10-18: #40–#76 added:** the 37 findings of a
 `ponytail-review` of the whole repository; each backlog number is the review
 number plus 39.
 - **#40–#48 are done.** They cover multi-part cases reordered by the WFS, the
   precache, other sites' caches, the full-sheet camera, the marker-tap scroll,
   "bus" in street names, the legal pages' back links, the growing search bar
   and the CHANGELOG intro.
-- **#49–#76 are open.**
+- **#49–#76 are open**, except: **#56 and #59 are done** (2026-12-21: a
+  malformed numeric entity no longer stops the data run; the data commit is
+  rebased onto whatever landed during the run). **#58 is partial** (cron moved
+  to minute 17; the one-week comparison is due a week after it lands on
+  `main`, 2026-12-28 at the earliest).
 
 Earlier the same day, **#39 added
 and done:** focus rings in the filter row were cut off. On a phone the district select's ring lost its top edge, and at
@@ -1045,8 +1050,8 @@ update the cache later.
 **DoD:** 503 and a stalled response both show the cached snapshot, marked
 offline. (Label: `frontend`)
 
-### ⬜ #56 One malformed character in the city's text stops every data run
-Status: ready-for-agent (review finding 17)
+### ✅ #56 One malformed character in the city's text stops every data run
+Status: done (review finding 17)
 
 `stripHtml()` (`src/lib/format.js:28`) passes `&#12345678;` to
 `String.fromCodePoint`, which throws a RangeError, so `main()` exits 1 on every
@@ -1054,6 +1059,14 @@ run until the city fixes the text. **Fix:** decode only code points up to
 `0x10FFFF` and keep the entity otherwise, plus a test case.
 **DoD:** `stripHtml('a &#12345678; b')` does not throw (`test-format.mjs`).
 (Label: `data`)
+
+**Done 2026-12-21.** `stripHtml()` decodes decimal and hex entities
+(`&#…;`, `&#x…;`) only for valid Unicode scalar values (1 to `0x10FFFF`,
+no surrogates) and leaves every other entity as written. Hex entities were
+not decoded at all before. `test-format.mjs` has nine new cases (out of range
+decimal and hex, a surrogate, NUL, valid decimal, hex and astral); five of them
+fail against the old code, one with the RangeError. `CACHE_SHELL` `v30` →
+`v31`, since `src/lib/format.js` is shell.
 
 ### ⬜ #57 Control characters make the Atom feed invalid
 Status: ready-for-agent (review finding 18)
@@ -1065,8 +1078,8 @@ invalid for 30 days. None of the 248 snapshots has one so far. **Fix:** strip
 **DoD:** a title with U+000B still gives well-formed XML (`test-feed.mjs`).
 (Label: `data`)
 
-### ⬜ #58 The data run often starts hours late or not at all
-Status: ready-for-agent (review finding 19)
+### 🟡 #58 The data run often starts hours late or not at all
+Status: ready-for-human (review finding 19; cron changed, the one-week comparison is open)
 
 `cron: "0 */4 * * *"` fires at the top of the hour, when GitHub delays and
 drops scheduled runs. Of the last 100 scheduled runs (2026-09-19 to
@@ -1076,14 +1089,31 @@ about 40 % of the slots had no run at all. **Fix:** an odd minute, such as
 **DoD:** a week later, start delays and dropped slots are compared with these
 figures. (Label: `data`)
 
-### ⬜ #59 A push to main during a data run discards its commit
-Status: ready-for-agent (review finding 20)
+**Partial, 2026-12-21.** The cron is now `"17 */4 * * *"`
+(`update-data.yml`). The comparison is still open: scheduled runs always use
+`main`'s copy of the workflow, so the clock starts when this lands on `main`.
+The comparison is due one week after that, i.e. **2026-12-28** if it lands on
+2026-12-21, later by as many days as landing is delayed.
+
+### ✅ #59 A push to main during a data run discards its commit
+Status: done (review finding 20)
 
 The workflow pushes without fetching first (`update-data.yml`). A push to
 `main` between checkout and push, such as a release, makes the data push fail.
 Its changes then appear 4 h later, and a site that came and went in between
 never reaches the history. **Fix:** `git pull --rebase` before `git push`.
 **DoD:** a replay with two clones lands both commits. (Label: `data`)
+
+**Done 2026-12-21.** The commit step now runs `git pull --rebase --autostash
+origin <branch>` before `git push origin HEAD:<branch>`, up to three times if
+another push wins the race; a rebase conflict aborts and fails the job with an
+error. The branch is `GITHUB_REF_NAME`, so a dispatch with `ref=<branch>` still
+pushes to that branch. The explicit `git add` list is unchanged (ADR-006).
+Replayed locally: a bare repo, a shallow clone A (like `actions/checkout`)
+with a new snapshot and a clone B that pushed a release in between. The step's
+script, cut verbatim from the YAML and run with `bash -e`, put both commits on
+the remote (release, then the data commit on top). The same replay with
+`main`'s old step was rejected and lost the data commit.
 
 ### ⬜ #60 Hand-made data commits skip the tests
 Status: ready-for-agent (review finding 21)

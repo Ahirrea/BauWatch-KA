@@ -12,7 +12,7 @@
 // UTC-Mitternacht zusammen, ein CI-Läufer auf UTC kann den Fehler also
 // prinzipiell nicht sehen, ein Rechner in Europa schon.
 
-import { parseDate, formatDate, daysBetween, restdauer, formatRange } from '../src/lib/format.js';
+import { parseDate, formatDate, daysBetween, restdauer, formatRange, stripHtml } from '../src/lib/format.js';
 
 let failed = 0;
 function check(name, cond, detail) {
@@ -68,6 +68,36 @@ check('daysBetween: gestern = -1', daysBetween(NOW, parseDate('2026-08-06')) ===
 check('restdauer: ISO-Enddatum heute -> „endet heute"', restdauer('2026-08-07', NOW).days === 0);
 check('restdauer: ISO-Enddatum gestern -> abgelaufen', restdauer('2026-08-06', NOW).expired === true);
 check('restdauer: ISO-Enddatum morgen -> 1 Tag', restdauer('2026-08-08', NOW).days === 1);
+
+// --- stripHtml: numeric entities (#56) ---------------------------------------
+// An out-of-range entity made String.fromCodePoint throw, and build-data.mjs
+// exited 1 on every run until the city fixed its text.
+
+function safeStrip(input) {
+  try {
+    return { value: stripHtml(input) };
+  } catch (e) {
+    return { error: e };
+  }
+}
+for (const [name, input, expected] of [
+  ['decimal entity above 0x10FFFF stays as written', 'a &#12345678; b', 'a &#12345678; b'],
+  ['hex entity above 0x10FFFF stays as written', 'a &#x110000; b', 'a &#x110000; b'],
+  ['huge hex entity stays as written', 'a &#xFFFFFFFFFF; b', 'a &#xFFFFFFFFFF; b'],
+  ['surrogate entity stays as written', 'a &#55296; b', 'a &#55296; b'],
+  ['NUL entity stays as written', 'a &#0; b', 'a &#0; b'],
+  ['valid decimal entity is decoded', 'Stra&#223;e', 'Straße'],
+  ['valid hex entity is decoded', 'Stra&#xDF;e &#XE4;', 'Straße ä'],
+  ['largest code point is decoded', '&#x10FFFF;', String.fromCodePoint(0x10ffff)],
+  ['astral decimal entity is decoded', '&#128679;', '🚧'],
+]) {
+  const r = safeStrip(input);
+  check(
+    `stripHtml: ${name}`,
+    !r.error && r.value === expected,
+    r.error ? `threw ${r.error.name}: ${r.error.message}` : JSON.stringify(r.value)
+  );
+}
 
 // --- Reinheit: keine DOM-/npm-Abhängigkeit ----------------------------------
 // (dieselbe harte Zusicherung wie für die übrigen src/lib/-Module)

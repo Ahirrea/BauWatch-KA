@@ -24,8 +24,15 @@ export function stripHtml(html) {
     '&Uuml;': 'Ü', '&szlig;': 'ß', '&euro;': '€', '&ndash;': '–', '&mdash;': '—',
   };
   text = text.replace(/&[a-zA-Z#0-9]+;/g, (m) => entities[m] ?? m);
-  // Numerische Entities (&#228;) auflösen.
-  text = text.replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)));
+  // Numeric entities, decimal (&#228;) and hex (&#xE4;). Only valid Unicode
+  // scalar values are decoded: String.fromCodePoint throws a RangeError above
+  // 0x10FFFF, and one such entity in the city's text stopped every data run
+  // (#56). Anything else (out of range, surrogates, NUL) stays as written.
+  text = text.replace(/&#(?:(\d+)|[xX]([0-9a-fA-F]+));/g, (m, dec, hex) => {
+    const cp = dec != null ? Number(dec) : parseInt(hex, 16);
+    const valid = cp > 0 && cp <= 0x10ffff && !(cp >= 0xd800 && cp <= 0xdfff);
+    return valid ? String.fromCodePoint(cp) : m;
+  });
   // Mehrfach-Whitespace zusammenziehen.
   return text.replace(/\s+/g, ' ').trim();
 }

@@ -2,8 +2,9 @@ name: Baustellendaten aktualisieren
 
 on:
   schedule:
-    # Alle 4 Stunden (UTC). Für tageweise gültige Baustellendaten ausreichend.
-    - cron: "0 */4 * * *"
+    # Every 4 hours (UTC), enough for data valid per day. Minute 17, not 0:
+    # GitHub delays and drops scheduled runs at the top of the hour (#58).
+    - cron: "17 */4 * * *"
   workflow_dispatch: {} # manuell auslösbar
 
 permissions:
@@ -44,6 +45,26 @@ jobs:
             else
               git commit -m "chore(data): Baustellen-Snapshot aktualisiert"
             fi
-            git push
-            echo "Aktualisierte Daten committet und gepusht."
+            # Something may have landed on the branch since checkout (a release
+            # pushed to main). Rebase the data commit onto it instead of letting
+            # the push fail and the run's changes get lost (#59). --autostash
+            # keeps any other file the build touched out of the way; a conflict
+            # aborts the rebase and fails the job loudly, and the next run diffs
+            # against the new snapshot. Retried in case another push races us.
+            branch="${GITHUB_REF_NAME:-$(git rev-parse --abbrev-ref HEAD)}"
+            for attempt in 1 2 3; do
+              if ! git pull --rebase --autostash origin "$branch"; then
+                git rebase --abort 2>/dev/null || true
+                echo "::error::Rebase onto origin/$branch failed; data commit not pushed."
+                exit 1
+              fi
+              if git push origin "HEAD:$branch"; then
+                echo "Aktualisierte Daten committet und gepusht."
+                exit 0
+              fi
+              echo "Push rejected (attempt $attempt), fetching again."
+              sleep $((attempt * 5))
+            done
+            echo "::error::Push to $branch failed after 3 attempts."
+            exit 1
           fi
