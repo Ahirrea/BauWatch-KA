@@ -2,6 +2,13 @@
 
 Automatisch von der Daten-Action gepflegt. Neueste Änderung zuerst.
 
+## 22.12.2026, 03:08 — 3 neu, 1 entfernt (gesamt 129)
+
+- ➕ **Am Schulberg 7 (Unterführung) // Neureuter Hauptstraße 71a**
+- ➕ **Fichtestraße zw. Moltkestraße und Jahnstraße**
+- ➕ **Baumeisterstraße zw. Finterstraße und Ettinger Straße**
+- ➖ ~~Geh- und Radwegverbingung zw. Weiherfeldstraße und Schwarzwaldstraße~~
+
 ## 21.12.2026, 18:53 — 1 entfernt, 3 geändert (gesamt 127)
 
 - ➖ ~~Kirschstraße zw. Turnerstraße und Rehinhafenstraße~~
