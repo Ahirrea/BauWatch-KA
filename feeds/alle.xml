@@ -6,9 +6,16 @@
   <link rel="self" type="application/atom+xml" href="https://ahirrea.github.io/BauWatch-KA/feeds/alle.xml"/>
   <link rel="alternate" type="text/html" href="https://ahirrea.github.io/BauWatch-KA/"/>
   <icon>https://ahirrea.github.io/BauWatch-KA/icons/icon-192.png</icon>
-  <updated>2026-12-22T02:08:40.144Z</updated>
+  <updated>2026-12-22T19:18:05.421Z</updated>
   <author><name>BauWatch-KA</name></author>
   <rights>Datensatz „Baustellen&quot;, Stadt Karlsruhe, Lizenz CC-BY 4.0</rights>
+  <entry>
+    <id>tag:ahirrea.github.io,2026:BauWatch-KA/changes/2026-12-22T19:18:05.421Z</id>
+    <title>22.12.2026, 20:18 — 3 neu, 1 geändert</title>
+    <updated>2026-12-22T19:18:05.421Z</updated>
+    <link rel="alternate" type="text/html" href="https://ahirrea.github.io/BauWatch-KA/"/>
+    <content type="html">&lt;ul&gt;&lt;li&gt;➕ &lt;strong&gt;Uhlandstraße zw. Sophienstraße und Draisstraße&lt;/strong&gt; (Weststadt)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Am Heegwald zw. Auf der Breit und Wendehammer&lt;/strong&gt; (Durlach)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Karl-Martin-Graff-Straße zw. Gustav-Hofmann-Straße und Winkler-Dentz-Straße&lt;/strong&gt; (Grötzingen)&lt;/li&gt;&lt;li&gt;✏️ Sophienstraße zw. Yorckstraße und Uhlandstraße (Weststadt) — Ende: 2026-12-23 → 2026-12-22&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
   <entry>
     <id>tag:ahirrea.github.io,2026:BauWatch-KA/changes/2026-12-22T02:08:40.144Z</id>
     <title>22.12.2026, 03:08 — 3 neu, 1 entfernt</title>
@@ -309,12 +316,5 @@
     <updated>2026-11-23T00:43:21.322Z</updated>
     <link rel="alternate" type="text/html" href="https://ahirrea.github.io/BauWatch-KA/"/>
     <content type="html">&lt;ul&gt;&lt;li&gt;➕ &lt;strong&gt;Gartenstraße zw. Brauerstraße u. Kriegstraße&lt;/strong&gt; (Südweststadt)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Gartenstraße zw. Lessingstraße und Brauerstraße&lt;/strong&gt; (Südweststadt)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Brauerstraße zw. Roonstraße und Gartenstaße&lt;/strong&gt; (Südweststadt)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Haltestellenumbau, Vollsperrung&lt;/strong&gt; (Waldstadt)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Glogauer Straße zw. Lauenburger Straße und Kösliner Straße&lt;/strong&gt; (Waldstadt)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Durlacher Allee/ Pfinztalstraße/ Pforzheimer Straße/ Ernst-Friedrich-Straße&lt;/strong&gt; (Durlach)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Badener Straße zw. Pfinztalstraße und Karl-Weyser-Straße&lt;/strong&gt; (Durlach)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Ebertstraße 1 - 41&lt;/strong&gt; (Beiertheim-Bulach)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Gartenstraße zw. Jollystraße und Brauerstraße&lt;/strong&gt; (Südweststadt)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Brauerstraße zw. Gartenstraße u. Kriegstraße&lt;/strong&gt; (Südweststadt)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Knoten Brauerstraße / Reinhold-Frank-Straße / Kriegsstraße / Gartenstraße&lt;/strong&gt; (Südweststadt)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;K 9675 zw. AS3 und AS4 (Edeltrudtunnel)&lt;/strong&gt; (Beiertheim-Bulach)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Herrenstraße zw. Zirkel und Kaiserstraße&lt;/strong&gt; (Innenstadt-West)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Schlossplatz zw. Herrenstraße u. Zirkel&lt;/strong&gt; (Innenstadt-West)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Rastatter Straße zw. Ostendorfstraße und Hedwigstraße&lt;/strong&gt; (Rüppurr)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;An der Roßweid 18&lt;/strong&gt; (Grötzingen)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Grötzinger Straße zw. Karl-Weysser-Straße und Gymnasiumstraße&lt;/strong&gt; (Durlach)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;Strählerweg Höhe Nr. 57/39&lt;/strong&gt; (Durlach)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;B10/ Kriegsstraße zw. Badenwerkstraße/ Am Festplatz und Ettlinger Straße&lt;/s&gt; (Südweststadt)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Durlacher Allee zw. Dornwaldstraße und Ernst-Friedrich-Straße&lt;/s&gt; (Durlach)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Pforzheimer Straße zw. Pfinzstraße und Pfinztalstraße&lt;/s&gt; (Durlach)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Pfinztalstraße zw. Badener Straße u. Jägerstraße, Badener Straße zw. Karl-Weysser-Straße und Pfinztalstraße&lt;/s&gt; (Durlach)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Schlossplatz zw. Herrenstraße u. Zirkel&lt;/s&gt; (Innenstadt-West)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Glogauer Straße zw. Königsberger Straße und Im Eichbäumle&lt;/s&gt; (Waldstadt)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Glogauer Straße zw. Lauenburger Straße und Kösliner Straße&lt;/s&gt; (Waldstadt)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Haid-und-Neu-Straße zw. Am Sportpark und Sinsheimer Straße&lt;/s&gt; (Hagsfeld)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Ernst-Friedrich-Straße zw. Gritznerstraße und Pfinztalstraße&lt;/s&gt; (Durlach)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Pfinztalstraße zw. Amalienbadstraße und Pforzheimer Straße&lt;/s&gt; (Durlach)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Pfinztalstraße zw. Marstallstaße und Karlsburgstraße&lt;/s&gt; (Durlach)&lt;/li&gt;&lt;/ul&gt;</content>
-  </entry>
-  <entry>
-    <id>tag:ahirrea.github.io,2026:BauWatch-KA/changes/2026-11-22T06:17:51.438Z</id>
-    <title>22.11.2026, 07:17 — 2 neu, 2 entfernt</title>
-    <updated>2026-11-22T06:17:51.438Z</updated>
-    <link rel="alternate" type="text/html" href="https://ahirrea.github.io/BauWatch-KA/"/>
-    <content type="html">&lt;ul&gt;&lt;li&gt;➕ &lt;strong&gt;B10/ K9657/Südtangente zw. Edeltrudtunnel und Honsellstraße&lt;/strong&gt; (Mühlburg)&lt;/li&gt;&lt;li&gt;➕ &lt;strong&gt;K 9675 zw. AS3 und AS4 (Edeltrudtunnel)&lt;/strong&gt; (Beiertheim-Bulach)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Werftstraße Höhe Haus 13 bis 20&lt;/s&gt; (Mühlburg)&lt;/li&gt;&lt;li&gt;➖ &lt;s&gt;Breslauer Straße Wohnwege 64 A - I und 66 A -L&lt;/s&gt; (Waldstadt)&lt;/li&gt;&lt;/ul&gt;</content>
   </entry>
 </feed>

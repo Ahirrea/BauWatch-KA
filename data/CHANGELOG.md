@@ -2,6 +2,13 @@
 
 Automatisch von der Daten-Action gepflegt. Neueste Änderung zuerst.
 
+## 22.12.2026, 20:18 — 3 neu, 1 geändert (gesamt 132)
+
+- ➕ **Uhlandstraße zw. Sophienstraße und Draisstraße**
+- ➕ **Am Heegwald zw. Auf der Breit und Wendehammer**
+- ➕ **Karl-Martin-Graff-Straße zw. Gustav-Hofmann-Straße und Winkler-Dentz-Straße**
+- ✏️ Sophienstraße zw. Yorckstraße und Uhlandstraße — Ende: 2026-12-23 → 2026-12-22
+
 ## 22.12.2026, 03:08 — 3 neu, 1 entfernt (gesamt 129)
 
 - ➕ **Am Schulberg 7 (Unterführung) // Neureuter Hauptstraße 71a**
