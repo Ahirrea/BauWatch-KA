@@ -40,14 +40,9 @@ import {
   hasFeedContent,
   filterChangelogEntries,
 } from '../src/lib/changelog.js';
+import { check, finish } from './check.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-
-let failed = 0;
-function check(name, cond, detail) {
-  console.log(`[${cond ? 'PASS' : 'FAIL'}] ${name}${!cond && detail ? ` — ${detail}` : ''}`);
-  if (!cond) failed++;
-}
 
 const mk = (id, titel, bis, ampel = 'teil') => ({
   type: 'Feature',
@@ -305,8 +300,4 @@ check(
   !/\bdocument\b|\bwindow\b|^import /m.test(lib)
 );
 
-if (failed > 0) {
-  console.error(`\n${failed} test(s) failed.`);
-  process.exit(1);
-}
-console.log('\nAll changelog-feed tests passed.');
+finish('All changelog-feed tests passed.');

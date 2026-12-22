@@ -11,15 +11,10 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { NEAREST_MAX_M, assignDistrict, containsPoint, distanceToBoundaryM, loadDistrictsFile } from './districts.mjs';
 import { changelogEntry, diffFeatures } from './diff-data.mjs';
+import { check, finish } from './check.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(join(ROOT, p), 'utf8');
-
-let failed = 0;
-function check(name, cond, detail) {
-  console.log(`[${cond ? 'PASS' : 'FAIL'}] ${name}${!cond && detail ? ` — ${detail}` : ''}`);
-  if (!cond) failed++;
-}
 
 // --- point-in-polygon ---------------------------------------------------------
 // Two squares side by side around 8.40/49.00 (0.01° ≈ 730 m east, 1.1 km north),
@@ -119,8 +114,4 @@ if (committed) {
   check('changed items carry title, district, id and the notes', entry.geaendert[0]?.titel === 'Bleibt' && entry.geaendert[0]?.district === 'Oststadt' && entry.geaendert[0]?.id === 'B' && entry.geaendert[0]?.changes.length > 0);
 }
 
-if (failed > 0) {
-  console.error(`\n${failed} test(s) failed.`);
-  process.exit(1);
-}
-console.log('\nAll district tests passed.');
+finish('All district tests passed.');

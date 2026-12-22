@@ -37,14 +37,9 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { STRINGS, LANGS } from '../src/lib/i18n.js';
 import { clientModules } from './client-modules.mjs';
+import { check, finish } from './check.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-
-let failed = 0;
-function check(name, cond, detail) {
-  console.log(`[${cond ? 'PASS' : 'FAIL'}] ${name}${!cond && detail ? ` — ${detail}` : ''}`);
-  if (!cond) failed++;
-}
 
 const lies = (p) => readFileSync(join(ROOT, p), 'utf8');
 const css = lies('src/styles.css');
@@ -371,8 +366,4 @@ if (hellBlock && dunkelSystem) {
   }
 }
 
-if (failed > 0) {
-  console.error(`\n${failed} test(s) failed.`);
-  process.exit(1);
-}
-console.log('\nAll colour-scheme tests passed.');
+finish('All colour-scheme tests passed.');

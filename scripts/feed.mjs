@@ -34,6 +34,7 @@ const TAG = 'tag:ahirrea.github.io,2026:BauWatch-KA/changes';
 // non-characters U+FFFE/U+FFFF, and lone surrogates (with the u flag a
 // surrogate range matches only an unpaired half; pairs are one code point).
 // One of them in a title would make the whole feed invalid for 30 days (#57).
+// eslint-disable-next-line no-control-regex -- finding them is the point
 const XML_FORBIDDEN = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF\uD800-\uDFFF]/gu;
 
 const xml = (s) =>

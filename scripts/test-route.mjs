@@ -25,15 +25,11 @@ import {
   straightLine,
   withinCorridor,
 } from '../src/lib/route.js';
+import { check, finish } from './check.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(join(ROOT, p), 'utf8');
 
-let failed = 0;
-function check(name, cond, detail) {
-  console.log(`[${cond ? 'PASS' : 'FAIL'}] ${name}${!cond && detail ? ` — ${detail}` : ''}`);
-  if (!cond) failed++;
-}
 const near = (a, b, tol) => Math.abs(a - b) <= tol;
 
 // A point `m` metres from [lat, lon] in direction `bearing` (degrees from
@@ -214,8 +210,4 @@ for (const [name, re] of [
   check(`src/lib/route.js uses no ${name}`, !re.test(src));
 }
 
-if (failed) {
-  console.error(`\n${failed} test(s) failed.`);
-  process.exit(1);
-}
-console.log('\nAll route tests passed.');
+finish('All route tests passed.');

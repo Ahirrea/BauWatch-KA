@@ -14,14 +14,9 @@ import { fileURLToPath } from 'node:url';
 import { historyEntry, serializeHistory, upsertHistory } from './history.mjs';
 import { loadHistory } from './build-data.mjs';
 import { berlinDate, changeOver, fillHistory, historyExtremes, summarize } from '../src/lib/stats.js';
+import { check, finish } from './check.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-
-let failed = 0;
-function check(name, cond, detail) {
-  console.log(`[${cond ? 'PASS' : 'FAIL'}] ${name}${!cond && detail ? ` — ${detail}` : ''}`);
-  if (!cond) failed++;
-}
 
 // --- berlinDate: the calendar day in Karlsruhe -----------------------------
 check('summer: 22:30 UTC is already the next day (CEST, UTC+2)', berlinDate('2026-10-17T22:30:00Z') === '2026-10-18');
@@ -152,8 +147,4 @@ check('historyEntry: an unknown Sperrgrad still counts toward total', historyEnt
   }
 }
 
-if (failed > 0) {
-  console.error(`\n${failed} test(s) failed.`);
-  process.exit(1);
-}
-console.log('\nAll history tests passed.');
+finish('All history tests passed.');

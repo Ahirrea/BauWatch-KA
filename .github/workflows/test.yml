@@ -35,6 +35,25 @@ jobs:
       - name: Run npm test
         run: npm test
 
+  # ESLint (#81), apart from `npm test` because it needs an install.
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v5
+
+      - name: Set up Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+
+      - name: Install the dev tools
+        run: npm install --no-audit --no-fund
+
+      - name: Run ESLint
+        run: npm run lint
+
   # The page itself, driven in Chromium (#78): what only exists while it runs.
   # A job of its own, because it needs an install and `npm test` must not.
   browser:

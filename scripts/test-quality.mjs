@@ -2,12 +2,7 @@
 // Ausführen: node scripts/test-quality.mjs (Exit 0 = ok, 1 = Fehler)
 
 import { analyzeQuality, summarizeQuality, renderQualityMarkdown } from './quality-report.mjs';
-
-let failed = 0;
-function check(name, cond) {
-  console.log(`[${cond ? 'PASS' : 'FAIL'}] ${name}`);
-  if (!cond) failed++;
-}
+import { check, finish } from './check.mjs';
 
 const rec = (o) => ({
   vorgang: 'V1', titel: 'Teststr', titelRaw: 'Teststr', von: '2026-07-01', bis: '2026-07-20',
@@ -97,8 +92,4 @@ check('sauberer Datensatz -> keine fehlenden Pflichtfelder', clean.missing.von.l
 const flaechenlos = analyzeQuality([rec({ hasArea: false })], { raw: 2, ka: 1, deduped: 1, skipped: 0 }, now);
 check('Datensatz ohne Flächen -> Quote 0', flaechenlos.mitFlaeche === 0 && flaechenlos.ohneFlaeche.length === 1);
 
-if (failed > 0) {
-  console.error(`\n${failed} Test(s) fehlgeschlagen.`);
-  process.exit(1);
-}
-console.log('\nAlle Quality-Tests bestanden.');
+finish('Alle Quality-Tests bestanden.');

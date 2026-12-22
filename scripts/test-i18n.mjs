@@ -21,14 +21,9 @@ import { fileURLToPath } from 'node:url';
 import { STRINGS, AMPEL_LABEL, VM_LABEL, LANGS } from '../src/lib/i18n.js';
 import { restdauer, formatRange } from '../src/lib/format.js';
 import { clientModules, withoutComments } from './client-modules.mjs';
+import { check, finish } from './check.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-
-let failed = 0;
-function check(name, cond, detail) {
-  console.log(`[${cond ? 'PASS' : 'FAIL'}] ${name}${!cond && detail ? ` — ${detail}` : ''}`);
-  if (!cond) failed++;
-}
 
 // --- 1. DE/EN key parity ----------------------------------------------------
 
@@ -162,8 +157,4 @@ for (const key of spaetKeys) {
   check(`dataset.i18n '${key}' exists in STRINGS.de/en`, key in STRINGS.de && key in STRINGS.en);
 }
 
-if (failed > 0) {
-  console.error(`\n${failed} test(s) failed.`);
-  process.exit(1);
-}
-console.log('\nAll i18n tests passed.');
+finish('All i18n tests passed.');

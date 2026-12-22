@@ -2,12 +2,7 @@
 // Ausführen: node scripts/test-diff.mjs (Exit 0 = ok, 1 = Fehler)
 
 import { changelogEntry, diffFeatures, hasChanges, summaryLine, summaryMarkdown } from './diff-data.mjs';
-
-let failed = 0;
-function check(name, cond) {
-  console.log(`[${cond ? 'PASS' : 'FAIL'}] ${name}`);
-  if (!cond) failed++;
-}
+import { check, finish } from './check.mjs';
 
 const mk = (id, titel, bis, ampel = 'teil') => ({
   type: 'Feature',
@@ -79,8 +74,4 @@ for (const [field, label, value] of watched) {
   check(`Feed-Eintrag bei geändertem ${field} nennt ${label}`, notes.some((n) => n.startsWith(label)));
 }
 
-if (failed > 0) {
-  console.error(`\n${failed} Test(s) fehlgeschlagen.`);
-  process.exit(1);
-}
-console.log('\nAlle Diff-Tests bestanden.');
+finish('Alle Diff-Tests bestanden.');

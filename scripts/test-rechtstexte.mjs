@@ -23,15 +23,11 @@
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { check, finish } from './check.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
-let failed = 0;
 let warnungen = 0;
-function check(name, cond, detail) {
-  console.log(`[${cond ? 'PASS' : 'FAIL'}] ${name}${!cond && detail ? ` — ${detail}` : ''}`);
-  if (!cond) failed++;
-}
 // Bewusst nicht-fatal: für Zustände, die heute richtig sind (ein offener Punkt
 // ist als offen dokumentiert), aber sichtbar bleiben müssen.
 function warn(name, detail) {
@@ -362,8 +358,4 @@ check(
 check('index.html hat weiterhin den Absatz id="attribution"', /id="attribution"/.test(index));
 check('index.html hat weiterhin den Haftungshinweis', /Beschilderung vor Ort/.test(index));
 
-if (failed > 0) {
-  console.error(`\n${failed} Test(s) fehlgeschlagen.`);
-  process.exit(1);
-}
-console.log(`\nAlle Rechtstext-Tests bestanden${warnungen > 0 ? ` (${warnungen} Warnung(en) — siehe oben)` : ''}.`);
+finish(`Alle Rechtstext-Tests bestanden${warnungen > 0 ? ` (${warnungen} Warnung(en) — siehe oben)` : ''}.`);

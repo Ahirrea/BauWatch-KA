@@ -20,12 +20,7 @@ import {
   restdauerBands,
   longest,
 } from '../src/lib/stats.js';
-
-let failed = 0;
-function check(name, cond, detail) {
-  console.log(`[${cond ? 'PASS' : 'FAIL'}] ${name}${!cond && detail ? ` — ${detail}` : ''}`);
-  if (!cond) failed++;
-}
+import { check, finish } from './check.mjs';
 
 const NOW = new Date(2026, 7, 7); // 07.08.2026, lokale Mitternacht
 // Bewusst KEIN toISOString(): das serialisiert UTC und verschiebt den
@@ -211,8 +206,4 @@ check(
   check('longest: longest first, ties by title, undated excluded', l.map((x) => x.feature.properties.titel).join('') === 'ABC', l.map((x) => x.feature.properties.titel).join(''));
 }
 
-if (failed > 0) {
-  console.error(`\n${failed} Test(s) fehlgeschlagen.`);
-  process.exit(1);
-}
-console.log('\nAlle Kennzahlen-Tests bestanden.');
+finish('Alle Kennzahlen-Tests bestanden.');

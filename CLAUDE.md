@@ -28,6 +28,7 @@ break it without having opened the note: one or two sentences, no history.
 
 - `npm test` — all static and logic tests, plain Node, no install. One of them: `node scripts/test-<name>.mjs` (list in `package.json`).
 - `npm run test:browser` — drives the real page in Chromium (`scripts/browser/`). Runs in a cloud session without `npm install`; `-- <text>` runs only the tests with that text in the name. CI runs both suites on every push (not on the data Action's own pushes).
+- `npm run lint` — ESLint, correctness rules only, a CI job of its own. Needs `npm install` (Node ≥ 20.19).
 - View locally: `python3 -m http.server 8080`, then `http://localhost:8080`. **No build step for the frontend.** ES modules need HTTP, not `file://`.
 - Node ≥ 18 (global `fetch`). The `devDependencies` are pure dev tools; `node_modules` is not shipped.
 - `npm run build:data` — pulls the live data and builds `data/baustellen.geojson`. Needs `mobil.trk.de`, which is blocked in most cloud sessions; the Action reaches it.
@@ -117,6 +118,7 @@ City WFS ─(Action: scripts/build-data.mjs, every 4 h)→ data/baustellen.geojs
 ### Tests
 
 - **A changed UI rule gets a test in `scripts/browser/tests.mjs`**, not a throwaway script. Prove it by breaking the code it guards.
+- **A test script imports `check` and `finish` from `scripts/check.mjs`** and ends with `finish('…')`. Don't write another copy.
 - **UI guards read the module graph** (`scripts/client-modules.mjs`), not single files.
 - **A guard for a deliberately open item warns** (`[WARN]`) instead of keeping `npm test` red.
 - "This string must not appear" guards also match comments: name the constant, not its value.

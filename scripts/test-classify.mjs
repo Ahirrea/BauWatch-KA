@@ -2,12 +2,7 @@
 // Ausführen: node scripts/test-classify.mjs (Exit 0 = ok, 1 = Fehler)
 
 import { classifyArt, classifySperrgrad, classifyVerkehrsmittel } from '../src/lib/classify.js';
-
-let failed = 0;
-function check(name, cond) {
-  console.log(`[${cond ? 'PASS' : 'FAIL'}] ${name}`);
-  if (!cond) failed++;
-}
+import { check, finish } from './check.mjs';
 
 // --- classifyArt: reale Kategorien werden als Klartext übernommen ---
 for (const v of [
@@ -50,8 +45,4 @@ for (const t of ['Busenbacher Str. 13', 'Silcherstraße, Rabenweg, Buschwiesenwe
 check('Fahrbahn -> auto', classifyVerkehrsmittel('Fahrbahn verengt').auto === true);
 check('kein Hinweis -> Auto-Fallback', classifyVerkehrsmittel('Bauliche Sondernutzung').auto === true);
 
-if (failed > 0) {
-  console.error(`\n${failed} Test(s) fehlgeschlagen.`);
-  process.exit(1);
-}
-console.log('\nAlle Classify-Tests bestanden.');
+finish('Alle Classify-Tests bestanden.');

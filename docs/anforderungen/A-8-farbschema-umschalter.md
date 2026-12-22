@@ -64,7 +64,7 @@ not new visual design.
 
 ## Tension with non-goals — and resolution
 
-**"No data storage of our own"** ([`PRD.md`](../PRD.md) §4) — the same
+**"No data storage of our own"** (`PRD.md` §4, a file dropped on 2026-08-07) — the same
 tension A-5 hit, one key later. ADR-003 had deliberately closed its
 exception at exactly one key, so this could not be waved through inside this
 file; it is resolved in

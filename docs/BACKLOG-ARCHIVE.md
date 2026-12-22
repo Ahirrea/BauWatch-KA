@@ -1480,6 +1480,24 @@ old file is in one of the two, but for the old introduction, which is
 rewritten, and a section title and a sentence that called done findings open. Links from other documents that
 name a done number lead here.
 
+### ✅ #81 No linter, 17 copies of `check()`, a dead link in A-8
+Status: done (from a code-maintenance review, 2026-12-22)
+
+Nothing checked for undefined names or unused code, and the rule that
+`src/lib/` stays free of DOM and npm rested on reading. Each test script had
+its own copy of `check()` and of the closing lines. A-8 linked `PRD.md`, which
+was dropped on 2026-08-07.
+**DoD:** ESLint runs in CI and is proven on seeded defects; one shared
+`check()`, with unchanged output and exit codes; no dead relative link in any
+Markdown file. (Label: `setup`)
+
+**Done 2026-12-22.** ESLint runs as the CI job `lint`, with the recommended
+rules and no globals in `src/lib/`; nine seeded defects are all caught. It
+found no real bug. `no-useless-assignment` is off: its three findings were
+harmless, and two were in shipped files. `scripts/check.mjs` replaces the
+copies: the output of all 18 test scripts is the same line for line, and each
+still exits 1 on a failing check.
+
 ---
 
 ## Implementing elaborated requirements

@@ -7,6 +7,7 @@
 // Exit-Code 0 = alle Tests bestanden, 1 = Abweichung zu groß.
 
 import { utm32ToWgs84, transformGeometry } from '../src/lib/transform.js';
+import { check, finish } from './check.mjs';
 
 // [Name, easting, northing, erwartet lon, erwartet lat]
 const REFERENCES = [
@@ -20,17 +21,16 @@ const REFERENCES = [
 // Toleranz: 1e-5 Grad ~ 1,1 m. Deutlich enger als jede sichtbare Marker-Abweichung.
 const TOL = 1e-5;
 
-let failed = 0;
 for (const [name, e, n, expLon, expLat] of REFERENCES) {
   const [lon, lat] = utm32ToWgs84(e, n);
   const dLon = Math.abs(lon - expLon);
   const dLat = Math.abs(lat - expLat);
   const ok = dLon <= TOL && dLat <= TOL;
-  if (!ok) failed++;
-  const mark = ok ? 'PASS' : 'FAIL';
-  console.log(
-    `[${mark}] ${name}: lon=${lon.toFixed(7)} (Δ${dLon.toExponential(1)}) ` +
-      `lat=${lat.toFixed(7)} (Δ${dLat.toExponential(1)})`
+  check(
+    `${name}: lon=${lon.toFixed(7)} (Δ${dLon.toExponential(1)}) ` +
+      `lat=${lat.toFixed(7)} (Δ${dLat.toExponential(1)})`,
+    ok,
+    `Toleranz ${TOL}°`
   );
 }
 
@@ -98,8 +98,7 @@ function coordsMatch(actual, expected) {
 function checkGeometry(name, input, expectedType, expectedCoords) {
   const out = transformGeometry(input);
   const ok = out && out.type === expectedType && coordsMatch(out.coordinates, expectedCoords);
-  if (!ok) failed++;
-  console.log(`[${ok ? 'PASS' : 'FAIL'}] transformGeometry: ${name}`);
+  check(`transformGeometry: ${name}`, ok);
   return out;
 }
 
@@ -125,8 +124,7 @@ const ringeErhalten =
   mitLoch.coordinates.length === 2 &&
   mitLoch.coordinates[0].length === RING_UTM.length &&
   mitLoch.coordinates[1].length === RING2_UTM.length;
-if (!ringeErhalten) failed++;
-console.log(`[${ringeErhalten ? 'PASS' : 'FAIL'}] transformGeometry: Polygon mit Loch behält beide Ringe`);
+check('transformGeometry: Polygon mit Loch behält beide Ringe', ringeErhalten);
 
 // Reinheit: die Eingabe-Geometrie bleibt unverändert (der Build gibt dieselbe
 // Rohgeometrie auch an representativePoint() weiter).
@@ -134,17 +132,11 @@ const eingabe = { type: 'Polygon', coordinates: [RING_UTM.map((c) => [...c])] };
 const vorher = JSON.stringify(eingabe);
 transformGeometry(eingabe);
 const unveraendert = JSON.stringify(eingabe) === vorher;
-if (!unveraendert) failed++;
-console.log(`[${unveraendert ? 'PASS' : 'FAIL'}] transformGeometry: Eingabe wird nicht verändert`);
+check('transformGeometry: Eingabe wird nicht verändert', unveraendert);
 
 // Geometrie ohne Koordinaten wird unverändert zurückgegeben, statt zu werfen.
 const leer = transformGeometry(null);
 const nullDurchgereicht = leer === null && transformGeometry({ type: 'Polygon' }).coordinates === undefined;
-if (!nullDurchgereicht) failed++;
-console.log(`[${nullDurchgereicht ? 'PASS' : 'FAIL'}] transformGeometry: null/koordinatenlos ohne Fehler`);
+check('transformGeometry: null/koordinatenlos ohne Fehler', nullDurchgereicht);
 
-if (failed > 0) {
-  console.error(`\n${failed} Prüfung(en) fehlgeschlagen (Toleranz ${TOL}°).`);
-  process.exit(1);
-}
-console.log('\nAlle Referenzkoordinaten und Geometrie-Prüfungen bestanden.');
+finish('Alle Referenzkoordinaten und Geometrie-Prüfungen bestanden.');

@@ -6,10 +6,17 @@ second half is for what they do not cover: screenshots, layout, new features.
 
 ## Static guards (`npm test`)
 
+- **`scripts/check.mjs` holds the shared `check()` and `finish()` (#81).** `check()` sets the exit code itself, so a script that ends without `finish()` still fails.
 - **The UI guards read the client's module graph, not `src/app.js` (A-14 step 1).** `scripts/client-modules.mjs` follows the imports from the entry module; test-pwa (`SHELL` completeness), test-attribution, test-theme, test-changelog-feed and test-i18n use it. A new module must go into `SHELL`; a check on one function's body uses `functionBody()` (brace matching), never a slice up to a section comment — that slice became an empty, silently passing string the moment the comment moved. Of 11 seeded defects the old app.js-only guards caught 2, the graph-wide ones all 11.
 - **`str('key')` is the only way the JS looks up UI strings (A-14/E11).** `scripts/test-i18n.mjs` checks every literal key against both dictionaries and fails a computed key (`str(someVar)`) or a direct `STRINGS[…]` outside `src/ui/text.js` — a computed handle label in `panel.js` was caught exactly that way. Spell keys out at the call site.
 - **A guard must not permanently turn `npm test` red.** For a deliberately open item (placeholder address, still-missing detail), tie the test's strictness to the **documentation status**, not to a date or good intentions: as long as the relevant document lists the item as open, the test reports `[WARN]` and stays green; if the checkbox gets ticked there while the code still carries the placeholder, it fails hard. That way nothing goes live silently and the suite keeps its meaning.
 - **A "this string must not appear here" guard also matches comments.** Several tests assert the *absence* of a literal (a second copy of the generic changelog note in any client module, `document.cookie`/`sessionStorage` in the frontend). An explanatory comment that quotes the string turns them red — that's correct behaviour, not a false positive, since the whole point is that the literal lives in exactly one place. Reference the **constant's name** in comments (`GENERIC_CHANGE_NOTE`), never its value.
+
+## ESLint (`npm run lint`)
+
+- `eslint.config.mjs` holds the recommended rules and no style rules (#81). A CI job of its own (`lint`), because it needs `npm install` and `npm test` must not. The versions are pinned: there is no lockfile.
+- **It also guards `src/lib/`.** That folder gets no globals and may import only relative paths, so `document`, `fetch` or an npm import there is an error. Don't "fix" such a finding by adding a global.
+- **A rule that would only change shipped code for looks is switched off, not obeyed.** Every edit in `src/` needs a new `CACHE_SHELL`, and with it an update banner for everyone who uses the app.
 
 ## The committed browser tests
 

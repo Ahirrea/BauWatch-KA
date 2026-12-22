@@ -169,6 +169,8 @@ npm run test:browser -- search    # only those with "search" in the name
 A failed test leaves a screenshot in `test-results/`; in CI it is attached to
 the run for 7 days.
 
+A third job runs ESLint (#81): `npm install`, then `npm run lint`.
+
 ## Mein Arbeitsweg
 
 *(My commute, [A-1](docs/anforderungen/A-1-mein-arbeitsweg.md))* Open the

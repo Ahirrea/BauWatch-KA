@@ -12,15 +12,10 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { FEED_PATH, SITE_URL, entryHtml, entryTitle, regenerateFeed, renderAtomFeed } from './feed.mjs';
 import { filterChangelogEntries } from '../src/lib/changelog.js';
+import { check, finish } from './check.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(join(ROOT, p), 'utf8');
-
-let failed = 0;
-function check(name, cond, detail) {
-  console.log(`[${cond ? 'PASS' : 'FAIL'}] ${name}${!cond && detail ? ` — ${detail}` : ''}`);
-  if (!cond) failed++;
-}
 
 // A small well-formedness check, enough for what the generator emits: only
 // characters XML 1.0 allows (#57), tags balance, one root, and every & in
@@ -138,8 +133,4 @@ check(
   check('build-data.mjs writes the feed in the real-change branch', /writeAtomic\(FEED_FILE, renderAtomFeed\(changelogJson/.test(read('scripts/build-data.mjs')));
 }
 
-if (failed > 0) {
-  console.error(`\n${failed} test(s) failed.`);
-  process.exit(1);
-}
-console.log('\nAll feed tests passed.');
+finish('All feed tests passed.');

@@ -5,12 +5,7 @@
 // the day rule follows the local calendar, as restdauer() does.
 
 import { needsReload, RELOAD_AFTER_MS } from '../src/lib/refresh.js';
-
-let failed = 0;
-function check(name, cond, detail) {
-  console.log(`[${cond ? 'PASS' : 'FAIL'}] ${name}${!cond && detail ? ` — ${detail}` : ''}`);
-  if (!cond) failed++;
-}
+import { check, finish } from './check.mjs';
 
 const at = (h, m = 0, day = 21) => new Date(2026, 11, day, h, m).getTime();
 const MIN = 60 * 1000;
@@ -27,8 +22,4 @@ check('20 minutes across midnight → reload (day counts turn)', needsReload(at(
 check('custom threshold respected', needsReload(at(12), at(12, 10), 5 * MIN) === true);
 check('clock moved backwards, same day → no reload', needsReload(at(12), at(11, 30)) === false);
 
-if (failed) {
-  console.error(`\n${failed} check(s) failed.`);
-  process.exit(1);
-}
-console.log('\nAll refresh checks passed.');
+finish('All refresh checks passed.');

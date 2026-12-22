@@ -13,14 +13,9 @@ import { readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { clientModules, functionBody, withoutComments } from './client-modules.mjs';
+import { check, finish } from './check.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-
-let failed = 0;
-function check(name, cond, detail) {
-  console.log(`[${cond ? 'PASS' : 'FAIL'}] ${name}${!cond && detail ? ` — ${detail}` : ''}`);
-  if (!cond) failed++;
-}
 
 const lies = (p) => readFileSync(join(ROOT, p), 'utf8');
 
@@ -435,8 +430,4 @@ check(
   check('first visit, slow: waits for the network instead of failing', r.res?.status === 200 && (await r.res.text()) === 'SLOW');
 }
 
-if (failed > 0) {
-  console.error(`\n${failed} Test(s) fehlgeschlagen.`);
-  process.exit(1);
-}
-console.log('\nAlle PWA-Tests bestanden.');
+finish('Alle PWA-Tests bestanden.');

@@ -18,14 +18,9 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { clientModules, withoutComments } from './client-modules.mjs';
+import { check, finish } from './check.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-
-let failed = 0;
-function check(name, cond, detail) {
-  console.log(`[${cond ? 'PASS' : 'FAIL'}] ${name}${!cond && detail ? ` — ${detail}` : ''}`);
-  if (!cond) failed++;
-}
 
 const lies = (p) => readFileSync(join(ROOT, p), 'utf8');
 
@@ -165,8 +160,4 @@ try {
   check('data/baustellen.geojson ist lesbares JSON', false, err.message);
 }
 
-if (failed > 0) {
-  console.error(`\n${failed} Test(s) fehlgeschlagen.`);
-  process.exit(1);
-}
-console.log('\nAlle Namensnennungs-Tests bestanden.');
+finish('Alle Namensnennungs-Tests bestanden.');

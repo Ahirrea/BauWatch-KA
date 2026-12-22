@@ -13,12 +13,7 @@
 // prinzipiell nicht sehen, ein Rechner in Europa schon.
 
 import { parseDate, formatDate, daysBetween, restdauer, formatRange, stripHtml } from '../src/lib/format.js';
-
-let failed = 0;
-function check(name, cond, detail) {
-  console.log(`[${cond ? 'PASS' : 'FAIL'}] ${name}${!cond && detail ? ` — ${detail}` : ''}`);
-  if (!cond) failed++;
-}
+import { check, finish } from './check.mjs';
 
 // --- parseDate: Formate und Konsistenz ---------------------------------------
 
@@ -111,8 +106,4 @@ check(
   [...quelle.matchAll(/from\s+'([^']+)'/g)].every((m) => m[1].startsWith('./'))
 );
 
-if (failed > 0) {
-  console.error(`\n${failed} Test(s) fehlgeschlagen.`);
-  process.exit(1);
-}
-console.log('\nAlle Format-Tests bestanden.');
+finish('Alle Format-Tests bestanden.');

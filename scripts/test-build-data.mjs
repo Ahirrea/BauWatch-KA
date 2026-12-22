@@ -16,12 +16,7 @@
 
 import { readFileSync } from 'node:fs';
 import { buildFeature, buildArea, dedupeFeatures, prependChangelogText } from './build-data.mjs';
-
-let failed = 0;
-function check(name, cond) {
-  console.log(`[${cond ? 'PASS' : 'FAIL'}] ${name}`);
-  if (!cond) failed++;
-}
+import { check, finish } from './check.mjs';
 
 // Rohe WFS-Properties, wie sie der echte Dienst liefert (Feldnamen NICHT
 // geraten — siehe CLAUDE.md).
@@ -261,8 +256,4 @@ check(
   check('#48: data/CHANGELOG.md trägt den Vorspann genau einmal', count(committed, INTRO) === 1);
 }
 
-if (failed > 0) {
-  console.error(`\n${failed} Test(s) fehlgeschlagen.`);
-  process.exit(1);
-}
-console.log('\nAlle Build-Data-Tests bestanden.');
+finish('Alle Build-Data-Tests bestanden.');
