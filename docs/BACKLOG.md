@@ -11,7 +11,8 @@ Suggested labels: `setup`, `data`, `frontend`, `a11y`, `docs`, `enhancement`.
 
 **Status legend:** ✅ done · 🟡 partial / open · ⬜ open
 **As of:** 2026-12-22 (**#37 done** via [A-20](./anforderungen/A-20-teil-marker-kontrast.md): in light mode, Teil markers are `#cc7700`, and the white ring against the fill reaches 3.13:1, measured against real tiles; **#49, #50, #51, #52, #53, #54, #55, #56, #57, #59, #61, #62, #63–#70, #71, #72, #73 and #74–#76 done, #58 and #60 partial**,
-see the list below; **#77 added and done** the same day: the data workflow
+see the list below; **#78 added and done** the same day: browser tests for
+the running page, as a CI job of their own; **#77 added and done** the same day: the data workflow
 now uses `actions/checkout` and `actions/setup-node` `@v5`, like the Tests
 workflow, the follow-up noted in #61; **2026-10-18: #40–#76 added:** the 37 findings of a
 `ponytail-review` of the whole repository; each backlog number is the review
@@ -1589,6 +1590,36 @@ automatically, but only when `package.json` has a `packageManager` field,
 which this repo's does not have. The real check is the first scheduled data
 run after this lands on `main`, since scheduled runs always use `main`'s
 copy of the workflow.
+
+### ✅ #78 No committed test drives the running page
+Status: done (from a code-maintenance review, 2026-12-22)
+
+`npm test` reads source files and pure functions. What only exists in the
+running page (camera, sheet, selection, facet counts, service worker) was
+checked with Playwright scripts written per task and deleted afterwards, so
+nothing guarded it against the next change. Several entries above and in
+`CLAUDE.md` say outright that `npm test` cannot see their regression.
+**DoD:** a committed suite covers the core paths on desktop and phone, runs in
+CI on every push as a job of its own, leaves `npm test` free of an install,
+and is shown to fail on seeded defects. (Label: `setup`)
+
+**Done 2026-12-22.** `npm run test:browser` (`scripts/browser/`), 23 tests in
+about 12 s: start (also with the committed snapshot, without JavaScript and
+after a failed load), filters and their numbers, district, selection and
+emphasis, sheet, radius search, "Mein Arbeitsweg", the "Neu" tab, language,
+colour scheme, offline and update. It runs on invented sites with dates
+relative to today, serves the page below `/BauWatch-KA/` like Pages, and
+stands in for tiles, Nominatim and the routing service; any other external
+request fails the test. No app file changed.
+- **Seeded defects:** 24, each in its own copy of the repository; all 24 are
+  caught. The first round caught 23: #41's stale precache passed, because
+  Playwright turns the HTTP cache off once a request is routed. The update
+  test now runs without routes.
+- **Stability:** 12 runs, four at a time on four cores, no failure. An
+  earlier version failed now and then under load, because it took a sheet
+  whose animation had not started yet for one at rest. There are no retries.
+- `playwright-core` is pinned to 1.63.0 instead of a range: without a
+  lockfile, CI would otherwise change its browser on its own.
 
 ---
 

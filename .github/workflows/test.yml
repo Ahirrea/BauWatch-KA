@@ -34,3 +34,36 @@ jobs:
       # no npm install. The devDependencies are only for local browser checks.
       - name: Run npm test
         run: npm test
+
+  # The page itself, driven in Chromium (#78): what only exists while it runs.
+  # A job of its own, because it needs an install and `npm test` must not.
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v5
+
+      - name: Set up Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+
+      # package.json pins playwright-core to one version, and that version
+      # pins the Chromium build: there is no lockfile to do it.
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright-core install --with-deps --only-shell chromium
+
+      - name: Run the browser tests
+        run: npm run test:browser
+
+      - name: Keep the screenshots of failed tests
+        if: failure()
+        uses: actions/upload-artifact@v6
+        with:
+          name: browser-test-screenshots
+          path: test-results/
+          if-no-files-found: ignore
+          retention-days: 7

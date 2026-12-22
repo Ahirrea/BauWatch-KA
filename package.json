@@ -8,11 +8,12 @@
   "scripts": {
     "build:data": "node scripts/build-data.mjs",
     "test": "node scripts/test-transform.mjs && node scripts/test-format.mjs && node scripts/test-build-data.mjs && node scripts/test-diff.mjs && node scripts/test-changelog-feed.mjs && node scripts/test-classify.mjs && node scripts/test-quality.mjs && node scripts/test-pwa.mjs && node scripts/test-attribution.mjs && node scripts/test-rechtstexte.mjs && node scripts/test-i18n.mjs && node scripts/test-theme.mjs && node scripts/test-stats.mjs && node scripts/test-refresh.mjs && node scripts/test-route.mjs && node scripts/test-history.mjs && node scripts/test-feed.mjs && node scripts/test-districts.mjs",
+    "test:browser": "node scripts/browser/run.mjs",
     "serve": "python3 -m http.server 8080"
   },
   "devDependencies": {
     "leaflet": "^1.9.4",
-    "playwright-core": "^1.61.1",
+    "playwright-core": "1.63.0",
     "proj4": "^2.20.9"
   }
 }

@@ -154,6 +154,19 @@ district annotation, changelog cleanup) is tested too. It needs no
 don't trigger it: they are pushed with `GITHUB_TOKEN`, which starts no
 workflow.
 
+A second job runs the browser tests (#78): the real page in Chromium, on
+desktop and phone size, with its own test data and no contact to any outside
+service. Locally:
+
+```bash
+npm install && npx playwright-core install chromium   # once
+npm run test:browser              # all
+npm run test:browser -- search    # only those with "search" in the name
+```
+
+A failed test leaves a screenshot in `test-results/`; in CI it is attached to
+the run for 7 days.
+
 ## Mein Arbeitsweg
 
 *(My commute, [A-1](docs/anforderungen/A-1-mein-arbeitsweg.md))* Open the
