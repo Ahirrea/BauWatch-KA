@@ -19,6 +19,13 @@ export const state = {
   // search and is replaced by it (E5).
   filters: { restdauer: 'alle', ampel: 'alle', verkehrsmittel: 'alle', district: 'alle' },
   search: null, // { center: [lat, lon], label: string }
+  // "Mein Arbeitsweg" (A-1): the route as parseArbeitsweg() returns it —
+  // saved (ADR-008) or, with storage blocked, for this session only — and
+  // whether it is shown. Hiding (×, a search, a district) keeps `route`;
+  // only "Weg löschen" drops it. Route, search and district replace each
+  // other (E9): while routeShown, search is null and district is 'alle'.
+  route: null,
+  routeShown: false,
   selectedId: null,
   // A-9: Feature unter dem Zeiger bzw. mit Tastaturfokus — flüchtig, überlebt
   // absichtlich kein render() (die Zeile und die Ebene darunter werden dort

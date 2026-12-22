@@ -54,9 +54,10 @@
           <li>
             <strong>keine eigene Speicherung personenbezogener Daten</strong> —
             es gibt keine Datenbank, in die etwas geschrieben werden könnte
-            (die einzige Ausnahme: zwei anonyme Anzeige-Einstellungen auf
-            Ihrem Gerät — gewählte Sprache und gewähltes Farbschema, siehe
-            „Speicherung auf Ihrem Gerät" unten)
+            (die Ausnahmen liegen allein auf Ihrem Gerät: zwei anonyme
+            Anzeige-Einstellungen — gewählte Sprache und gewähltes
+            Farbschema — und, nur wenn Sie ihn selbst einrichten, Ihr
+            Arbeitsweg; siehe „Speicherung auf Ihrem Gerät" unten)
           </li>
           <li><strong>keine Weitergabe</strong> von Daten über die unten genannten Abrufe hinaus</li>
         </ul>
@@ -67,7 +68,7 @@
 
         <h2>Datenflüsse an Dritte</h2>
         <p>
-          Drei Dienste bekommen technisch bedingt Daten zu sehen, wenn Sie die
+          Vier Dienste bekommen technisch bedingt Daten zu sehen, wenn Sie die
           Seite benutzen. Mehr sind es nicht.
         </p>
 
@@ -115,6 +116,28 @@
                   <a href="https://osmfoundation.org/wiki/Privacy_Policy" rel="noopener">OSMF-Datenschutzerklärung</a>
                 </td>
               </tr>
+              <tr>
+                <th scope="row">
+                  <code>nominatim.openstreetmap.org</code> (OpenStreetMap Foundation) — „Mein Arbeitsweg"
+                </th>
+                <td><strong>nur</strong> beim Klick auf „Weg anzeigen" im Menü</td>
+                <td>IP-Adresse, Referer und <strong>die eingegebenen Adressen von Start und Ziel</strong> (zwei Anfragen)</td>
+                <td>Umrechnung von Start und Ziel in Koordinaten</td>
+                <td>
+                  <a href="https://osmfoundation.org/wiki/Privacy_Policy" rel="noopener">OSMF-Datenschutzerklärung</a>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <code>routing.openstreetmap.de</code> (FOSSGIS e.&nbsp;V.)
+                </th>
+                <td><strong>nur</strong> beim Klick auf „Weg anzeigen" im Menü, einmal je Klick — nicht beim späteren Öffnen der Seite</td>
+                <td>IP-Adresse, Referer, <strong>die Koordinaten von Start und Ziel</strong> und das gewählte Verkehrsmittel; FOSSGIS speichert die Anfrage in seinen Server-Logs</td>
+                <td>Berechnung des Wegs für „Mein Arbeitsweg"</td>
+                <td>
+                  <a href="https://routing.openstreetmap.de/about.html" rel="noopener">Abschnitt „Privacy" auf routing.openstreetmap.de</a> (verweist auf die FOSSGIS-Datenschutzerklärung)
+                </td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -126,6 +149,10 @@
           Adresssuche dagegen lösen Sie selbst aus; ohne Klick auf „Umkreis
           suchen" verlässt keine Eingabe Ihr Gerät. Es gibt bewusst keine
           Autovervollständigung, die bei jedem Tastendruck anfragen würde.
+          Dasselbe gilt für „Mein Arbeitsweg": Start und Ziel gehen nur beim
+          Klick auf „Weg anzeigen" an Nominatim und an den Routing-Dienst des
+          FOSSGIS e.&nbsp;V.; ein gespeicherter Weg wird beim nächsten Besuch
+          von Ihrem Gerät gelesen und nicht erneut angefragt.
         </p>
 
         <h2>Baustellendaten</h2>
@@ -173,10 +200,25 @@
           über den Seitenaufruf hinaus.
         </p>
         <p>
-          Mehr als diese zwei Schlüssel sind es nicht. Beide sind anonyme
-          Anzeige-Einstellungen mit einer Handvoll möglicher Werte: keine
-          Kennung, keine personenbezogene Angabe, nichts, woraus sich auf Ihre
-          Person schließen ließe.
+          Nur wenn Sie im Menü einen Arbeitsweg einrichten, kommt ein dritter
+          Schlüssel dazu: <code>bauwatch.arbeitsweg</code>. Er enthält, was
+          Sie eingegeben haben — Start und Ziel als Adressbezeichnung und
+          Koordinaten —, das gewählte Verkehrsmittel und den berechneten
+          Wegverlauf, sonst nichts (kein Zeitstempel, kein Zähler). Weil Start
+          und Ziel meist Wohnung und Arbeitsplatz sind, sind das Angaben über
+          Sie. Dieser Eintrag <strong>bleibt auf Ihrem Gerät</strong>: Die Seite
+          liest ihn nur, um den Weg anzuzeigen und die Baustellen darauf
+          herauszusuchen, und sendet ihn nirgendwohin. Geschrieben wird er nur
+          beim Klick auf „Weg anzeigen"; „Weg löschen" im Menü entfernt ihn
+          vollständig, ebenso das Löschen der Websitedaten im Browser. Ist der
+          Speicher blockiert, funktioniert der Arbeitsweg für diesen Besuch.
+        </p>
+        <p>
+          Mehr als diese drei Schlüssel sind es nicht. Sprache und Farbschema
+          sind anonyme Anzeige-Einstellungen mit einer Handvoll möglicher
+          Werte: keine Kennung, nichts, woraus sich auf Ihre Person schließen
+          ließe. Der Arbeitsweg ist die eine Angabe über Sie, und auch sie
+          entsteht nur auf Ihren Wunsch und bleibt bei Ihnen.
         </p>
 
         <h2>Rechtsgrundlage</h2>
@@ -185,13 +227,17 @@
           <strong>Art. 6 Abs. 1 lit. f DSGVO</strong> — berechtigtes Interesse am
           technisch fehlerfreien Bereitstellen und an der Darstellung dieser
           Seite. Die Adresssuche und die damit verbundene Übermittlung an
-          Nominatim lösen Sie durch das Absenden des Suchformulars selbst aus.
+          Nominatim lösen Sie durch das Absenden des Suchformulars selbst aus,
+          ebenso die Übermittlung von Start und Ziel an Nominatim und an den
+          FOSSGIS-Routing-Dienst durch den Klick auf „Weg anzeigen".
         </p>
 
         <h2>Speicherdauer</h2>
         <p>
           Auf Seiten dieses Angebots werden keine personenbezogenen Daten
-          gespeichert, also gibt es hier auch keine Löschfristen. Wie lange die
+          gespeichert, also gibt es hier auch keine Löschfristen. Ein
+          gespeicherter Arbeitsweg liegt nur auf Ihrem Gerät, bis Sie ihn mit
+          „Weg löschen" oder über die Browser-Einstellungen entfernen. Wie lange die
           oben genannten Dritten ihre Server-Logs aufbewahren, richtet sich nach
           deren jeweiligen Datenschutzerklärungen.
         </p>
@@ -205,8 +251,9 @@
         </p>
         <p>
           Praktischer Hinweis dazu: Da hier <strong>keine personenbezogenen
-          Daten gespeichert werden</strong>, gibt es zu Ihrer Person nichts
-          herauszugeben, zu berichtigen oder zu löschen. Auskunftsansprüche zu
+          Daten gespeichert werden</strong> — ein Arbeitsweg liegt allein auf
+          Ihrem Gerät, wo Sie ihn selbst löschen —, gibt es zu Ihrer Person
+          nichts herauszugeben, zu berichtigen oder zu löschen. Auskunftsansprüche zu
           den oben beschriebenen Datenflüssen sind deshalb an die jeweils
           genannten Dritten zu richten.
         </p>
@@ -226,7 +273,7 @@
         <!-- Statisch im HTML, nicht per JS — dieselbe Lehre wie bei der
              CC-BY-Namensnennung: was rechtlich zählt, darf nicht am Skript
              hängen. Bei inhaltlichen Änderungen mit anpassen. -->
-        <p>Dieser Datenschutzhinweis hat den Stand vom <time datetime="2026-07-27">27. Juli 2026</time>.</p>
+        <p>Dieser Datenschutzhinweis hat den Stand vom <time datetime="2026-12-22">22. Dezember 2026</time>.</p>
       </main>
 
       <footer class="app-footer">

@@ -104,6 +104,17 @@
             <p class="search-status" id="search-status" role="status" aria-live="polite"></p>
           </div>
 
+          <!-- "Mein Arbeitsweg" (A-1/E7): one line while the route is shown, in
+               every sheet state. Its own element: #list-status is rewritten on
+               every render. The live region is never display:none (it collapses
+               when empty), so the text that brings it back is announced. -->
+          <div class="route-row" id="route-row">
+            <p class="route-summary" id="route-summary" role="status" aria-live="polite"></p>
+            <button type="button" class="icon-btn route-hide" id="route-hide" hidden aria-label="Weg ausblenden" data-i18n-attr="aria-label:routeHide">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18" /></svg>
+            </button>
+          </div>
+
           <div class="status-row">
             <p class="list-status" id="list-status" role="status" aria-live="polite"></p>
             <!-- One reset for all four filter groups, there only while one is off
@@ -262,6 +273,52 @@
         </form>
       </div>
       <p class="menu-lead" data-i18n="tagline">Offene Baustellen in Karlsruhe — betrifft mich das?</p>
+
+      <!-- "Mein Arbeitsweg" (A-1/E7). Start and destination are geocoded only
+           on "Weg anzeigen"; the route is stored on the device (ADR-008). -->
+      <h3 id="route-title" data-i18n="routeTitle">Mein Arbeitsweg</h3>
+      <section class="route-section" aria-labelledby="route-title">
+        <form class="route-form" id="route-form" novalidate>
+          <label class="route-label" for="route-start" data-i18n="routeStart">Start</label>
+          <input type="text" class="route-input" id="route-start" autocomplete="off" enterkeyhint="next" aria-describedby="route-start-msg" />
+          <p class="route-field-msg" id="route-start-msg" aria-live="polite"></p>
+          <label class="route-label" for="route-ziel" data-i18n="routeZiel">Ziel</label>
+          <input type="text" class="route-input" id="route-ziel" autocomplete="off" enterkeyhint="go" aria-describedby="route-ziel-msg" />
+          <p class="route-field-msg" id="route-ziel-msg" aria-live="polite"></p>
+          <div class="segments route-modus" id="route-modus" role="group" aria-label="Verkehrsmittel" data-i18n-attr="aria-label:filterVerkehrsmittelAriaLabel">
+            <button type="button" data-modus="fuss" aria-pressed="false" data-i18n="filterFuss">zu Fuß</button>
+            <button type="button" data-modus="rad" aria-pressed="true" class="is-active" data-i18n="filterRad">Rad</button>
+            <button type="button" data-modus="auto" aria-pressed="false" data-i18n="filterAuto">Auto</button>
+          </div>
+          <div class="route-actions">
+            <button type="submit" class="route-btn route-btn-primary" id="route-submit" data-i18n="routeShow">Weg anzeigen</button>
+            <button type="button" class="route-btn" id="route-cancel" hidden data-i18n="routeCancel">Abbrechen</button>
+          </div>
+          <p class="route-offline" id="route-offline" hidden data-i18n="routeOfflineHint">Einen Weg einrichten braucht Internet.</p>
+          <p class="route-form-status" id="route-form-status" role="status" aria-live="polite"></p>
+        </form>
+        <div class="route-saved" id="route-saved" hidden>
+          <p class="route-saved-desc">
+            <span id="route-saved-start"></span> → <span id="route-saved-ziel"></span>
+            · <span id="route-saved-modus"></span>
+          </p>
+          <p class="route-saved-note" id="route-saved-note" hidden></p>
+          <div class="route-actions">
+            <button type="button" class="route-btn route-btn-primary" id="route-show" data-i18n="routeShow">Weg anzeigen</button>
+            <button type="button" class="route-btn" id="route-change" data-i18n="routeChange">Anderen Weg wählen</button>
+            <button type="button" class="route-btn" id="route-delete" data-i18n="routeDelete">Weg löschen</button>
+          </div>
+        </div>
+        <!-- The FOSSGIS usage terms ask for the OSM credit and a link to
+             fixthemap wherever the routing service is used (A-1, step 0). -->
+        <p class="menu-text route-credit">
+          <span data-i18n="routeCreditLead">Wege berechnet mit</span>
+          <a href="https://routing.openstreetmap.de/about.html" rel="noopener">OSRM (FOSSGIS)</a>,
+          <span data-i18n="routeCreditData">Daten</span> © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a>-Mitwirkende
+          (<a href="https://opendatacommons.org/licenses/odbl/" rel="noopener">ODbL</a>) ·
+          <a href="https://www.openstreetmap.org/fixthemap" rel="noopener" data-i18n="routeCreditFix">Fehler melden</a>
+        </p>
+      </section>
 
       <h3 data-i18n="menuSettings">Einstellungen</h3>
       <div class="setting">

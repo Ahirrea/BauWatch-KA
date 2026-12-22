@@ -323,6 +323,29 @@ for (const key of [...localStorageKeys].sort()) {
   );
 }
 
+// A-1 / ADR-008: the second storage category. The commute key must be
+// removable by one visible control with removeItem (not an overwrite), and
+// the privacy notice must say that the entry stays on the device for as long
+// as the key is in the code.
+if (localStorageKeys.has('bauwatch.arbeitsweg')) {
+  const routeModule = lies('src/ui/route.js');
+  const constName = routeModule.match(/const\s+([A-Z_]+)\s*=\s*['"]bauwatch\.arbeitsweg['"]/)?.[1];
+  check('ADR-008: the commute key is a named constant in src/ui/route.js', Boolean(constName));
+  check(
+    'ADR-008: "Weg löschen" removes the key with removeItem',
+    Boolean(constName) && new RegExp(`localStorage\\.removeItem\\(\\s*${constName}\\s*\\)`).test(routeModule)
+  );
+  check(
+    'ADR-008: no other write than setItem/removeItem touches the key (no overwrite with an empty value)',
+    !new RegExp(`setItem\\(\\s*${constName}\\s*,\\s*(?:''|""|null|undefined)`).test(routeModule)
+  );
+  check(
+    'ADR-008: datenschutz.html says the commute "bleibt auf Ihrem Gerät"',
+    /bauwatch\.arbeitsweg[\s\S]{0,1200}bleibt auf Ihrem Gerät/.test(speicherAbschnitt)
+  );
+  check('ADR-008: datenschutz.html tells how to delete it ("Weg löschen")', /Weg löschen/.test(speicherAbschnitt));
+}
+
 // Gegenprobe zur Gegenprobe: die Behauptungen stehen auch wirklich drin —
 // sonst ginge die Prüfung oben stillschweigend durch.
 check('datenschutz.html sagt „keine Cookies"', /keine Cookies/i.test(datenschutzText));

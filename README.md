@@ -13,6 +13,7 @@ time period?"**
 - 🚧 Construction-site areas drawn on the map, not just point markers
 - 🚦 Traffic light for the closure severity, plain text instead of administrative codes, remaining duration
 - 🔎 Address/radius search (1.5 km), filters by closure severity (with counts), remaining duration, mode of transport; one tap on "Filter zurücksetzen" puts them all back
+- 🧭 "Mein Arbeitsweg": save your daily route (start → destination, on foot, by bike or by car) and see on every opening how many construction sites lie on it — stored only on your device
 - 🏘️ Districts: filter the sites by Stadtteil, see the chosen district outlined on the map, and the counts per district in the statistics
 - 📊 Statistics — what is being built, by whom, for how long, which modes of transport are affected, and how the number of open sites has developed day by day since July 2026 (all of Karlsruhe)
 - 🆕 "What's new?" — the data changes of the last 30 days, right in the app
@@ -152,6 +153,27 @@ district annotation, changelog cleanup) is tested too. It needs no
 `npm install`: the test scripts are plain Node. Data commits from the Action
 don't trigger it: they are pushed with `GITHUB_TOKEN`, which starts no
 workflow.
+
+## Mein Arbeitsweg
+
+*(My commute, [A-1](docs/anforderungen/A-1-mein-arbeitsweg.md))* Open the
+☰ menu, enter start and destination (addresses in Karlsruhe), pick on foot,
+bike or car and press "Weg anzeigen". The page looks both addresses up at
+Nominatim and asks the FOSSGIS routing service (`routing.openstreetmap.de`,
+OSRM) for the route, once. The route appears on the map with a band as wide
+as the corridor that counts (150 m on foot, 200 m by bike, 300 m by car),
+the list shows the sites along it in travel order, and a line in the panel
+head says how many there are and how many of them are full closures —
+visible even with the sheet collapsed. If the routing service does not
+answer, a straight line stands in, marked "grob geschätzt".
+
+The route is kept in the browser's `localStorage` (`bauwatch.arbeitsweg`,
+[ADR-008](docs/adr/ADR-008-arbeitsweg-speicherung.md)) and shown again on
+the next visit without asking any service, offline too. Nothing of it is
+sent anywhere afterwards. The × in the head line hides it, "Weg löschen" in
+the menu removes it. A radius search or a district hides the route, and
+showing the route clears them: one answer to "where" at a time. Public
+transport is not covered ([BACKLOG #19](docs/BACKLOG.md)).
 
 ## Subscribing
 

@@ -4,6 +4,7 @@
 import { countBy, endetInnerhalb, summarize } from '../lib/stats.js';
 import { state } from './state.js';
 import { RADIUS_KM, haversineKm, latLngOf } from './geo.js';
+import { BUFFER_METERS, distanceAlongRouteKm, withinCorridor } from '../lib/route.js';
 
 // Restdauer statt Zeitraum (A-12/E1): wann ein Vorgang BEGINNT trennt gegen
 // diese Quelle nichts — der WFS liefert ausschließlich laufende Vorgänge, in
@@ -45,6 +46,23 @@ export function filteredBase() {
       matchesDistrict(f.properties, district)
   );
 
+  // The corridor (A-1/E9, E11) belongs here like the radius search: the
+  // Sperrgrad numbers — and the head line, which counts this same set — mean
+  // the sites on the route. The marker point is tested, not the area (E14).
+  // The order is the travel order, start → destination.
+  if (state.routeShown && state.route) {
+    const { coordinates } = state.route.route;
+    const buffer = BUFFER_METERS[state.route.modus];
+    list = list
+      .map((f) => ({ f, p: latLngOf(f) }))
+      .filter((x) => withinCorridor(x.p, coordinates, buffer))
+      .map((x) => ({ f: x.f, along: distanceAlongRouteKm(x.p, coordinates) }))
+      .sort((a, b) => a.along - b.along)
+      .map((x) => x.f);
+    for (const f of list) delete f._dist;
+    return list;
+  }
+
   if (state.search) {
     const c = state.search.center;
     list = list
@@ -65,7 +83,8 @@ export function filteredBase() {
 // option says how many hits ITS choice would bring. So everything but the
 // district counts (Restdauer, Verkehrsmittel, Sperrgrad), and NOT the radius
 // search: choosing a district clears the search (E5), so a count within the
-// radius would promise a number the click does not deliver.
+// radius would promise a number the click does not deliver. Nor the route
+// corridor (A-1/E9), for the same reason: choosing a district hides it.
 export function districtCounts() {
   if (!state.geladen) return null; // no numbers before data (A-12)
   const now = new Date();
@@ -80,7 +99,7 @@ export function districtCounts() {
 }
 
 // Die Menge, die Karte, Liste und Statuszeile bekommen. filter() erhält die
-// Reihenfolge, die Umkreissuche oben hergestellt hat.
+// Reihenfolge, die Umkreissuche (oder der Arbeitsweg) oben hergestellt hat.
 export function applyAmpel(list) {
   return list.filter((f) => matchesAmpel(f.properties, state.filters.ampel));
 }
@@ -123,6 +142,20 @@ export function resetFilters() {
   for (const dim of Object.keys(state.filters)) state.filters[dim] = 'alle';
   document.querySelectorAll('.filter-group .segments button').forEach((b) => {
     const active = b.dataset.value === 'alle';
+    b.classList.toggle('is-active', active);
+    b.setAttribute('aria-pressed', String(active));
+  });
+}
+
+/**
+ * Sets one segmented group to `value`, in the state and in its buttons — the
+ * same as a click on that button, without the render. "Mein Arbeitsweg"
+ * presets the Verkehrsmittel filter this way, once per showing (A-1/E10).
+ */
+export function setFilter(dim, value) {
+  state.filters[dim] = value;
+  document.querySelectorAll(`.filter-group[data-filter="${dim}"] .segments button`).forEach((b) => {
+    const active = b.dataset.value === value;
     b.classList.toggle('is-active', active);
     b.setAttribute('aria-pressed', String(active));
   });

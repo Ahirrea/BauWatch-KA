@@ -18,6 +18,7 @@ import {
   renderFilterCounts,
   renderFilterReset,
   resetFilters,
+  setFilter,
   wireFilters,
 } from './ui/filters.js';
 import {
@@ -54,6 +55,15 @@ import { wireMenu } from './ui/menu.js';
 import { refreshStats, showStats } from './ui/stats.js';
 import { initServiceWorker } from './ui/pwa.js';
 import { needsReload } from './lib/refresh.js';
+import { BUFFER_METERS, withinCorridor } from './lib/route.js';
+import {
+  drawRouteLayer,
+  readSavedRoute,
+  refreshRouteTexts,
+  removeRouteLayer,
+  renderRouteSummary,
+  wireRoute,
+} from './ui/route.js';
 
 const DATA_URL = 'data/baustellen.geojson';
 
@@ -127,6 +137,8 @@ function render() {
   renderList(list);
   renderStatus(list);
   renderFilterCounts(base);
+  // The head line counts the same set as the Sperrgrad numbers (A-1/E11).
+  renderRouteSummary(base);
   renderDistrictOptions();
   renderFilterReset();
   // Auswahl beibehalten, falls noch sichtbar
@@ -258,6 +270,7 @@ wireLanguageToggle(() => {
   else if (state.loadError) el('stand').textContent = str('standUnavailable');
   syncHandleLabel();
   refreshSearchStatus();
+  refreshRouteTexts();
   render();
   refreshStats();
   // "Was ist neu?" chrome (loading/empty/error/labels) re-renders too;
@@ -269,6 +282,29 @@ wireLanguageToggle(() => {
 function resetDistrict() {
   state.filters.district = 'alle';
   clearDistrictOutline();
+}
+
+// "Mein Arbeitsweg" (A-1) is the third answer to "where" (E9): showing the
+// route clears the search and the district, and a search or a district hides
+// the route again — the saved route stays, the menu offers to show it.
+function hideRoute() {
+  state.routeShown = false;
+  removeRouteLayer();
+}
+
+function showRoute({ fit = true } = {}) {
+  if (!state.route) return;
+  clearSearch();
+  clearSearchCircle();
+  resetDistrict();
+  // The profile presets the Verkehrsmittel filter once per showing (E10);
+  // after that it is an ordinary filter.
+  setFilter('verkehrsmittel', state.route.modus);
+  state.routeShown = true;
+  // The sixth view that moves the camera (E12): the route's bounds in the
+  // uncovered map, zoom 15 at most.
+  drawRouteLayer({ fit });
+  render();
 }
 
 // Choosing a district: outline it and fit it into the uncovered map (A-17/E6)
@@ -284,6 +320,7 @@ wireDistrictFilter((name) => {
     // its answer would otherwise replace the district when it lands (#51).
     clearSearch();
     clearSearchCircle();
+    hideRoute();
     const bounds = showDistrictOutline(districtFeature(name));
     if (bounds) fitInVisibleArea(bounds, { animate });
   }
@@ -314,6 +351,7 @@ el('filter-reset').addEventListener('click', (e) => {
 wireSearch({
   onResult(hit) {
     resetDistrict();
+    hideRoute();
     drawSearchCircle(hit.center);
     setViewInVisibleArea(hit.center, 14, { animate: !prefersReducedMotion() });
     render();
@@ -325,6 +363,26 @@ wireSearch({
   },
 });
 wireMenu();
+wireRoute({
+  onShow: () => showRoute(),
+  // The × in the head line: the route goes, the saved route stays, and the
+  // camera returns to the initial view, as the search reset does (E12).
+  // Focus the × held goes to the selected tab, as A-18's reset does.
+  onHide() {
+    const hadFocus = document.activeElement === el('route-hide');
+    hideRoute();
+    setViewInVisibleArea(KA_CENTER, 13, { animate: !prefersReducedMotion() });
+    render();
+    if (hadFocus) document.querySelector('.tabs [aria-selected="true"]')?.focus({ preventScroll: true });
+  },
+  onDelete() {
+    if (state.routeShown) {
+      hideRoute();
+      setViewInVisibleArea(KA_CENTER, 13, { animate: !prefersReducedMotion() });
+    }
+    render();
+  },
+});
 // A "Neu" entry shows its site (A-19): the fifth view that moves the camera —
 // an entry can be anywhere in Karlsruhe, so A-11's "selection never moves
 // the camera" (which stays for list and marker) cannot hold here (E2).
@@ -338,6 +396,13 @@ initFeed({
     // "Alle" first, as A-18's reset does, plus the search (E3). Only then —
     // a visible site leaves the filters alone.
     if (!hasListItem(key)) {
+      // A site outside the route's corridor hides the route (A-1/E9); one
+      // inside it keeps the route, and only the filters go back to "Alle".
+      if (state.routeShown && state.route) {
+        const [lon, lat] = feature.geometry.coordinates;
+        const { coordinates } = state.route.route;
+        if (!withinCorridor([lat, lon], coordinates, BUFFER_METERS[state.route.modus])) hideRoute();
+      }
       if (state.filters.district !== 'alle') clearDistrictOutline();
       resetFilters();
       if (state.search) {
@@ -368,6 +433,10 @@ initFeed({
   },
 });
 initList({ onSelect: selectFeature, onHover: setHoverKey });
+// A saved route loads at start without routing (E5) and without network
+// (E15): its fit replaces the initial view (E12), the filter is preset (E10).
+state.route = readSavedRoute();
+if (state.route) showRoute();
 // The boundaries (precached shell file) fill the district select; the select
 // is rebuilt on every render, so whichever of the two loads lands last wins.
 loadDistricts().then(() => renderDistrictOptions());

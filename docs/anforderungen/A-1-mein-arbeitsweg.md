@@ -251,6 +251,44 @@ counting all of Karlsruhe (A-15). Every new UI string goes through
 returns them, like a searched place. The banner's emphasis uses `--text` or
 `--accent`, never a traffic-light colour as text.
 
+**Step 0 result (2026-12-22): E11's URL form holds; the usage terms add
+three duties.** Checked from a GitHub Action run (the temporary probe step
+in `update-data.yml` on `claude/a1-mein-arbeitsweg`, dispatched with
+`ref=<branch>`, then reset to `main`'s version), because the session's
+egress blocks the host.
+- **URL and answer.** All three profiles answer `HTTP/2 200`, JSON, in
+  0.35–0.7 s for `…/routed-{foot|bike|car}/route/v1/driving/8.4044,49.0094;8.4200,49.0000?overview=full&geometries=geojson`.
+  The body starts `{"code":"Ok","routes":[{"legs":[…],"weight_name":…,"geometry":{"coordinates":[[lon,lat],…]`
+  with `distance` and `duration` per leg (the probe printed the first
+  1500 bytes; the rest is OSRM v5's documented shape, v5.27.1 per the about
+  page). The client reads only `code` and `routes[0].geometry.coordinates`;
+  the first vertex is snapped to the street (`8.404416,49.00957` for the
+  Marktplatz). The path segment stays `driving` for every profile, the
+  prefix selects the graph: E11 confirmed, nothing to revise.
+- **Browser access.** `access-control-allow-origin: *`, methods `GET`;
+  the preflight answers 200 with the same headers. No key, no sign-up.
+- **Usage terms** ([FOSSGIS "Nutzungsbedingungen OSM-Server"](https://www.fossgis.de/arbeitsgruppen/osm-server/nutzungsbedingungen/),
+  which covers `routing.openstreetmap.de`, and the excerpt on
+  `routing.openstreetmap.de/about.html`): OSM attribution plus a link to
+  `https://www.openstreetmap.org/fixthemap`; a valid user agent and
+  referrer (an unmodified browser sends both, as for Nominatim); at most
+  one request per second, no scraping, no heavy use; "Webseiten mit hohem
+  Trafficaufkommen" may not use the service; on websites, **an e-mail
+  address of the operator must be easy to find**; recommended, not
+  required: no hardcoded service URL. The about page adds that every route
+  request lands in the server log.
+- **Consequences, all within the decisions:** one request per "Weg
+  anzeigen", none while one is running and none on a visit (E5 already);
+  the route section in the menu carries the routing credit with the
+  OSM/ODbL line and a "Fehler melden" link to `fixthemap`; the privacy
+  notice says the request is logged by FOSSGIS. The URL stays one constant
+  in `src/ui/route.js`; the fallback (E1) covers the service going away.
+- **Open before landing on `main`:** the operator e-mail. Both legal pages
+  still carry the placeholder `kontakt@example.invalid` (A-4, the `[WARN]`
+  in `test-rechtstexte.mjs`). The FOSSGIS terms make a reachable address a
+  condition of use, so the real address has to land before or with the
+  release of this feature. Nothing in the code depends on it.
+
 ## Scope / Non-scope
 - **In:** start/destination input, profile choice (foot/bike/car), fetch +
   buffer the route, construction sites along the route, summary banner,
@@ -437,6 +475,43 @@ list + banner + fallback path.
     corrected.
   - OSRM URL form and FOSSGIS usage terms verified from a reachable
     environment (E11).
+
+## Implementation notes (2026-12-22)
+
+Branch `claude/a1-mein-arbeitsweg`. No decision was revised; the facts the
+implementation measured, where they go beyond the text above:
+
+- **Head-line wording.** "Auf deinem Weg: **6 Baustellen**, keine
+  Vollsperrung" (EN "On your route: …"), as E7 words it. A profile label in
+  the line ("Auf deinem Weg (Rad): …") was tried and dropped: it pushed the
+  line to two rows at every phone width, and the preset Verkehrsmittel
+  button already names the profile. With no full closure the line says
+  "keine Vollsperrung" rather than "davon 0 Vollsperrungen".
+- **What the collapsed head costs (E7), measured.** The head grows from
+  122 px to 200 px at 360 and 414 px (DE and EN) and to 219 px at 320 px
+  (DE). That is more than one line, for two reasons: the head line itself
+  wraps to two rows below ~430 px of panel width, and E10's preset makes a
+  filter active, so A-18's "Filter zurücksetzen" appears and the status row
+  wraps as well. Both are measured heights (`--sheet-collapsed`); the
+  credits footer sits on the sheet at every width, nothing overflows.
+- **Map layer (E13).** Line 4 px, a round-capped band at 16 % opacity whose
+  stroke width is twice the buffer in pixels at the current zoom (redrawn
+  on `zoomend`), two end points; all in the `districts` pane,
+  non-interactive. The straight-line fallback is dashed. Contrast of the
+  line against the band over the median real tile around the route
+  (tiles rewritten to `a.tile` on the test side only): **5.3:1 light,
+  5.3:1 dark** (against the bare median tile 6.8:1 and 7.4:1).
+- **Labels.** Nominatim names a street address by its house number first;
+  the stored label puts the street in front ("Kaiserallee 12"). Two
+  Nominatim requests per setup are spaced one second apart (its usage
+  policy).
+- **Not found vs. outside Karlsruhe (E11).** With `bounded=1` both look the
+  same to the client, so one field message covers both rows of the
+  edge-case table: "Nicht gefunden. Nur Adressen in Karlsruhe."
+- **Verification.** `npm test` green (new `scripts/test-route.mjs`; ADR-008
+  checks in `test-rechtstexte.mjs`). Browser check with tiles,
+  Nominatim and `routing.openstreetmap.de` intercepted and a rotated,
+  street-like fixture route: 72/72, covering the test plan above.
 
 ## Implementation steps
 *Rewritten 2026-12-22 for the A-14 shell. The original seven steps were:
