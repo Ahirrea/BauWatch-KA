@@ -27,7 +27,7 @@ active to its left, and the Sperrgrad group had scrolled out of sight. The
 message: "Mir fehlt die Möglichkeit zum Zurücksetzen des Filters." The same
 screenshot showed the select's focus ring cut off at the top. That one was a
 plain fix with an obvious solution and went through the backlog as
-[#39](../BACKLOG.md).
+[#39](../BACKLOG-ARCHIVE.md).
 
 ## Touchpoints in the code
 

@@ -7,7 +7,7 @@
 construction-site marker to stand out from the map tiles, so that I can find
 partial closures without relying on hue alone.
 
-**Refined on:** 2026-12-22 (from [BACKLOG #37](../BACKLOG.md))
+**Refined on:** 2026-12-22 (from [BACKLOG #37](../BACKLOG-ARCHIVE.md))
 **Constrained by:** [A-14](./A-14-vollbild-karte.md)/E8 (light map values are
 the old `AMPEL_COLOR`, revised by this requirement),
 [A-9](./A-9-flaechen-hervorhebung.md)/E6 (markers unchanged, upheld),

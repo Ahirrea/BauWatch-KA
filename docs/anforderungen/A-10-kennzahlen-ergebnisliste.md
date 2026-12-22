@@ -136,7 +136,7 @@ Two alternatives were rejected. Darkening amber only for the chips would put a
 **second amber** on one page and break A-7/E4 ("one colour, one meaning, one
 source"). Darkening `--amber` globally reaches into the marker and area colours
 of A-7/A-9 and is a colour-system change, far outside a metrics strip — it is
-recorded as [`BACKLOG.md` #32](../BACKLOG.md) instead, with the numbers above,
+recorded as [`BACKLOG.md` #32](../BACKLOG-ARCHIVE.md) instead, with the numbers above,
 so the finding survives this requirement.
 
 **E3 — "Ends soon" means ≤ 7 days, and reuses the "Diese Woche"

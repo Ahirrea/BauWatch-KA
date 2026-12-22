@@ -41,7 +41,7 @@ all hold unchanged.
 | Shell precache version | `CACHE_SHELL = 'bauwatch-shell-v11'` in `sw.js` (L25) | `src/app.js` and `src/styles.css` both change → bump to `v12`. Same trap as every prior feature (`CLAUDE.md` pitfall); `scripts/test-pwa.mjs` checks it. |
 | Reduced motion | `prefersReducedMotion()` in `src/app.js` | Already threaded through `setView()`, `fitBounds()` and `scrollListItemIntoView()`. Hover/focus animate nothing (E9), so they need it only if a CSS transition is added to the row tint. |
 | Live geometry mix | `data/baustellen.geojson` at `6e2f6b5`: **197 of 197 features carry `area`** — `Polygon` 112, `MultiPolygon` 46, `MultiLineString` 35, `LineString` 3, `GeometryCollection` 1 | Two consequences: **(a)** ~19 % of features are fill-less line geometries, which is what forces E5; **(b)** no feature currently lacks an `area`, which is what removed E6's original justification. `CLAUDE.md`'s measured mix (222 points / 222 shapes, exactly paired, ~20 % lines) agrees. |
-| Adjacent, deliberately-open finding | [`BACKLOG.md` #30](../BACKLOG.md) — very large corridors fit at a zoom where they read as a hairline | Not addressed here and not closed by this requirement, but worth recording: the selected tier's heavier stroke *slightly* improves exactly that case for the one feature being looked at. #30's rejected option "zoom-adaptive stroke weight" stays rejected — the tier ramp is state-driven, not zoom-driven. |
+| Adjacent, deliberately-open finding | [`BACKLOG.md` #30](../BACKLOG-ARCHIVE.md) — very large corridors fit at a zoom where they read as a hairline | Not addressed here and not closed by this requirement, but worth recording: the selected tier's heavier stroke *slightly* improves exactly that case for the one feature being looked at. #30's rejected option "zoom-adaptive stroke weight" stays rejected — the tier ramp is state-driven, not zoom-driven. |
 
 **Missing (net-new):** the tier concept itself (a `(feature, tier)` → style
 mapping for areas, type-aware); hover wiring on rows and markers behind a
@@ -300,7 +300,7 @@ boundary.
   - Hover on touch devices (E3) — selection is the only highlight there.
   - Any change to `properties.area`, the build pipeline, the quality report,
     or `src/lib/` — untouched entirely.
-  - Closing [`BACKLOG.md` #30](../BACKLOG.md) (hairline corridors at low
+  - Closing [`BACKLOG.md` #30](../BACKLOG-ARCHIVE.md) (hairline corridors at low
     zoom). The selected tier's heavier stroke incidentally helps the one
     feature being looked at, but #30's zoom-adaptive-weight option stays
     rejected: the ramp here is state-driven, not zoom-driven.

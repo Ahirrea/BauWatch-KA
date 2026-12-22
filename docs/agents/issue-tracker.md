@@ -8,7 +8,8 @@ preference:
 
 - **`docs/BACKLOG.md`** — technical tasks and small fixes, numbered `#1`, `#2`, …
   The `#28`/`#29`/`#31` references scattered through `CLAUDE.md` are these
-  numbers, not GitHub issue numbers.
+  numbers, not GitHub issue numbers. Done tasks are in
+  **`docs/BACKLOG-ARCHIVE.md`**.
 - **`docs/anforderungen/A-<no.>-<short-title>.md`** — elaborated requirements,
   one file each, produced by the refinement process in `docs/PROZESS.md`.
   `docs/anforderungen/README.md` is the overview **and the only source of
@@ -38,12 +39,11 @@ sitting and nobody will later ask *why* it was done that way.
   below it. Order is a rough build sequence.
 - Suggested category labels used in the file: `setup`, `data`, `frontend`,
   `a11y`, `docs`, `enhancement`.
-- **Status is stated twice and both must be updated together**: the `⬜`/`🟡`/`✅`
-  checkbox on the entry, *and* the `**Status:**` / `**As of:**` header plus the
-  summary paragraph that names individual numbers as open or done. Flipping only
-  the checkbox leaves a header that contradicts the entry — silent drift, and no
-  test catches it here.
-- Numbers are stable and never reused.
+- **`docs/BACKLOG.md` holds open entries only.** The `⬜`/`🟡` mark on the entry
+  is its only status. When it is done, mark it `✅`, say what was done, and move
+  it to `docs/BACKLOG-ARCHIVE.md` in the same commit.
+- Numbers are stable and never reused; the next one is one above the highest in
+  either file.
 
 ## Conventions — `docs/anforderungen/`
 
@@ -77,9 +77,8 @@ otherwise move straight from a written spec into code must stop and ask.
 
 Apply the requirement-or-task test above, then:
 
-- **Task** → append an entry to `docs/BACKLOG.md` with the next free `#<n>`, and
-  update the header `**Status:**` / `**As of:**` line and the summary paragraph
-  in the same edit.
+- **Task** → append an entry to `docs/BACKLOG.md` with the next free `#<n>`
+  (the highest in the backlog and its archive, plus one).
 - **Requirement** → add a line to the overview table in
   `docs/anforderungen/README.md` with status `💡 idea`. Only write
   `A-<no.>-<short-title>.md` once the refinement process has actually run; then
@@ -87,7 +86,8 @@ Apply the requirement-or-task test above, then:
 
 ## When a skill says "fetch the relevant ticket"
 
-Read the file. `#<n>` means the entry in `docs/BACKLOG.md`; `A-<n>` means
+Read the file. `#<n>` means the entry in `docs/BACKLOG.md` or, once
+done, `docs/BACKLOG-ARCHIVE.md`; `A-<n>` means
 `docs/anforderungen/A-<n>-*.md` plus its row in that folder's `README.md` for
 the current status. Both are plain Markdown — read them directly rather than
 shelling out to a CLI.

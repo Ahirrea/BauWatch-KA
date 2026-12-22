@@ -12,7 +12,7 @@ scroll.
 hosting, no build step — this is plain HTML/CSS). — No new ADR: no data
 artifact, no persistence, no external host, no new subsystem, and no JavaScript
 at all.
-**Continues:** [`BACKLOG.md` #33](../BACKLOG.md) (small-phone layout, 2026-08-08)
+**Continues:** [`BACKLOG.md` #33](../BACKLOG-ARCHIVE.md) (small-phone layout, 2026-08-08)
 — it took the map from 109 px to 220 px on the first screen by tightening
 spacing; this requirement finishes the job by changing the order instead.
 **Target branch:** not yet assigned
@@ -34,7 +34,7 @@ down. 447 px of a 667 px viewport is spent before it begins.
 **The filter row costs 190 px because the three groups stand in three rows**,
 one under the other: they measure 186 / 304 / 253 px against 343 px of available
 width, so they cannot share a line. This is not a defect and not new —
-[`BACKLOG.md` #33](../BACKLOG.md) worked on the same block and its sentence
+[`BACKLOG.md` #33](../BACKLOG-ARCHIVE.md) worked on the same block and its sentence
 "at 0.85 rem all three groups fit one row from 360 px up" is about each group
 fitting one row *internally* (the four-button "Zeitraum" group used to wrap),
 not about the three sharing a line. Read quickly it says the opposite, which
@@ -58,7 +58,7 @@ that needs a different order, not smaller paddings.
 | The filter section sits **outside** `<main>` | `index.html` L175–215: `<section class="filters">` between `<form class="search">` and `<main class="content">` | This is the whole change on the HTML side: the element moves into `.content`, between `.map-wrap` and `.list-wrap`. Nothing inside it changes. |
 | The two columns | `index.html` L218–231: `.content > .map-wrap` + `.list-wrap` | Gains a third child. |
 | Mobile stacking is expressed twice over | `src/styles.css` L554–575: `.content { flex-direction: column }`, `.map-wrap { order: 1 }`, `.list-wrap { order: 2 }` | Those two `order` declarations only restate the DOM order. After the move they are not merely redundant but **wrong** — a new child would default to `order: 0` and sort ahead of both. They go. |
-| The desktop block was tuned two commits ago | `src/styles.css` L922–960 (`@media (min-width: 900px)`), `--column-height`, `#map { height: 100% }`, `.liste { max-height: none }` | [#35](../BACKLOG.md) made the two columns end flush. The mechanism must survive verbatim (E3); only the container's `display` changes. |
+| The desktop block was tuned two commits ago | `src/styles.css` L922–960 (`@media (min-width: 900px)`), `--column-height`, `#map { height: 100% }`, `.liste { max-height: none }` | [#35](../BACKLOG-ARCHIVE.md) made the two columns end flush. The mechanism must survive verbatim (E3); only the container's `display` changes. |
 | The small-phone block | `src/styles.css` L871–909 (`@media (max-width: 480px)`) | Where the spacing part of this change lands. Its `.segments button` font drop stays untouched. |
 | **No JavaScript depends on where the filters are** | `wireFilters()` walks `.filter-group`; `renderFilterCounts()` addresses `[data-count]`; the only other hits for "filter" in `src/app.js` are `state.filters` (L174, L198, L730), an unrelated name | Verified by search, not assumed. The move needs no `app.js` change, no new i18n key, no new state. |
 | Skip link | `index.html` L50 → `#liste` | Still resolves; the list keeps its id and its position at the end. |
@@ -144,7 +144,7 @@ shortest viewports with no margin).
 **E3 — Desktop keeps its geometry; only `.content`'s `display` changes.**
 `.content` becomes a grid at ≥ 900 px with `grid-template-areas: "filters
 filters" / "map list"`; `--column-height`, `#map { height: 100% }` and
-`.liste { max-height: none }` stay exactly as [#35](../BACKLOG.md) left them.
+`.liste { max-height: none }` stay exactly as [#35](../BACKLOG-ARCHIVE.md) left them.
 Measured against the unmodified page at 900 / 1280 / 1440 px: map and list
 identical in position and width (± 1 px from the row gap), **columns still end
 flush**, no horizontal overflow. *Discarded:* keeping `.content` a flex row and

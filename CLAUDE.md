@@ -63,7 +63,7 @@ City WFS ─(Action: scripts/build-data.mjs, every 4 h)→ data/baustellen.geojs
 
 - **Requirements go through `docs/PROZESS.md`, not directly into code.** A non-trivial idea, even phrased as a question ("Could we do X?"), gets refined first. **Implementation starts only on an explicit green light**; a pre-chosen branch name is not one. Small fixes and technical tasks go directly through `docs/BACKLOG.md`.
 - `docs/adr/` is **append-only**. A requirement's decision that implementation disproves is revised in place, with the original left visible (`E<n> revised (<date>)`).
-- **`docs/BACKLOG.md` states status twice**: on the entry **and** in the header. Change both. For requirements, `docs/anforderungen/README.md` is the *only* place for status.
+- **`docs/BACKLOG.md` holds open tasks only.** A finished entry gets ✅ and what was done, and moves to `docs/BACKLOG-ARCHIVE.md` in the same commit. The mark on the entry is its only status; for requirements, `docs/anforderungen/README.md` is.
 - **Language:** code comments, commits, new identifiers and docs are English. The app is German; the map page alone also has English (`src/lib/i18n.js`). Legal pages, manifest identity, the attribution and dataset text stay German. Don't translate file names under `docs/`.
 
 ### Data
@@ -132,10 +132,10 @@ City WFS ─(Action: scripts/build-data.mjs, every 4 h)→ data/baustellen.geojs
 
 ## Agent skills
 
-- **Issue tracker:** in-repo Markdown — technical tasks in `docs/BACKLOG.md` (`#<n>`), requirements in `docs/anforderungen/A-<n>-*.md`. GitHub Issues is deliberately unused; never call `gh issue create`. See `docs/agents/issue-tracker.md`.
+- **Issue tracker:** in-repo Markdown — technical tasks in `docs/BACKLOG.md` (`#<n>`, done ones in `docs/BACKLOG-ARCHIVE.md`), requirements in `docs/anforderungen/A-<n>-*.md`. GitHub Issues is deliberately unused; never call `gh issue create`. See `docs/agents/issue-tracker.md`.
 - **Triage labels:** the five canonical roles, unchanged, as a `Status:` line on the item. See `docs/agents/triage-labels.md`.
 - **Domain docs:** single-context — this file, `docs/notes/`, `CONTEXT.md` if it exists, and the append-only `docs/adr/`. See `docs/agents/domain.md`.
 
 ## Further reading
 
-`README.md` (setup, Action, "tracking changes"), `docs/PROZESS.md` (idea → implementation-ready requirement), `docs/anforderungen/` (requirements; its `README.md` is the overview), `docs/adr/` (decisions), `docs/BACKLOG.md` (technical tasks).
+`README.md` (setup, Action, "tracking changes"), `docs/PROZESS.md` (idea → implementation-ready requirement), `docs/anforderungen/` (requirements; its `README.md` is the overview), `docs/adr/` (decisions), `docs/BACKLOG.md` (open technical tasks; done ones in `docs/BACKLOG-ARCHIVE.md`).

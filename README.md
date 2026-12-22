@@ -28,7 +28,8 @@ produced by the fixed [refinement process](docs/PROZESS.md).
 Architectural decisions: [`docs/adr/`](docs/adr/README.md)
 (among others [ADR-001](docs/adr/ADR-001-statisches-hosting.md): why static + an Action;
 [ADR-002](docs/adr/ADR-002-mehrseitige-auslieferung.md): multi-page delivery).
-Task backlog: [`docs/BACKLOG.md`](docs/BACKLOG.md).
+Open tasks: [`docs/BACKLOG.md`](docs/BACKLOG.md), done ones in the
+[archive](docs/BACKLOG-ARCHIVE.md).
 Why things are the way they are, by area: [`docs/notes/`](docs/notes/).
 
 ## How it works (short version)

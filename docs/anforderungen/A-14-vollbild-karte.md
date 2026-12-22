@@ -114,7 +114,7 @@ guards; the invariants stay, per ADR-005):
 The inventory also found that JS lookups of the form `STRINGS[lang].key` /
 `s.key` are unchecked (a typo becomes `undefined` at runtime) and that CI
 does not run `npm test` at all. The first is optional while the modules are
-being touched anyway. The second is [`BACKLOG.md` #36](../BACKLOG.md),
+being touched anyway. The second is [`BACKLOG.md` #36](../BACKLOG-ARCHIVE.md),
 recommended before the rebuild starts.
 
 ## Tension with non-goals — and resolution
@@ -317,7 +317,7 @@ technique is recommended.*
 **E8 revised (2026-12-22), values only:** the light `--map-teil` is
 `#cc7700`, no longer `#f08a00`. Measured against real tiles, the old Teil
 marker had no edge at 3:1: 1.47:1 tile/ring and 2.42:1 ring/fill
-([BACKLOG #37](../BACKLOG.md)). `#cc7700` reaches 3.13:1 ring/fill and still
+([BACKLOG #37](../BACKLOG-ARCHIVE.md)). `#cc7700` reaches 3.13:1 ring/fill and still
 reads lighter than Voll (ΔE 16.6). See [A-20](./A-20-teil-marker-kontrast.md).
 Voll, Gering, search and the dark values are unchanged. The DoD's check 6
 ("fills exactly `#c02626` / `#f08a00` / `#197a3d`") now reads `#cc7700` for
@@ -735,7 +735,7 @@ used in the app.
 
 ## Implementation steps
 
-0. *(Recommended, separate task)* [`BACKLOG.md` #36](../BACKLOG.md): run
+0. *(Recommended, separate task)* [`BACKLOG.md` #36](../BACKLOG-ARCHIVE.md): run
    `npm test` in CI, so the rebuild's commits are checked on push.
 1. **Widen the guards first, against today's code.** They must stay green.
    Add module-graph scanning to `test-pwa`, `test-attribution`,
@@ -768,7 +768,7 @@ on `main` by fast-forward on 2026-10-18. The hashes are the ones on `main`.
 
 | Step | Commit | Content |
 |---|---|---|
-| 0 | `34c69c2`, `865b594` | [#36](../BACKLOG.md): `npm test` in CI, red path proven |
+| 0 | `34c69c2`, `865b594` | [#36](../BACKLOG-ARCHIVE.md): `npm test` in CI, red path proven |
 | 1 | `06502db` | the UI guards follow the module graph |
 | 2 | `a3607fd` | `src/shell.css` split off |
 | 3 | `9c05930` | `src/app.js` split into `src/ui/` |
@@ -835,7 +835,7 @@ on `main` by fast-forward on 2026-10-18. The hashes are the ones on `main`.
 
   Every dark value clears 3:1. The light values are the former `AMPEL_COLOR`
   by this requirement's DoD. Teil's 1.80:1 predates A-14 and is recorded as
-  [#37](../BACKLOG.md).
+  [#37](../BACKLOG-ARCHIVE.md).
 
 **As built, beyond the decisions:**
 - **The module split (E11) is finer than the indicative table.** `menu.js`

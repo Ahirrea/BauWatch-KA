@@ -28,7 +28,7 @@ deliberately does *not* touch [ADR-003](../adr/ADR-003-sprachumschalter-localsto
 | Human-readable changelog | `data/CHANGELOG.md`, written by `prependChangelog()`/`summaryMarkdown()` in `scripts/build-data.mjs`, only when `hasChanges(diff)` | Today the **only** place a person can see "what changed," and only as a raw Markdown file linked straight to GitHub from `index.html`'s footer ("Änderungsverlauf"). Not designed for the PRD's target user ("no expert audience") — reading raw Markdown on github.com is exactly the kind of "data-catalog" experience the PRD says this project exists to avoid. |
 | Pre-generate-and-commit pattern | `build-data.mjs` writes `data/baustellen.geojson`, `data/CHANGELOG.md`, `data/QUALITY.md` atomically, only on a real change | A JSON changelog artifact slots into the same place, no new mechanism. |
 | Data fetch + offline marking | `loadData()` in `src/app.js`, `datenAntwort()`/network-first handling for `data/baustellen.geojson` in `sw.js` | The pattern this feature's own data fetch should mirror — same network-first-with-offline-marker treatment, extended to a second data file. |
-| Segmented UI patterns, header layout | `index.html` header, `src/styles.css` | A new header **button** (not a filter) is the natural trigger; the header is already flagged as vertically tight on desktop ([BACKLOG.md](../BACKLOG.md) #23, still open) — a strong argument *against* adding another permanent block there. |
+| Segmented UI patterns, header layout | `index.html` header, `src/styles.css` | A new header **button** (not a filter) is the natural trigger; the header is already flagged as vertically tight on desktop ([BACKLOG.md](../BACKLOG-ARCHIVE.md) #23, still open) — a strong argument *against* adding another permanent block there. |
 | Bilingual chrome | `src/lib/i18n.js` (A-5) | Directly reusable: the feed's UI chrome (button label, dialog title, empty/error text, "added"/"removed"/"changed" labels) is exactly the kind of string this dictionary already holds. |
 | `localStorage` boundary | [ADR-003](../adr/ADR-003-sprachumschalter-localstorage.md) | Explicitly scopes its exception to **one** anonymous value (the language flag) and explicitly lists "no usage history" as a thing that must not happen under it. Directly relevant because a naive "since you were last here" marker would be exactly that — see Tensions and Decisions. |
 | Shell precache | `sw.js`, `SHELL`, `CACHE_SHELL` (currently `v5`) | `index.html` and `src/app.js` change (new trigger + dialog) → shell files change → version bump required, same trap as every prior feature. |
@@ -83,7 +83,7 @@ panel.** Chosen by the idea's originator over a new `neuigkeiten.html` page
 `SHELL`/`CACHE_SHELL` entry and a second navigable page for a feature this
 narrow) and over an inline collapsible panel on `index.html` (discarded
 because it would permanently grow the header, working directly against the
-still-open desktop vertical-space finding, [BACKLOG.md](../BACKLOG.md) #23).
+still-open desktop vertical-space finding, [BACKLOG.md](../BACKLOG-ARCHIVE.md) #23).
 A modal keeps the header to a single small trigger button and never grows it
 further, at the cost of needing solid dialog accessibility (focus trap,
 `Escape`, focus return) — native HTML `<dialog>` with `showModal()` provides

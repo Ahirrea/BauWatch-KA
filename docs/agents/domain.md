@@ -35,7 +35,8 @@ them lazily when terms or decisions actually get resolved.
 ├── CONTEXT.md                    ← glossary, once /domain-modeling creates it
 ├── docs/
 │   ├── PROZESS.md                ← idea → implementation-ready requirement
-│   ├── BACKLOG.md                ← technical tasks (#1, #2, …)
+│   ├── BACKLOG.md                ← open technical tasks (#1, #2, …)
+│   ├── BACKLOG-ARCHIVE.md        ← done ones
 │   ├── notes/                    ← reasons and edge cases behind the rules
 │   ├── adr/                      ← append-only decisions
 │   │   ├── README.md             ← overview

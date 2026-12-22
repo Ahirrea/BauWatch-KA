@@ -14,7 +14,7 @@ persistence, no external host, no new subsystem; the change lives in the render
 path and in the filter markup (same reasoning as A-10). It does, however,
 **supersede decisions that already exist** — see *Superseded decisions* below.
 **Supersedes:** [A-10](./A-10-kennzahlen-ergebnisliste.md)/E1, E4, E6 ·
-[`BACKLOG.md` #21](../BACKLOG.md)'s "display-only, not clickable"
+[`BACKLOG.md` #21](../BACKLOG-ARCHIVE.md)'s "display-only, not clickable"
 **Target branch:** not yet assigned
 
 ## The finding that started this
@@ -63,7 +63,7 @@ Median 36 days. That is the axis this requirement puts in the freed slot.
 | Remaining duration is already pure | `restdauer(bis, now, lang)` in `src/lib/format.js` (L106–115) → `{ text, days, expired, open }` | The whole "ends within N days" rule, including the open-ended and expired cases. The new predicate is a wrapper, not new date maths. |
 | Filtering happens in one place | `currentFiltered()` `src/app.js` L181–205 | Must be split so the facet counts can see the set **without** the closure-severity filter (E3). The radius branch (L191–203) sets `_dist` and sorts — it stays at the end of the chain, unchanged. |
 | `.segments` is a shared pattern already | `src/styles.css` L494–522, reused by the language toggle (L207) and the theme toggle (L222) | A fourth reuse needs no new component. `.segments button.is-active` paints `--accent` / `--accent-contrast`; a dot inside an active button already renders that way today. |
-| The width budget is tight and was measured once | [`BACKLOG.md` #33](../BACKLOG.md) | At 0.85 rem all three groups fit one row from 360 px up; the "Zeitraum" group with four buttons was the one that wrapped, and `#map`'s top edge at 375 px went 558 → 447 px. Adding numbers widens the severity group, dropping a button narrows the other — **net effect must be measured, not assumed** (Definition of Done). |
+| The width budget is tight and was measured once | [`BACKLOG.md` #33](../BACKLOG-ARCHIVE.md) | At 0.85 rem all three groups fit one row from 360 px up; the "Zeitraum" group with four buttons was the one that wrapped, and `#map`'s top edge at 375 px went 558 → 447 px. Adding numbers widens the severity group, dropping a button narrows the other — **net effect must be measured, not assumed** (Definition of Done). |
 | Shell precache version | `CACHE_SHELL = 'bauwatch-shell-v18'` in `sw.js` L25 | `index.html`, `src/app.js`, `src/styles.css`, `src/lib/stats.js` all change → bump to **`v19`**. No `SHELL` entry is added or removed. |
 | The quality report's shape | `analyzeQuality(records, stats, now)` / `summarizeQuality(report)` / `renderQualityMarkdown(report, stand)` in `scripts/quality-report.mjs` (L27 / L100 / L121), sections built with `block(title, items)` | Where E6's guard goes. Note `summarizeQuality`'s `problems` total (L102) — the guard is an **observation, not a defect**, so it stays out of that sum, exactly as A-7/E9 established for the `hasArea` line. |
 | Orphaned i18n keys are *not* caught | `scripts/test-i18n.mjs` checks DE/EN parity, non-emptiness, and that every `data-i18n` in `index.html` resolves — but never the reverse | Removing `filterHeute`/`filterWoche`/`filterGeplant`/`metricsEndetBaldOne`/`metricsEndetBaldMany` is manual hygiene the suite will not remind anyone about. Listed as an explicit implementation step for that reason. |

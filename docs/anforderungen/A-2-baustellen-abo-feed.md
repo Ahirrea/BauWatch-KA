@@ -7,7 +7,7 @@
 construction-site changes, so that I find out — without a daily site visit
 — when something new opens, changes, or is lifted in Karlsruhe.
 
-**Refined on:** 2026-07-24 (evaluation of [`BACKLOG.md`](../BACKLOG.md) #16)
+**Refined on:** 2026-07-24 (evaluation of [`BACKLOG.md`](../BACKLOG-ARCHIVE.md) #16)
 **Decision 2026-07-24:** **district partitioning is not pursued** — no
 district-boundary asset, no point-in-polygon. That removes the only
 additional data source; the feed is fed exclusively from what the build
@@ -154,7 +154,7 @@ stable `<id>`/`<updated>` (no volatile value), diff→item mapping
 (added/removed/changed), empty diff → no feed rewrite.
 
 **Docs/backlog impact:** PRD (tighten the "push" non-goal: subscription ≠
-push), README ("Subscribing" section), [`BACKLOG.md`](../BACKLOG.md) #16
+push), README ("Subscribing" section), [`BACKLOG.md`](../BACKLOG-ARCHIVE.md) #16
 (done → points here).
 
 ## Definition of Done (on later implementation)
