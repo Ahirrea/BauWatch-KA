@@ -11,7 +11,8 @@ Suggested labels: `setup`, `data`, `frontend`, `a11y`, `docs`, `enhancement`.
 
 **Status legend:** ✅ done · 🟡 partial / open · ⬜ open
 **As of:** 2026-12-22 (**#37 done** via [A-20](./anforderungen/A-20-teil-marker-kontrast.md): in light mode, Teil markers are `#cc7700`, and the white ring against the fill reaches 3.13:1, measured against real tiles; **#49, #50, #51, #52, #53, #54, #55, #56, #57, #59, #61, #62, #63–#70, #71, #72, #73 and #74–#76 done, #58 and #60 partial**,
-see the list below; **#78 added and done** the same day: browser tests for
+see the list below; **#79 added and done** the same day: `CLAUDE.md` keeps the
+rules, their reasons moved to `docs/notes/`; **#78 added and done** the same day: browser tests for
 the running page, as a CI job of their own; **#77 added and done** the same day: the data workflow
 now uses `actions/checkout` and `actions/setup-node` `@v5`, like the Tests
 workflow, the follow-up noted in #61; **2026-10-18: #40–#76 added:** the 37 findings of a
@@ -1620,6 +1621,24 @@ request fails the test. No app file changed.
   whose animation had not started yet for one at rest. There are no retries.
 - `playwright-core` is pinned to 1.63.0 instead of a range: without a
   lockfile, CI would otherwise change its browser on its own.
+
+### ✅ #79 `CLAUDE.md` is loaded in full in every session and has grown to 73 KB
+Status: done (from a code-maintenance review, 2026-12-22)
+
+Every finding since July was added with its whole story. The rule a session
+needs stood in the middle of paragraphs of up to 4,390 characters, and the
+list of `CACHE_SHELL` versions had to be corrected by hand on every bump.
+**DoD:** `CLAUDE.md` keeps the rules and says which note to read before
+touching an area; the reasons are moved, not lost; all links resolve.
+(Label: `docs`)
+
+**Done 2026-12-22.** 73 KB became 15 KB. The paragraphs moved word for word
+into eight files under `docs/notes/`; only pointers such as "see above" were
+adapted. Checked by script: every paragraph of the old file is in exactly one
+note, or stays in `CLAUDE.md`. Shortened without a copy: the
+list of the test scripts (it is in `package.json`) and introductory sentences.
+The version list is closed at `v40`; `git log -G'bauwatch-shell-v' -- sw.js`
+answers the same question.
 
 ---
 

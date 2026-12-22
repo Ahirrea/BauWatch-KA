@@ -29,6 +29,7 @@ Architectural decisions: [`docs/adr/`](docs/adr/README.md)
 (among others [ADR-001](docs/adr/ADR-001-statisches-hosting.md): why static + an Action;
 [ADR-002](docs/adr/ADR-002-mehrseitige-auslieferung.md): multi-page delivery).
 Task backlog: [`docs/BACKLOG.md`](docs/BACKLOG.md).
+Why things are the way they are, by area: [`docs/notes/`](docs/notes/).
 
 ## How it works (short version)
 

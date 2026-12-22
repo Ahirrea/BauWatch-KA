@@ -7,11 +7,13 @@ the root and one `docs/adr/`.
 ## Before exploring, read these
 
 - **`CLAUDE.md`** at the repo root — in this repo it is the primary context
-  document, not a thin pointer file. Its "Non-obvious pitfalls" section carries
-  the hard constraints (`src/lib/` must stay DOM-free and dependency-free,
+  document. Its "Rules" section carries the hard constraints (`src/lib/` must stay DOM-free and dependency-free,
   dedup runs on `vorgangsnummer` not `id`, the CC-BY attribution is static in
   `index.html`, bump `CACHE_SHELL` in `sw.js` when a shell file changes, …).
   Read it before proposing any change.
+- **`docs/notes/`** — the reasons, measurements and edge cases behind those
+  rules, one file per area. The table at the top of `CLAUDE.md` says which note
+  belongs to which files; read it before changing them.
 - **`CONTEXT.md`** at the repo root, if it exists.
 - **`docs/adr/`** — read the ADRs that touch the area you are about to work in.
   This folder is **append-only**: an ADR is never rewritten. Superseding a
@@ -29,11 +31,12 @@ them lazily when terms or decisions actually get resolved.
 
 ```
 /
-├── CLAUDE.md                     ← primary context: architecture + pitfalls
+├── CLAUDE.md                     ← primary context: architecture + rules
 ├── CONTEXT.md                    ← glossary, once /domain-modeling creates it
 ├── docs/
 │   ├── PROZESS.md                ← idea → implementation-ready requirement
 │   ├── BACKLOG.md                ← technical tasks (#1, #2, …)
+│   ├── notes/                    ← reasons and edge cases behind the rules
 │   ├── adr/                      ← append-only decisions
 │   │   ├── README.md             ← overview
 │   │   ├── ADR-001-statisches-hosting.md
