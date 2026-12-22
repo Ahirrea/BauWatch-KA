@@ -10,7 +10,7 @@ Suggested labels: `setup`, `data`, `frontend`, `a11y`, `docs`, `enhancement`.
 > [refinement process](./PROZESS.md).
 
 **Status legend:** ✅ done · 🟡 partial / open · ⬜ open
-**As of:** 2026-12-21 (**#49, #50, #51, #52, #53, #54, #56, #57, #59, #61, #62, #63–#70, #71, #72, #73 and #74–#76 done, #58 and #60 partial**,
+**As of:** 2026-12-22 (**#49, #50, #51, #52, #53, #54, #55, #56, #57, #59, #61, #62, #63–#70, #71, #72, #73 and #74–#76 done, #58 and #60 partial**,
 see the list below; **#77 added and done** the same day: the data workflow
 now uses `actions/checkout` and `actions/setup-node` `@v5`, like the Tests
 workflow, the follow-up noted in #61; **2026-10-18: #40–#76 added:** the 37 findings of a
@@ -20,11 +20,12 @@ number plus 39.
   precache, other sites' caches, the full-sheet camera, the marker-tap scroll,
   "bus" in street names, the legal pages' back links, the growing search bar
   and the CHANGELOG intro.
-- **#49–#76 are open**, except: **#49, #50, #51, #52, #53, #54, #56, #57, #59, #61, #62,
+- **#49–#76 are open**, except: **#49, #50, #51, #52, #53, #54, #55, #56, #57, #59, #61, #62,
   #63–#70, #71, #72, #73 and #74–#76 are done** (2026-12-21: after a failed
   load the status line keeps its error through filter clicks and the language
   switch; a page made visible again fetches the snapshot anew when the last
-  fresh one is an hour old or from another day (#50); a late search answer no longer replaces a district chosen after it;
+  fresh one is an hour old or from another day (#50); a 503, a 403 or a
+  response stalled for 4 s shows the cached snapshot, marked offline (#55); a late search answer no longer replaces a district chosen after it;
   on a landscape phone a row tap shows its popup above the lowered sheet; a keyboard selection from a full sheet scrolls the focused row back into view once the sheet has settled (#69); the skip link opens the collapsed desktop panel before it jumps (#70); the search line and the update banner follow the language switch, and German prints the radius as "1,5 km" (#68); "Neu laden" works in a second window; offline, a link to a page
   that is not cached, the feed for one, redirects to the working start page; a malformed numeric entity no longer stops the data
   run; the feed drops characters XML forbids; the data commit is rebased onto
@@ -107,8 +108,8 @@ and dragging the outer one scrolled the whole feed out of the frame.)
 > **Open:** #17 (.ics export, optional), #19 (public-transit routing,
 > optional), #37 (light-mode Teil marker contrast on the map), #38 (new
 > portal preview images, after the A-14 release) and #49–#76, the review's
-> remaining findings (#49–#67 "should fix", #68–#76 "nice to have"; #55 still
-> needs a decision, #50 was decided on 2026-12-21) — except those the "As of" list above marks done (2026-12-21). **#36** (CI test run) was
+> remaining findings (#49–#67 "should fix", #68–#76 "nice to have"; #50 was
+> decided on 2026-12-21, #55 on 2026-12-22) — except those the "As of" list above marks done (2026-12-21). **#36** (CI test run) was
 > added and done on 2026-10-17, as step 0 of the interface rebuild A-14.
 > **A-14 and A-15 are implemented**. #23, #33 and #35 are moot since then and
 > stay ✅ with a dated note. **A-16, A-2 and A-17 followed on 2026-10-18**, and
@@ -1129,8 +1130,9 @@ A static guard in `test-pwa.mjs` checks the redirect. The `sw.js` comment
 names "the Atom feed", not its path: `test-feed.mjs` fails on any `feeds/`
 in `sw.js`, comments included. `CACHE_SHELL` `v32` → `v33` for the package.
 
-### ⬜ #55 An HTTP error or a stalled response shows no data despite a cached copy
-Status: needs-triage (review finding 16; the stall timeout needs a number)
+### ✅ #55 An HTTP error or a stalled response shows no data despite a cached copy
+Status: done (review finding 16). **Decided by the user on 2026-12-22:** a
+technical task, with a stall timeout of 4 seconds.
 
 `datenAntwort()` (`sw.js`) falls back to the cache only on a network error.
 A 503 from Pages or a 403 from a proxy reaches the page as "konnten nicht
@@ -1140,6 +1142,22 @@ stall, answer from the cache after a few seconds and let the network response
 update the cache later.
 **DoD:** 503 and a stalled response both show the cached snapshot, marked
 offline. (Label: `frontend`)
+
+**Done 2026-12-22.** `datenAntwort()` (`sw.js`) answers from the cache, marked
+`X-Bauwatch-Cache: hit`, on a network error, on an answer without `ok`, and
+when no answer arrived within `DATA_TIMEOUT_MS` (4000). After a timeout the
+request keeps running (`event.waitUntil`), and a late answer still updates
+the cache; the page picks it up on its next load, which #50 triggers because
+a cached answer does not count as fresh. With nothing cached (a first visit)
+the network's own outcome passes through, and a slow first answer is waited
+for rather than failed. The rule covers all three data paths. `test-pwa.mjs`
+now runs `sw.js` in a vm with stubbed caches and fetch (good answer, 503, 403,
+network error, stall with a late answer, and the three first-visit cases); 4
+of those checks fail against the old `sw.js`. Its `navigator.onLine` guard
+now reads `ladeSnapshot()`, where the fetch lives since #50. Browser check with
+a real service worker (414 and 1280 px): 8/8 green after; before, a 503 showed
+the load error and a stall stayed at "wird geladen …" (6 of 8 fail).
+`CACHE_SHELL` v38.
 
 ### ✅ #56 One malformed character in the city's text stops every data run
 Status: done (review finding 17)

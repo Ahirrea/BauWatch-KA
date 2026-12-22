@@ -306,7 +306,7 @@ check(
   const fetchHandler = fetchHandlerMatch ? ohneKommentare(fetchHandlerMatch[0]) : '';
   check(
     'beide Datenpfade (DATA_PATH, CHANGELOG_PATH) laufen über dieselbe network-first-Behandlung',
-    /DATA_PATHS/.test(fetchHandler) && /datenAntwort\(request\)/.test(fetchHandler)
+    /DATA_PATHS/.test(fetchHandler) && /datenAntwort\(request(, event)?\)/.test(fetchHandler)
   );
   const dataPaths = (sw.match(/const DATA_PATHS = new Set\(\[([^\]]*)\]\)/)?.[1] ?? '').split(',').map((x) => x.trim());
   check(
@@ -349,13 +349,91 @@ check(
   banner ? banner.path : 'zeigeUpdateBanner() not found'
 );
 
-const loadData = functionBody(clientModule, 'loadData');
-check('the client defines loadData() (the guard engages)', Boolean(loadData));
+// Since #50 loadData() only guards against a second fetch in flight; the
+// fetch and the header check live in ladeSnapshot().
+const loadData = functionBody(clientModule, 'ladeSnapshot') ?? functionBody(clientModule, 'loadData');
+check('the client defines ladeSnapshot()/loadData() (the guard engages)', Boolean(loadData));
 check(
   'loadData() nutzt navigator.onLine nicht (Captive-Portal-Falle)',
   Boolean(loadData) && !/navigator\.onLine/.test(ohneKommentare(loadData.body)),
   loadData ? loadData.path : 'loadData() not found'
 );
+
+// --- The data strategy, run (#55) -------------------------------------------
+// sw.js evaluated in a vm with stubbed caches and fetch: an HTTP error and a
+// stalled answer must both fall back to the cached copy, marked
+// X-Bauwatch-Cache: hit, and a late answer must still land in the cache.
+{
+  const { default: vm } = await import('node:vm');
+  const TIMEOUT = 40;
+  const src = sw.replace(/const DATA_TIMEOUT_MS = \d+;/, `const DATA_TIMEOUT_MS = ${TIMEOUT};`);
+  check('sw.js defines DATA_TIMEOUT_MS (#55)', src !== sw);
+  check('DATA_TIMEOUT_MS is 4 s, the decided number (#55)', /const DATA_TIMEOUT_MS = 4000;/.test(sw));
+
+  async function run({ cached, network }) {
+    const store = new Map();
+    if (cached) store.set('data', new Response(cached, { headers: { 'Content-Type': 'application/json' } }));
+    const handlers = {};
+    const waits = [];
+    const ctx = {
+      self: { location: new URL('https://example.invalid/BauWatch-KA/sw.js'), addEventListener: (t, fn) => (handlers[t] = fn) },
+      caches: {
+        match: async () => store.get('data')?.clone() ?? undefined,
+        open: async () => ({ put: async (_req, res) => store.set('data', res) }),
+        keys: async () => [],
+      },
+      fetch: network,
+      Response, Headers, Request, URL, Promise, setTimeout, clearTimeout,
+      console: { warn() {}, log() {}, error() {} },
+    };
+    vm.createContext(ctx);
+    vm.runInContext(src, ctx);
+    let answer;
+    handlers.fetch({
+      request: new Request('https://example.invalid/BauWatch-KA/data/baustellen.geojson'),
+      respondWith: (p) => (answer = p),
+      waitUntil: (p) => waits.push(p),
+    });
+    let res = null;
+    let error = null;
+    try {
+      res = await answer;
+    } catch (err) {
+      error = err;
+    }
+    return { res, error, store, waits };
+  }
+  const later = (ms, fn) => () => new Promise((resolve, reject) => setTimeout(() => fn(resolve, reject), ms));
+  const ok = (body) => new Response(body, { status: 200 });
+
+  let r = await run({ cached: 'OLD', network: async () => ok('NEW') });
+  check('#55: a good answer wins and is cached', r.res?.status === 200 && !r.res.headers.get('X-Bauwatch-Cache') && (await r.res.text()) === 'NEW' && (await r.store.get('data').text()) === 'NEW');
+
+  r = await run({ cached: 'OLD', network: async () => new Response('down', { status: 503 }) });
+  check('#55: a 503 answers from the cache, marked', r.res?.status === 200 && r.res.headers.get('X-Bauwatch-Cache') === 'hit' && (await r.res.text()) === 'OLD');
+
+  r = await run({ cached: 'OLD', network: async () => new Response('no', { status: 403 }) });
+  check('#55: a 403 answers from the cache, marked', r.res?.headers.get('X-Bauwatch-Cache') === 'hit');
+
+  r = await run({ cached: 'OLD', network: async () => { throw new TypeError('offline'); } });
+  check('a network error answers from the cache, marked', r.res?.headers.get('X-Bauwatch-Cache') === 'hit');
+
+  const t0 = Date.now();
+  r = await run({ cached: 'OLD', network: later(TIMEOUT * 4, (res) => res(ok('LATE'))) });
+  const took = Date.now() - t0;
+  check('#55: a stalled answer falls back to the cache after the timeout', r.res?.headers.get('X-Bauwatch-Cache') === 'hit' && took < TIMEOUT * 3, `${took} ms`);
+  await Promise.all(r.waits);
+  check('#55: the late answer still updates the cache', (await r.store.get('data').text()) === 'LATE');
+
+  r = await run({ cached: null, network: async () => new Response('down', { status: 503 }) });
+  check('first visit, 503: the error answer passes through', r.res?.status === 503);
+
+  r = await run({ cached: null, network: async () => { throw new TypeError('offline'); } });
+  check('first visit, offline: the network error passes through', r.error instanceof TypeError || r.error?.name === 'TypeError');
+
+  r = await run({ cached: null, network: later(TIMEOUT * 3, (res) => res(ok('SLOW'))) });
+  check('first visit, slow: waits for the network instead of failing', r.res?.status === 200 && (await r.res.text()) === 'SLOW');
+}
 
 if (failed > 0) {
   console.error(`\n${failed} Test(s) fehlgeschlagen.`);

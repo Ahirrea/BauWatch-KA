@@ -22,7 +22,7 @@
 // echtes Push", siehe A-2): kein `push`-, kein
 // `notificationclick`-, kein `sync`-/`periodicsync`-Handler.
 
-const CACHE_SHELL = 'bauwatch-shell-v37';
+const CACHE_SHELL = 'bauwatch-shell-v38';
 const CACHE_DATA = 'bauwatch-data-v1';
 
 // App-Shell. `'./'` ist der Navigations-Einstieg (liefert index.html aus) und
@@ -209,24 +209,59 @@ async function shellAntwort(request) {
 }
 
 // Daten: network-first — schützt das Erfolgskriterium „nie älter als der letzte
-// Action-Lauf". Nur im Netzfehlerfall aus dem Cache, dann aber
+// Action-Lauf". Aus dem Cache nur, wenn das Netz nicht liefert, dann aber
 // gekennzeichnet, damit die Seite „offline, Stand von X" anzeigen kann.
-async function datenAntwort(request) {
-  try {
+//
+// "Nicht liefert" means three things since #55: a network error, an answer
+// without `ok` (a 503 from Pages, a 403 from a proxy — before, those reached
+// the page as "konnten nicht geladen werden" although a copy was cached), and
+// no answer within DATA_TIMEOUT_MS (a stalled response left the list at
+// "wird geladen …" for good). After a timeout the network request keeps
+// running and a late answer still updates the cache — the page picks it up
+// on its next load (#50 does not count a cached answer as fresh).
+const DATA_TIMEOUT_MS = 4000;
+
+async function ausDemCache(request) {
+  const treffer = await caches.match(request, { ignoreVary: true });
+  if (!treffer) return null;
+  const headers = new Headers(treffer.headers);
+  headers.set('X-Bauwatch-Cache', 'hit');
+  return new Response(await treffer.blob(), {
+    status: 200,
+    statusText: 'OK',
+    headers,
+  });
+}
+
+async function datenAntwort(request, event) {
+  const netz = (async () => {
     const antwort = await fetch(request);
     if (antwort && antwort.ok) await ablegen(CACHE_DATA, request, antwort.clone());
     return antwort;
-  } catch (netzfehler) {
-    const treffer = await caches.match(request, { ignoreVary: true });
-    if (!treffer) throw netzfehler; // erster Besuch ohne Netz → Fehler durchreichen
-    const headers = new Headers(treffer.headers);
-    headers.set('X-Bauwatch-Cache', 'hit');
-    return new Response(await treffer.blob(), {
-      status: 200,
-      statusText: 'OK',
-      headers,
-    });
+  })();
+  // Keeps the worker alive until a late answer is in the cache.
+  if (event) event.waitUntil(netz.catch(() => {}));
+
+  let timer;
+  const frist = new Promise((resolve) => {
+    timer = setTimeout(() => resolve(null), DATA_TIMEOUT_MS);
+  });
+  let antwort = null;
+  let netzfehler = null;
+  try {
+    antwort = await Promise.race([netz, frist]);
+  } catch (err) {
+    netzfehler = err;
   }
+  clearTimeout(timer);
+  if (antwort && antwort.ok) return antwort;
+
+  const kopie = await ausDemCache(request);
+  if (kopie) return kopie;
+  // Nothing cached (first visit): pass on what the network did — its error,
+  // its non-ok answer, or, after a timeout, the answer whenever it comes.
+  if (netzfehler) throw netzfehler;
+  return antwort || netz;
 }
 
 self.addEventListener('fetch', (event) => {
@@ -244,7 +279,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
   if (DATA_PATHS.has(url.pathname)) {
-    event.respondWith(datenAntwort(request));
+    event.respondWith(datenAntwort(request, event));
     return;
   }
   if (SHELL_PATHS.has(url.pathname)) {
