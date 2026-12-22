@@ -10,7 +10,7 @@ Suggested labels: `setup`, `data`, `frontend`, `a11y`, `docs`, `enhancement`.
 > [refinement process](./PROZESS.md).
 
 **Status legend:** ✅ done · 🟡 partial / open · ⬜ open
-**As of:** 2026-12-22 (**#49, #50, #51, #52, #53, #54, #55, #56, #57, #59, #61, #62, #63–#70, #71, #72, #73 and #74–#76 done, #58 and #60 partial**,
+**As of:** 2026-12-22 (**#37 done** via [A-20](./anforderungen/A-20-teil-marker-kontrast.md): in light mode, Teil markers are `#cc7700`, and the white ring against the fill reaches 3.13:1, measured against real tiles; **#49, #50, #51, #52, #53, #54, #55, #56, #57, #59, #61, #62, #63–#70, #71, #72, #73 and #74–#76 done, #58 and #60 partial**,
 see the list below; **#77 added and done** the same day: the data workflow
 now uses `actions/checkout` and `actions/setup-node` `@v5`, like the Tests
 workflow, the follow-up noted in #61; **2026-10-18: #40–#76 added:** the 37 findings of a
@@ -106,7 +106,7 @@ and dragging the outer one scrolled the whole feed out of the frame.)
 > spacing — the whole map on the first screen — is **A-13, implemented** the same
 > day (the filter row now stands between map and list on a phone).
 > **Open:** #17 (.ics export, optional), #19 (public-transit routing,
-> optional), #37 (light-mode Teil marker contrast on the map), #38 (new
+> optional), #38 (new
 > portal preview images, after the A-14 release) and #49–#76, the review's
 > remaining findings (#49–#67 "should fix", #68–#76 "nice to have"; #50 was
 > decided on 2026-12-21, #55 on 2026-12-22) — except those the "As of" list above marks done (2026-12-21). **#36** (CI test run) was
@@ -781,8 +781,8 @@ Recommended as step 0 of A-14. (Label: `setup`)
 
 ## Findings from the A-14 implementation (2026-10-17)
 
-### ⬜ #37 Light-mode Teil markers reach only 1.8:1 against the light map tiles
-Status: needs-triage
+### ✅ #37 Light-mode Teil markers reach only 1.8:1 against the light map tiles
+Status: done (2026-12-22): decided and implemented as [A-20](./anforderungen/A-20-teil-marker-kontrast.md)
 
 Found while computing A-14's map contrast. In light mode the map colours are
 exactly A-7's former `AMPEL_COLOR` values: A-14/E8 kept them by its
@@ -818,6 +818,21 @@ Options, none decided:
 reaches ≥ 3:1 at one of its edges (tile/ring or ring/fill), computed against
 real tiles as in A-14, and Voll and Teil still read apart. (Label: `a11y`,
 `frontend`)
+
+**Decision and result (2026-12-22):** Option 2, chosen by the idea's
+originator. In light mode, `--map-teil` is `#cc7700`, the dot's `--amber`
+value. Both changed options alter the UI visibly and revise an earlier
+decision. Under PROZESS.md that makes this a requirement, so the figures and
+the decision live in [A-20](./anforderungen/A-20-teil-marker-kontrast.md),
+and A-14/E8 carries a revised block.
+
+Measured against real tiles, the median luminance of the full start view is
+0.665. Ring/fill reaches **3.13:1** (2.42 before), fill/tile 2.13, and
+tile/ring stays 1.47. Voll ↔ Teil: ΔE 16.6 normal and 18.2 protan, with Teil
+still twice as light as Voll. The dark ring (Option 1, 8.6:1) was turned
+down: it loses the white separation between overlapping markers. `#b86b00`
+fails the distinguishability floors. Dark mode is pixel-identical to before,
+and `CACHE_SHELL` is v39. **DoD met.**
 
 ### ⬜ #38 The portal preview images show the page before A-14
 Status: ready-for-human (after the A-14 release; the upload is the

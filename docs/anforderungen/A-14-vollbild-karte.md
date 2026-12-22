@@ -314,6 +314,15 @@ technique is recommended.*
   `#ffb02e`, `#5fce88`, search `#8cc0ec`). Their contrast against the
   darkened tiles is computed during implementation (DoD).
 
+**E8 revised (2026-12-22), values only:** the light `--map-teil` is
+`#cc7700`, no longer `#f08a00`. Measured against real tiles, the old Teil
+marker had no edge at 3:1: 1.47:1 tile/ring and 2.42:1 ring/fill
+([BACKLOG #37](../BACKLOG.md)). `#cc7700` reaches 3.13:1 ring/fill and still
+reads lighter than Voll (ΔE 16.6). See [A-20](./A-20-teil-marker-kontrast.md).
+Voll, Gering, search and the dark values are unchanged. The DoD's check 6
+("fills exactly `#c02626` / `#f08a00` / `#197a3d`") now reads `#cc7700` for
+Teil.
+
 Consequences:
 - A theme switch recolours the map without a `render()` call, as the rest of
   the page already does (A-8).

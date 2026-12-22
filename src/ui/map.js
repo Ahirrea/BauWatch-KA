@@ -15,8 +15,8 @@ import { popupHtml } from './feature-html.js';
 // --map-* tokens. That is what lets the dark scheme give the darkened tiles
 // their own colour set, and a theme switch recolour the map without a
 // render() — the way the rest of the page already switches (A-8). The light
-// values are exactly the old AMPEL_COLOR (teil #f08a00 on the light tiles,
-// #32). Weights and opacities stay JS (A-9's tiers, below).
+// values are the old AMPEL_COLOR except teil, #cc7700 since A-20 (the marker
+// needs a 3:1 edge). Weights and opacities stay JS (A-9's tiers, below).
 const identity = (ampel) => `m-${ampel === 'voll' || ampel === 'teil' ? ampel : 'gering'}`;
 
 let map;
