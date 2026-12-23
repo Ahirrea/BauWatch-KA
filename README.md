@@ -13,6 +13,7 @@ time period?"**
 - 🚧 Construction-site areas drawn on the map, not just point markers
 - 🚦 Traffic light for the closure severity, plain text instead of administrative codes, remaining duration
 - 🔎 Address/radius search (1.5 km), filters by closure severity (with counts), remaining duration, mode of transport; one tap on "Filter zurücksetzen" puts them all back
+- 📍 "In meiner Nähe": the sites within 1.5 km of your device, on a tap only — the location is neither stored nor sent to any service (the map tiles loaded there show the rough area)
 - 🧭 "Mein Arbeitsweg": save your daily route (start → destination, on foot, by bike or by car) and see on every opening how many construction sites lie on it — stored only on your device
 - 🏘️ Districts: filter the sites by Stadtteil, see the chosen district outlined on the map, and the counts per district in the statistics
 - 📊 Statistics — what is being built, by whom, for how long, which modes of transport are affected, and how the number of open sites has developed day by day since July 2026 (all of Karlsruhe)
@@ -110,7 +111,7 @@ rationale in
 - **Desktop/Chrome, Edge:** install icon in the address bar
 
 **What works offline:** the map (without map tiles — the area stays gray),
-markers, list, all filters, and the detail info, computed on the **last
+markers, list, all filters, "In meiner Nähe", and the detail info, computed on the **last
 loaded data snapshot**. The status line in the panel then explicitly states
 this: "As of … · **offline, from device storage**".
 
@@ -188,10 +189,11 @@ answer, a straight line stands in, marked "grob geschätzt".
 The route is kept in the browser's `localStorage` (`bauwatch.arbeitsweg`,
 [ADR-008](docs/adr/ADR-008-arbeitsweg-speicherung.md)) and shown again on
 the next visit without asking any service, offline too. Nothing of it is
-sent anywhere afterwards. The × in the head line hides it, a tap on the button
-brings it back, "Weg löschen" in the button's window removes it. A radius search or a district hides the route, and
-showing the route clears them: one answer to "where" at a time. Public
-transport is not covered ([BACKLOG #19](docs/BACKLOG.md)).
+sent anywhere afterwards. The × in the head line hides it, a tap on the button brings
+it back, "Weg löschen" in the button's window removes it. A radius search or
+a district hides the route, and showing the route clears them: one answer to
+"where" at a time. Public transport is not covered
+([BACKLOG #19](docs/BACKLOG.md)).
 
 ## Subscribing
 

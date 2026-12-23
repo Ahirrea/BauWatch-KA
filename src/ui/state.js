@@ -18,7 +18,10 @@ export const state = {
   // `district` (A-17/E4): a district name or 'alle'; replaces the radius
   // search and is replaced by it (E5).
   filters: { restdauer: 'alle', ampel: 'alle', verkehrsmittel: 'alle', district: 'alle' },
-  search: null, // { center: [lat, lon], label: string }
+  // { center: [lat, lon], label: string } around an address, or
+  // { center, location: true } around the device (A-22): memory only, never
+  // stored and never part of a request (ADR-009).
+  search: null,
   // "Mein Arbeitsweg" (A-1): the route as parseArbeitsweg() returns it —
   // saved (ADR-008) or, with storage blocked, for this session only — and
   // whether it is shown. Hiding (×, a search, a district) keeps `route`;

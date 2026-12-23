@@ -259,7 +259,6 @@ const SPEICHER = [
   ['Cookies', /document\.cookie/],
   ['sessionStorage', /sessionStorage/],
   ['IndexedDB', /indexedDB/i],
-  ['Standortabfrage', /navigator\.geolocation/],
 ];
 for (const [name, re] of SPEICHER) {
   const imCode = re.test(clientCode);
@@ -340,6 +339,41 @@ if (localStorageKeys.has('bauwatch.arbeitsweg')) {
     /bauwatch\.arbeitsweg[\s\S]{0,1200}bleibt auf Ihrem Gerät/.test(speicherAbschnitt)
   );
   check('ADR-008: datenschutz.html tells how to delete it ("Weg löschen")', /Weg löschen/.test(speicherAbschnitt));
+}
+
+// A-22 / ADR-009: the device location, within bounds. One module names the
+// API, it asks once per call and neither stores nor sends; the notice
+// describes it, with what the tile server can infer. Without the API in the
+// code the notice must not describe a request that does not exist.
+{
+  const LOCATE = 'src/ui/locate.js';
+  const API = /\bgeolocation\b/;
+  const users = [...frontend, 'index.html', 'sw.js'].filter((f) => API.test(lies(f)));
+  const abschnitt = nurText((datenschutz.match(/<h2>Standort auf Knopfdruck<\/h2>([\s\S]*?)(?=<h2>|$)/) || [])[1] || '');
+  const bedingungslos = /keine Standortabfrage/i.test(datenschutzText);
+  if (users.length > 0) {
+    check(`ADR-009: only ${LOCATE} names the location API`, users.join() === LOCATE, users.join(', '));
+    check('ADR-009: no continuous watching', !/watchPosition/.test(clientCode));
+    const code = lies(LOCATE);
+    check(
+      `ADR-009: ${LOCATE} contains no request and no storage`,
+      !/\bfetch\b|XMLHttpRequest|sendBeacon|WebSocket|EventSource|new Image|Storage\b|indexedDB|\bcookie\b|\bcaches\b|\bhistory\b|\blocation\.|\bimport\b/.test(code)
+    );
+    check('ADR-009: datenschutz.html has the section „Standort auf Knopfdruck"', abschnitt.length > 0);
+    check('ADR-009: … it names the button', /„In meiner Nähe"/.test(abschnitt));
+    check(
+      'ADR-009: … it says what the tile server can infer',
+      /tile\.openstreetmap\.org kann daraus die ungefähre Gegend erkennen/.test(abschnitt)
+    );
+    check('ADR-009: … it says the coordinates are neither stored nor sent', /nicht gespeichert und an keinen Dienst gesendet/.test(abschnitt));
+    check('ADR-009: the unconditional promise is gone', !bedingungslos);
+    check('ADR-009: „keine automatische Standortabfrage" stands in its place', /keine automatische Standortabfrage/i.test(datenschutzText));
+    const zuViel = /(Standort|location)[^.<>'`]{0,60}(verlässt|bleibt auf|bleibt immer|never leaves|stays on)/i;
+    const behauptet = [...frontend, 'index.html', 'datenschutz.html'].filter((f) => zuViel.test(lies(f).replace(/^\s*\/\/.*$/gm, '')));
+    check('ADR-009: nothing claims that the location never leaves the device', behauptet.length === 0, behauptet.join(', '));
+  } else {
+    check('without a location request, datenschutz.html describes none', abschnitt === '' && bedingungslos);
+  }
 }
 
 // Gegenprobe zur Gegenprobe: die Behauptungen stehen auch wirklich drin —

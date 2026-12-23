@@ -1,10 +1,12 @@
-// search.js — address/radius search via Nominatim, split out of app.js in
-// A-14/E11.
+// search.js — the radius search, around an address (Nominatim) or around the
+// device ("In meiner Nähe", A-22). Split out of app.js in A-14/E11.
 
 import { state } from './state.js';
 import { el } from './dom.js';
 import { placeLabel } from '../lib/format.js';
 import { pickPlace, placeQuery } from '../lib/geocode.js';
+import { CITY_BOX, judgePosition } from '../lib/boundary.js';
+import { DENIED, canLocate, locate } from './locate.js';
 import { RADIUS_KM } from './geo.js';
 import { formatKm, str } from './text.js';
 
@@ -17,8 +19,7 @@ import { formatKm, str } from './text.js';
  * the browser's own language could spell the city differently.
  */
 export async function geocode(query) {
-  // The city's extent, rounded outwards.
-  const viewbox = '8.27,49.10,8.55,48.94'; // left,top,right,bottom
+  const viewbox = [CITY_BOX.left, CITY_BOX.top, CITY_BOX.right, CITY_BOX.bottom].join();
   const url =
     'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=40&addressdetails=1' +
     '&accept-language=de&countrycodes=de&bounded=1&viewbox=' +
@@ -39,18 +40,23 @@ export async function geocode(query) {
 }
 
 let searchBusy = false;
-// Every search gets a number; clearSearch() moves it on too. An answer whose
-// number is no longer current is dropped: a district chosen while Nominatim
-// was still answering would otherwise be replaced by the late search (#51).
+// Every search gets a number, for an address or for the device's position;
+// clearSearch() moves it on too. An answer whose number is no longer current
+// is dropped: a district chosen while Nominatim was still answering would
+// otherwise be replaced by the late search (#51).
 let searchSeq = 0;
 
 // The status line's current message, kept as a function so a language switch
 // can write it again in the new language (#68) — written once, it stayed
 // German after a switch to English. null = empty line.
 let currentMessage = null;
+// Whether that message is about the device's position. It works offline, so
+// the offline hint neither replaces nor takes away such a message (A-22/E8).
+let aboutLocation = false;
 
-function showStatus(message, { error = false } = {}) {
+function showStatus(message, { error = false, location = false } = {}) {
   currentMessage = message;
+  aboutLocation = location;
   const status = el('search-status');
   status.classList.toggle('is-error', error);
   status.textContent = message ? message() : '';
@@ -58,12 +64,101 @@ function showStatus(message, { error = false } = {}) {
 
 /** Writes the search line again in the current language (language callback). */
 export function refreshSearchStatus() {
-  showStatus(currentMessage, { error: el('search-status').classList.contains('is-error') });
+  showStatus(currentMessage, {
+    error: el('search-status').classList.contains('is-error'),
+    location: aboutLocation,
+  });
+}
+
+const offlineHint = () => str('searchOfflineHint');
+
+/**
+ * Offline ist der Suchknopf eine Falle: Nominatim antwortet nur live und nichts
+ * davon liegt im Cache (Entscheidung 8 in A-3). Hier ist navigator.onLine das
+ * richtige Signal — es geht um das Bedien-Angebot, nicht um die Frische der
+ * Daten (dafür: X-Bauwatch-Cache in loadData).
+ */
+function syncOnline() {
+  const offline = !navigator.onLine;
+  el('search-input').disabled = offline;
+  el('search-btn').disabled = offline || searchBusy;
+  // Written again: some location messages suggest an address, but not offline.
+  if (aboutLocation) refreshSearchStatus();
+  else if (offline) showStatus(offlineHint);
+  // Only its own hint is taken back, never a real message.
+  else if (currentMessage === offlineHint) showStatus(null);
+}
+
+// --- "In meiner Nähe" (A-22) ---------------------------------------------------
+
+/**
+ * The button is filled while the radius is around the device; a tap then asks
+ * again, and its name says so (E7). Called from render().
+ */
+export function syncNearButton() {
+  const btn = el('near-btn');
+  const active = Boolean(state.search?.location);
+  btn.classList.toggle('is-active', active);
+  if (active) btn.setAttribute('aria-label', str('nearBtnAgain'));
+  else btn.removeAttribute('aria-label');
 }
 
 /**
- * Wires the search form. `onResult(hit)` runs after state.search is set,
- * `onReset()` after it is cleared — the entry module moves the map and renders.
+ * Asks for the position and searches around it. Until it is accepted nothing
+ * but the status line changes (E6), and the button stays usable (E7).
+ */
+async function searchNearby(onResult) {
+  const seq = ++searchSeq;
+  // An address still being looked up is dropped, and its lock with it.
+  searchBusy = false;
+  syncOnline();
+  const say = (message, error = false) => showStatus(message, { error, location: true });
+  say(() => str('nearStatusLocating'));
+  let position;
+  try {
+    position = await locate();
+  } catch (err) {
+    if (seq !== searchSeq) return;
+    // Offline there is no address search to point to.
+    if (err.code === DENIED) say(() => (navigator.onLine ? str('nearStatusDenied') : str('nearStatusDeniedOffline')), true);
+    else say(() => (navigator.onLine ? str('nearStatusUnavailable') : str('nearStatusUnavailableOffline')), true);
+    return;
+  }
+  if (seq !== searchSeq) return;
+  const { lat, lon, accuracyM } = position;
+  const verdict = judgePosition(position, state.districts);
+  if (verdict === 'inaccurate') {
+    const km = accuracyM < 10_000 ? Math.round(accuracyM / 100) / 10 : Math.round(accuracyM / 1000);
+    say(
+      () =>
+        navigator.onLine
+          ? str('nearStatusInaccurate', { km: formatKm(km) })
+          : str('nearStatusInaccurateOffline', { km: formatKm(km) }),
+      true
+    );
+    return;
+  }
+  if (verdict === 'outside') {
+    say(() => str('nearStatusOutside'), true);
+    return;
+  }
+  state.search = { center: [lat, lon], location: true };
+  // Rounded up: "about 400 m" must not promise more than the browser does.
+  const m = Math.ceil(accuracyM / 50) * 50;
+  say(() =>
+    verdict === 'ok'
+      ? str('nearStatusResult', { km: formatKm(RADIUS_KM) })
+      : str('nearStatusResultImprecise', { km: formatKm(RADIUS_KM), m })
+  );
+  el('search-input').value = '';
+  el('search-reset').hidden = false;
+  onResult(state.search);
+}
+
+/**
+ * Wires the search form and "In meiner Nähe". `onResult(hit)` runs after
+ * state.search is set, `onReset()` after it is cleared — the entry module
+ * moves the map and renders.
  */
 export function wireSearch({ onResult, onReset }) {
   const form = el('search-form');
@@ -99,32 +194,18 @@ export function wireSearch({ onResult, onReset }) {
       // and a newer search may hold it by now.
       if (seq === searchSeq) {
         searchBusy = false;
-        netzZustand();
+        syncOnline();
       }
     }
   });
 
-  // Offline ist der Suchknopf eine Falle: Nominatim ist der einzige Live-Aufruf
-  // der Seite und nichts davon liegt im Cache (Entscheidung 8 in A-3). Hier ist
-  // navigator.onLine das richtige Signal — es geht um das Bedien-Angebot, nicht
-  // um die Frische der Daten (dafür: X-Bauwatch-Cache in loadData).
-  let offlineHinweis = false;
-  function netzZustand() {
-    const offline = !navigator.onLine;
-    input.disabled = offline;
-    btn.disabled = offline || searchBusy;
-    if (offline) {
-      showStatus(() => str('searchOfflineHint'));
-      offlineHinweis = true;
-    } else if (offlineHinweis) {
-      // Nur den eigenen Hinweis zurücknehmen, keine echte Suchmeldung überschreiben.
-      showStatus(null);
-      offlineHinweis = false;
-    }
-  }
-  window.addEventListener('online', netzZustand);
-  window.addEventListener('offline', netzZustand);
-  netzZustand();
+  window.addEventListener('online', syncOnline);
+  window.addEventListener('offline', syncOnline);
+  syncOnline();
+
+  // Without the API the button would do nothing, so it stays hidden.
+  el('near-btn').hidden = !canLocate();
+  el('near-btn').addEventListener('click', () => searchNearby(onResult));
 
   resetBtn.addEventListener('click', () => {
     clearSearch();
@@ -142,9 +223,10 @@ export function clearSearch() {
   // button it was holding.
   searchSeq++;
   searchBusy = false;
-  el('search-btn').disabled = !navigator.onLine;
   state.search = null;
   el('search-reset').hidden = true;
   showStatus(null);
+  // The field stays off while offline, and the line says why.
+  syncOnline();
   el('search-input').value = '';
 }

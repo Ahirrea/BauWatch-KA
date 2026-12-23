@@ -195,7 +195,7 @@ for (const lang of ['de', 'en']) {
         )
       );
       const buttons = Object.keys(boxes).filter((id) => id.endsWith('-btn'));
-      assert.ok(buttons.includes('route-btn'));
+      assert.deepEqual(buttons, ['near-btn', 'route-btn']);
       for (const id of buttons) {
         const b = boxes[id];
         assert.ok(b.left >= 0 && b.right <= width, `${at}: ${id} leaves the screen`);
@@ -553,6 +553,283 @@ for (const [device, options] of [['desktop', {}], ['phone', PHONE]]) {
     assert.equal(await page.locator('path.m-search').count(), 0);
   });
 }
+
+// --- "In meiner Nähe" (A-22) --------------------------------------------------------
+
+/** The sites within the radius, nearest first. */
+const idsAround = (centre) => {
+  const distance = (id) => haversineKm(centre, siteOf(id).latLon);
+  return ALL_IDS.filter((id) => distance(id) <= 1.5).sort((a, b) => distance(a) - distance(b));
+};
+const nearFilled = (page) => page.$eval('#near-btn', (b) => b.classList.contains('is-active'));
+const status = (page) => text(page, '#search-status');
+
+/** A location API that answers when the test says so; `asked` counts the requests. */
+const holdLocation = (page) =>
+  page.addInitScript(() => {
+    const asked = (window.__asked = []);
+    const geolocation = {
+      getCurrentPosition: (ok, fail, options) => asked.push({ ok, fail, options }),
+      watchPosition: () => asked.push('watch'),
+    };
+    Object.defineProperty(navigator, 'geolocation', { configurable: true, value: geolocation });
+  });
+const asked = (page) => page.evaluate(() => window.__asked.length);
+/** Answers request `n`: with a position, or with an error code. */
+const answerLocation = (page, n, answer) =>
+  page.evaluate(
+    ([i, a]) => {
+      const { ok, fail } = window.__asked[i];
+      if (typeof a === 'number') fail({ code: a, message: 'test' });
+      else ok({ coords: { latitude: a[0], longitude: a[1], accuracy: a[2] ?? 20 } });
+      // The promise behind it settles before the next look at the page.
+      return new Promise((resolve) => setTimeout(resolve));
+    },
+    [n, answer]
+  );
+
+for (const [device, options] of [['desktop', {}], ['phone', PHONE]]) {
+  const here = { geolocation: { latitude: MARKTPLATZ[0], longitude: MARKTPLATZ[1], accuracy: 20 }, permissions: ['geolocation'] };
+  test(`near me (${device}): the address search without the address, and nothing leaves (A-22)`, { ...options, ...here }, async ({ page, site, outside }) => {
+    const urls = [];
+    page.on('request', (r) => urls.push(`${r.url()} ${r.postData() ?? ''}`));
+    await openMap(page, site);
+    await page.evaluate(() => window.__map.setView([49.03, 8.45], 12, { animate: false }));
+    await page.fill('#search-input', 'halb getippt');
+    const sheet = await sheetState(page);
+    await page.click('#near-btn');
+    await page.locator('#search-reset').waitFor();
+    await assertCentred(page, MARKTPLATZ, 'the location');
+    assert.equal((await camera(page)).zoom, 14);
+    assert.deepEqual(await listedIds(page), idsAround(MARKTPLATZ));
+    assert.equal(await markerCount(page), 5);
+    assert.equal(await page.locator('path.m-search').count(), 1);
+    assert.equal(await status(page), 'Umkreis 1,5 km um deinen Standort.');
+    assert.equal(await text(page, '#list-status'), '5 Baustellen · Umkreis um deinen Standort');
+    assert.equal(await page.inputValue('#search-input'), '');
+    assert.equal(await sheetState(page), sheet);
+    assert.ok(await nearFilled(page));
+    assert.equal(await page.getAttribute('#near-btn', 'aria-label'), 'In meiner Nähe, Standort neu bestimmen');
+    assert.ok(await onTop(page, '#near-btn'), 'the status line covers the button');
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'near-btn');
+
+    // ADR-009: in no request, no storage, no URL.
+    assert.deepEqual(outside.nominatim, []);
+    assert.deepEqual(outside.routing, []);
+    assert.deepEqual(urls.filter((u) => /49\.009|8\.404/.test(u)), []);
+    assert.deepEqual(
+      await page.evaluate(async () => [
+        { ...localStorage }, { ...sessionStorage }, document.cookie, await indexedDB.databases(), await caches.keys(), location.search + location.hash, history.state,
+      ]),
+      [{}, {}, '', [], [], '', null]
+    );
+
+    await page.click('#search-reset');
+    await assertCentred(page, [49.0094, 8.4044], 'the Marktplatz');
+    assert.equal((await camera(page)).zoom, 13);
+    assert.deepEqual(await listedIds(page), ALL_IDS);
+    assert.equal(await status(page), '');
+    assert.ok(!(await nearFilled(page)));
+    assert.equal(await page.getAttribute('#near-btn', 'aria-label'), null);
+  });
+}
+
+test('near me: asked on a tap only, once per tap, and the last tap counts (A-22/E1, E7)', {}, async ({ page, site }) => {
+  await holdLocation(page);
+  await openMap(page, site);
+  await page.fill('#search-input', 'Marktplatz');
+  await page.press('#search-input', 'Enter');
+  await page.locator('#search-reset').waitFor();
+  await page.selectOption('#filter-district', siteOf('F-005').district);
+  await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+  await settled(page);
+  assert.equal(await asked(page), 0);
+
+  await page.click('#near-btn');
+  assert.equal(await asked(page), 1);
+  assert.deepEqual(await page.evaluate(() => window.__asked[0].options), { enableHighAccuracy: true, timeout: 10_000, maximumAge: 60_000 });
+  assert.equal(await status(page), 'Standort wird bestimmt …');
+  // No answer yet, and the button still works.
+  await page.click('#near-btn');
+  assert.equal(await asked(page), 2);
+  await answerLocation(page, 0, [48.9993, 8.4727]);
+  assert.ok(!(await nearFilled(page)), 'the answer to the first tap counted');
+  await answerLocation(page, 1, MARKTPLATZ);
+  await assertCentred(page, MARKTPLATZ, 'the location');
+  // The district is gone, with its outline.
+  assert.equal(await page.inputValue('#filter-district'), 'alle');
+  assert.equal(await page.locator('path.m-district').count(), 0);
+  assert.deepEqual(await listedIds(page), idsAround(MARKTPLATZ));
+
+  // Filled: a tap asks again and follows.
+  await page.click('#near-btn');
+  await answerLocation(page, 2, [48.9993, 8.4727]);
+  await assertCentred(page, [48.9993, 8.4727], 'the new location');
+  assert.deepEqual(await listedIds(page), idsAround([48.9993, 8.4727]));
+  assert.equal(await page.locator('path.m-search').count(), 1);
+  assert.equal(await asked(page), 3);
+});
+
+test('near me: a failure says why and changes nothing else (A-22/E4–E6)', {}, async ({ page, site }) => {
+  await holdLocation(page);
+  await openMap(page, site);
+  const { district } = siteOf('F-005');
+  const look = async () => ({
+    ids: await listedIds(page),
+    camera: await camera(page),
+    district: await page.inputValue('#filter-district'),
+    paths: await page.evaluate(() => ['m-district', 'm-route', 'm-search'].map((c) => document.querySelectorAll(`path.${c}`).length)),
+    route: await page.locator('#route-row').isVisible(),
+    filled: await nearFilled(page),
+    list: await text(page, '#list-status'),
+  });
+  const failures = [
+    [1, 'Standort nicht freigegeben. Erlaube ihn in den Browser-Einstellungen oder gib eine Adresse ein.'],
+    [2, 'Standort gerade nicht bestimmbar. Bitte eine Adresse eingeben.'],
+    [3, 'Standort gerade nicht bestimmbar. Bitte eine Adresse eingeben.'],
+    [[...MARKTPLATZ, 5030], 'Standort zu ungenau (etwa 5 km). Bitte eine Adresse eingeben.'],
+    [[...MARKTPLATZ, 1249], 'Standort zu ungenau (etwa 1,2 km). Bitte eine Adresse eingeben.'],
+    // Inside the box an address is searched in, outside the city.
+    [[48.9685, 8.3097], 'Dein Standort liegt außerhalb von Karlsruhe. Hier sind nur Baustellen im Stadtgebiet verzeichnet.'],
+  ];
+  let n = 0;
+  for (const prepare of [() => page.selectOption('#filter-district', district), () => setUpRoute(page)]) {
+    await prepare();
+    await settled(page);
+    const before = await look();
+    for (const [answer, message] of failures) {
+      await page.click('#near-btn');
+      assert.ok(!(await page.$eval('#search-status', (e) => e.classList.contains('is-error'))));
+      await answerLocation(page, n++, answer);
+      assert.equal(await status(page), message);
+      assert.ok(await page.$eval('#search-status', (e) => e.classList.contains('is-error')));
+      // Drawn anew, or a state set too early would not show.
+      for (const l of ['en', 'de']) await page.evaluate((x) => document.querySelector(`[data-lang="${x}"]`).click(), l);
+      await settled(page);
+      assert.deepEqual(await look(), before, message);
+      assert.equal(await status(page), message);
+    }
+  }
+});
+
+test('near me: a late position never replaces a newer choice, nor a late address a position (A-22/E7)', {}, async ({ page, site, outside }) => {
+  await holdLocation(page);
+  await openMap(page, site);
+  const { district } = siteOf('F-005');
+  await page.click('#near-btn');
+  await page.selectOption('#filter-district', district);
+  await answerLocation(page, 0, MARKTPLATZ);
+  assert.deepEqual(await listedIds(page), idsWhere((p) => p.district === district));
+  assert.equal(await status(page), '');
+
+  await setUpRoute(page);
+  await page.click('#route-hide');
+  await page.click('#near-btn');
+  await page.click('#route-btn');
+  await answerLocation(page, 1, MARKTPLATZ);
+  assert.deepEqual(await listedIds(page), ON_ROUTE_BY_BIKE);
+
+  // A failure is as late as a position.
+  await page.click('#near-btn');
+  await page.fill('#search-input', 'Zielweg');
+  await page.press('#search-input', 'Enter');
+  await page.locator('#search-reset').waitFor();
+  await answerLocation(page, 2, 1);
+  assert.match(await status(page), /um „Zielweg/);
+
+  // The route preset the filter to its mode of transport.
+  await segment(page, 'verkehrsmittel', 'alle').click();
+  // The other way round, and the search is not left locked.
+  let answer;
+  outside.holdSearch = new Promise((resolve) => (answer = resolve));
+  await page.fill('#search-input', 'Startweg 12');
+  const answered = page.waitForResponse(/nominatim/);
+  await page.press('#search-input', 'Enter');
+  await page.click('#near-btn');
+  assert.ok(await page.locator('#search-btn').isEnabled());
+  await answerLocation(page, 3, MARKTPLATZ);
+  answer();
+  await (await answered).finished();
+  await settled(page);
+  assert.equal(await status(page), 'Umkreis 1,5 km um deinen Standort.');
+  assert.deepEqual(await listedIds(page), idsAround(MARKTPLATZ));
+
+  // And district, route and address replace a shown location.
+  for (const choose of [
+    () => page.selectOption('#filter-district', district),
+    () => page.click('#route-btn'),
+    async () => {
+      outside.holdSearch = null;
+      await page.fill('#search-input', 'Marktplatz');
+      await page.press('#search-input', 'Enter');
+      await page.waitForFunction(() => /„Marktplatz/.test(document.getElementById('list-status').textContent));
+    },
+  ]) {
+    if (!(await nearFilled(page))) {
+      await page.click('#near-btn');
+      await answerLocation(page, (await asked(page)) - 1, MARKTPLATZ);
+    }
+    assert.ok(await nearFilled(page));
+    await choose();
+    assert.ok(!(await nearFilled(page)));
+    assert.doesNotMatch(await text(page, '#list-status'), /Standort/);
+  }
+});
+
+test('near me: an imprecise position says so, in the current language (A-22/E4)', {}, async ({ page, site }) => {
+  await holdLocation(page);
+  await openMap(page, site);
+  await page.click('#near-btn');
+  await answerLocation(page, 0, [...MARKTPLATZ, 380]);
+  assert.equal(await status(page), 'Umkreis 1,5 km um deinen Standort (auf etwa 400 m genau).');
+  assert.deepEqual(await listedIds(page), idsAround(MARKTPLATZ));
+  await page.evaluate(() => document.querySelector('[data-lang="en"]').click());
+  assert.equal(await status(page), '1.5 km radius around your location (accurate to about 400 m).');
+  assert.equal(await text(page, '#list-status'), '5 construction sites · around your location');
+  assert.equal(await text(page, '#near-btn'), 'Near me');
+  assert.equal(await page.getAttribute('#near-btn', 'aria-label'), 'Near me, find my location again');
+  // In the city, but no site near: the empty list says around what.
+  await page.click('#near-btn');
+  await answerLocation(page, 1, [49.055, 8.35]);
+  assert.equal(await text(page, '#list-status'), 'No construction sites within 1.5 km of your location with these filters.');
+});
+
+test('near me: works offline, and its message outlives the connection (A-22/E8)', {}, async ({ page, site, context }) => {
+  await holdLocation(page);
+  await openMap(page, site);
+  await context.setOffline(true);
+  await page.waitForFunction(() => document.getElementById('search-input').disabled);
+  assert.equal(await status(page), 'Adresssuche braucht Internet.');
+  await page.click('#near-btn');
+  await answerLocation(page, 0, 1);
+  assert.equal(await status(page), 'Standort nicht freigegeben. Erlaube ihn in den Browser-Einstellungen.');
+  await page.click('#near-btn');
+  await answerLocation(page, 1, 3);
+  assert.equal(await status(page), 'Standort gerade nicht bestimmbar.');
+  await page.click('#near-btn');
+  await answerLocation(page, 2, [...MARKTPLATZ, 5000]);
+  assert.equal(await status(page), 'Standort zu ungenau (etwa 5 km).');
+  await page.click('#near-btn');
+  await answerLocation(page, 3, MARKTPLATZ);
+  assert.equal(await status(page), 'Umkreis 1,5 km um deinen Standort.');
+  assert.deepEqual(await listedIds(page), idsAround(MARKTPLATZ));
+  await context.setOffline(false);
+  await page.waitForFunction(() => !document.getElementById('search-input').disabled);
+  assert.equal(await status(page), 'Umkreis 1,5 km um deinen Standort.');
+  await context.setOffline(true);
+  await page.waitForFunction(() => document.getElementById('search-input').disabled);
+  assert.equal(await status(page), 'Umkreis 1,5 km um deinen Standort.');
+  // Reset: the field is off, so the line says why again.
+  await page.click('#search-reset');
+  assert.equal(await status(page), 'Adresssuche braucht Internet.');
+});
+
+test('near me: no button where the browser cannot be asked (A-22)', {}, async ({ page, site }) => {
+  await page.addInitScript(() => delete Navigator.prototype.geolocation);
+  await openMap(page, site);
+  assert.ok(!(await page.locator('#near-btn').isVisible()));
+  assert.ok(await page.locator('#route-btn').isVisible());
+});
 
 test('search: not found, and a late answer never replaces a district (#51)', {}, async ({ page, site, outside }) => {
   await openMap(page, site);

@@ -50,7 +50,11 @@
           <li><strong>kein Tracking</strong>, keine Analyse, keine Reichweitenmessung</li>
           <li><strong>keine Profilbildung</strong>, kein Werbenetzwerk, keine Social-Media-Einbindung</li>
           <li><strong>kein Nutzerkonto</strong> und keine Anmeldung</li>
-          <li><strong>keine Standortabfrage</strong> des Geräts</li>
+          <li>
+            <strong>keine automatische Standortabfrage</strong> — den Standort
+            Ihres Geräts fragt die Seite nur ab, wenn Sie „In meiner Nähe"
+            antippen; siehe „Standort auf Knopfdruck" unten
+          </li>
           <li>
             <strong>keine eigene Speicherung personenbezogener Daten</strong> —
             es gibt keine Datenbank, in die etwas geschrieben werden könnte
@@ -99,7 +103,7 @@
                   <code>tile.openstreetmap.org</code> (OpenStreetMap Foundation)
                 </th>
                 <td>automatisch beim Laden der Karte</td>
-                <td>IP-Adresse, Referer, angeforderte Kartenausschnitte (Kacheln)</td>
+                <td>IP-Adresse, Referer, angeforderte Kartenausschnitte (Kacheln) — nach „In meiner Nähe" die der Gegend um Ihren Standort</td>
                 <td>Anzeige der Karte</td>
                 <td>
                   <a href="https://osmfoundation.org/wiki/Privacy_Policy" rel="noopener">OSMF-Datenschutzerklärung</a>
@@ -153,6 +157,24 @@
           Klick auf „Weg anzeigen" an Nominatim und an den Routing-Dienst des
           FOSSGIS e.&nbsp;V.; ein gespeicherter Weg wird beim nächsten Besuch
           von Ihrem Gerät gelesen und nicht erneut angefragt.
+        </p>
+
+        <h2>Standort auf Knopfdruck</h2>
+        <p>
+          Wenn Sie „In meiner Nähe" antippen, fragt die Seite Ihren Browser
+          einmalig nach dem Standort des Geräts. Der Browser bittet Sie dafür um
+          Erlaubnis. Die Koordinaten verwendet die Seite nur im
+          Arbeitsspeicher, um die Baustellen im Umkreis herauszusuchen. Sie
+          werden <strong>nicht gespeichert und an keinen Dienst
+          gesendet</strong>, auch nicht an die Adresssuche.
+        </p>
+        <p>
+          Die Karte bewegt sich aber an diese Stelle und lädt dort
+          Kartenkacheln: <code>tile.openstreetmap.org</code> kann daraus die
+          <strong>ungefähre Gegend</strong> erkennen, wie bei jeder Bewegung der
+          Karte. Wie Ihr Browser den Standort ermittelt und ob er dafür einen
+          eigenen Dienst nutzt, bestimmen Browser und Betriebssystem. Die
+          Erlaubnis können Sie dort jederzeit zurücknehmen.
         </p>
 
         <h2>Baustellendaten</h2>
@@ -229,7 +251,8 @@
           Seite. Die Adresssuche und die damit verbundene Übermittlung an
           Nominatim lösen Sie durch das Absenden des Suchformulars selbst aus,
           ebenso die Übermittlung von Start und Ziel an Nominatim und an den
-          FOSSGIS-Routing-Dienst durch den Klick auf „Weg anzeigen".
+          FOSSGIS-Routing-Dienst durch den Klick auf „Weg anzeigen" und die
+          Standortabfrage durch das Antippen von „In meiner Nähe".
         </p>
 
         <h2>Speicherdauer</h2>

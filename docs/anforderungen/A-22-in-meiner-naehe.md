@@ -293,18 +293,18 @@ sentence); `docs/notes/map-and-panel.md`; in `CLAUDE.md` one line under
 
 ## Definition of Done
 
-- [ ] One tap shows the sites around the visitor, on phone and desktop.
-- [ ] Without a tap, no location is requested. The coordinates appear in no
+- [x] One tap shows the sites around the visitor, on phone and desktop.
+- [x] Without a tap, no location is requested. The coordinates appear in no
   request and in no storage, checked in the browser.
-- [ ] Denied, timed out, inaccurate and outside each show their message and
+- [x] Denied, timed out, inaccurate and outside each show their message and
   leave map, list and filters alone.
-- [ ] Location, address search, district and route replace each other in every
+- [x] Location, address search, district and route replace each other in every
   direction, also with a late answer.
-- [ ] `datenschutz.html` changed in the same commit as the code; the guards are
+- [x] `datenschutz.html` changed in the same commit as the code; the guards are
   in place and fail on seeded violations.
 - [ ] Checked by hand on an iPhone and an Android phone.
-- [ ] `SHELL` complete, `CACHE_SHELL` bumped, docs updated.
-- [ ] `npm test`, `npm run test:browser` and `npm run lint` green.
+- [x] `SHELL` complete, `CACHE_SHELL` bumped, docs updated.
+- [x] `npm test`, `npm run test:browser` and `npm run lint` green.
 
 ## Implementation steps
 
@@ -315,3 +315,16 @@ sentence); `docs/notes/map-and-panel.md`; in `CLAUDE.md` one line under
 4. `datenschutz.html` and the guards, in the same commit as step 2.
 5. Browser tests, docs, `SHELL` and `CACHE_SHELL`, screenshots, the check on
    real phones.
+
+## Implementation notes (2026-12-23)
+
+- Built as specified; no decision had to be revised.
+- **Still open: the check on a real iPhone and Android phone**, the one item
+  not ticked above. It needs a person, because a headless browser shows no
+  permission prompt. Everything after the prompt is covered by browser tests.
+- The box an address is searched in and the fallback of E5 are now one
+  constant, `CITY_BOX`.
+- The offline hint of the address search comes back after a reset. Before, any
+  reset wiped it while the field stayed off.
+- The accuracy in a message is rounded up to the next 50 m, so that it never
+  promises more than the browser does.

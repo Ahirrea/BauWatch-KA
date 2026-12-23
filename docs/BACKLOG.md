@@ -72,3 +72,12 @@ purpose: no artificial data-only commit was made to prove it. The proof is the
 next hand-made data commit on `main` (a history backfill, a district
 annotation or a #28-style cleanup) — check in the Actions tab that it started
 a Tests run, then mark this done.
+
+### ⬜ #85 The distance badge writes "0.1 km" in German
+Status: ready-for-agent (seen on the screenshots of A-22)
+
+The distance badge in `src/ui/feature-html.js` uses `toFixed(1)`, which always prints
+a decimal point. The status line writes "1,5 km" through `formatKm()` since
+#68.
+**DoD:** the badge reads "0,1 km" in German and "0.1 km" in English, always
+with one decimal, and a browser test covers both. (Label: `frontend`)

@@ -67,6 +67,12 @@
         <!-- Desktop only: brings the collapsed side panel back (A-14/E14). -->
         <button type="button" class="panel-open" id="panel-open" hidden data-i18n="panelOpen">Liste anzeigen</button>
         <div class="quick" id="quick" role="group" hidden aria-label="Betrifft mich das?" data-i18n-attr="aria-label:quickAriaLabel">
+          <!-- Asks for the device's position, on this tap only (A-22, ADR-009).
+               src/ui/search.js shows it where the browser can be asked. -->
+          <button type="button" class="quick-btn" id="near-btn" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="6.5" /><circle cx="12" cy="12" r="2" /><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3" /></svg>
+            <span data-i18n="nearBtn">In meiner Nähe</span>
+          </button>
           <!-- What a tap does follows the state, and the name says it (A-21/E3):
                syncRouteButton() in src/ui/route.js. -->
           <button type="button" class="quick-btn" id="route-btn" aria-haspopup="dialog" aria-label="Mein Arbeitsweg einrichten" data-i18n-attr="aria-label:routeBtnSetup">

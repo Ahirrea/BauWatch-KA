@@ -47,7 +47,7 @@ import {
   scrollListItemIntoView,
   setRowHovered,
 } from './ui/list.js';
-import { clearSearch, refreshSearchStatus, wireSearch } from './ui/search.js';
+import { clearSearch, refreshSearchStatus, syncNearButton, wireSearch } from './ui/search.js';
 import { districtFeature, loadDistricts, renderDistrictOptions, wireDistrictFilter } from './ui/districts.js';
 import { initFeed, loadChangelog, renderChangelogBody } from './ui/feed.js';
 import { initPanel, isDesktop, setSheet, sheetState, syncHandleLabel, whenSheetSettled } from './ui/panel.js';
@@ -139,6 +139,7 @@ function render() {
   renderFilterCounts(base);
   // The head line counts the same set as the Sperrgrad numbers (A-1/E11).
   renderRouteSummary(base);
+  syncNearButton();
   renderDistrictOptions();
   renderFilterReset();
   // Auswahl beibehalten, falls noch sichtbar
@@ -350,7 +351,8 @@ el('filter-reset').addEventListener('click', (e) => {
 
 // The radius search and its reset keep their views (A-11/E5) — centred in the
 // uncovered map since A-14, or on a phone the searched place would sit under
-// the half-open sheet.
+// the half-open sheet. "In meiner Nähe" (A-22) is the same search around
+// another point, so everything below holds for it too.
 wireSearch({
   onResult(hit) {
     resetDistrict();

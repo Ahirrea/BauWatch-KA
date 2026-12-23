@@ -96,6 +96,8 @@ export function renderStatus(list) {
   if (list.length === 0) {
     if (route) {
       status.textContent = str('listStatusEmptyRoute');
+    } else if (state.search?.location) {
+      status.textContent = str('listStatusEmptyNear', { km: formatKm(RADIUS_KM) });
     } else if (state.search) {
       status.textContent = str('listStatusEmptySearch', { km: formatKm(RADIUS_KM), label: state.search.label });
     } else if (district) {
@@ -107,6 +109,7 @@ export function renderStatus(list) {
     const count = list.length === 1 ? str('listStatusCountOne') : str('listStatusCountMany', { n: list.length });
     let suffix = '';
     if (route) suffix = str('listStatusRouteSuffix');
+    else if (state.search?.location) suffix = str('listStatusNearSuffix');
     else if (state.search) suffix = str('listStatusSearchSuffix', { label: state.search.label });
     else if (district) suffix = str('listStatusDistrictSuffix', { district });
     status.textContent = `${count}${suffix}`;
