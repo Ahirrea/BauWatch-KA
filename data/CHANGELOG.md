@@ -2,6 +2,17 @@
 
 Automatisch von der Daten-Action gepflegt. Neueste Änderung zuerst.
 
+## 23.12.2026, 01:28 — 8 entfernt (gesamt 124)
+
+- ➖ ~~Reinhold-Frank-Straße zwischen Belfortstraße und Kaiserallee~~
+- ➖ ~~Am Schulberg 7 (Unterführung) // Neureuter Hauptstraße 71a~~
+- ➖ ~~Sophienstraße zw. Yorckstraße und Uhlandstraße~~
+- ➖ ~~Uhlandstraße zw. Sophienstraße und Draisstraße~~
+- ➖ ~~Maximilianstraße zw. Stabelstraße und Weberstraße~~
+- ➖ ~~Graf-Rhena-Straße zw. Kolpingplatz/ Gebhardstraße und Sachsenstraße~~
+- ➖ ~~Baumeisterstraße zw. Finterstraße und Ettinger Straße~~
+- ➖ ~~L623/ Am Wetterbach zw. Bachgasse u. Busenbacher Straße~~
+
 ## 22.12.2026, 20:18 — 3 neu, 1 geändert (gesamt 132)
 
 - ➕ **Uhlandstraße zw. Sophienstraße und Draisstraße**
