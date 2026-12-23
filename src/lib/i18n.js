@@ -172,6 +172,8 @@ export const STRINGS = {
     // "Gespeichert", not "bleibt": the addresses do go to Nominatim and the
     // routing service once.
     routeLead: 'Zeigt bei jedem Öffnen sofort, ob auf deinem Weg gebaut wird. Gespeichert wird der Weg nur auf deinem Gerät.',
+    // The example was looked up at Nominatim as written here (#86).
+    routeHint: 'Straße und Hausnummer reichen, z. B. Kaiserstr. 100.',
     routeStart: 'Start',
     routeZiel: 'Ziel',
     routeShow: 'Weg anzeigen',
@@ -390,6 +392,7 @@ export const STRINGS = {
     routeBtnShow: 'My commute: show',
     routeBtnManage: 'My commute: change or hide',
     routeLead: 'Shows on every visit whether there is construction on your route. The route is stored on your device only.',
+    routeHint: 'Street and house number are enough, e.g. Kaiserstr. 100.',
     routeStart: 'Start',
     routeZiel: 'Destination',
     routeShow: 'Show route',

@@ -347,11 +347,13 @@
       <p class="menu-lead" data-i18n="routeLead">Zeigt bei jedem Öffnen sofort, ob auf deinem Weg gebaut wird. Gespeichert wird der Weg nur auf deinem Gerät.</p>
       <section class="route-section" aria-labelledby="route-title">
         <form class="route-form" id="route-form" novalidate>
+          <!-- A line, not a placeholder: it stays while the visitor types (#86). -->
+          <p class="route-hint" id="route-hint" data-i18n="routeHint">Straße und Hausnummer reichen, z.&nbsp;B. Kaiserstr.&nbsp;100.</p>
           <label class="route-label" for="route-start" data-i18n="routeStart">Start</label>
-          <input type="text" class="route-input" id="route-start" autocomplete="off" enterkeyhint="next" aria-describedby="route-start-msg" />
+          <input type="text" class="route-input" id="route-start" autocomplete="off" enterkeyhint="next" aria-describedby="route-hint route-start-msg" />
           <p class="route-field-msg" id="route-start-msg" aria-live="polite"></p>
           <label class="route-label" for="route-ziel" data-i18n="routeZiel">Ziel</label>
-          <input type="text" class="route-input" id="route-ziel" autocomplete="off" enterkeyhint="go" aria-describedby="route-ziel-msg" />
+          <input type="text" class="route-input" id="route-ziel" autocomplete="off" enterkeyhint="go" aria-describedby="route-hint route-ziel-msg" />
           <p class="route-field-msg" id="route-ziel-msg" aria-live="polite"></p>
           <div class="segments route-modus" id="route-modus" role="group" aria-label="Verkehrsmittel" data-i18n-attr="aria-label:filterVerkehrsmittelAriaLabel">
             <button type="button" data-modus="fuss" aria-pressed="false" data-i18n="filterFuss">zu Fuß</button>

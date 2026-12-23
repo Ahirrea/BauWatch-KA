@@ -302,7 +302,9 @@ sentence); `docs/notes/map-and-panel.md`; in `CLAUDE.md` one line under
   direction, also with a late answer.
 - [x] `datenschutz.html` changed in the same commit as the code; the guards are
   in place and fail on seeded violations.
-- [ ] Checked by hand on an iPhone and an Android phone.
+- [ ] Checked by hand on an iPhone and an Android phone. *Partly: the idea's
+  originator tested it successfully on her own phone on 2026-12-23; which
+  system it runs is not recorded, so the other one is still open.*
 - [x] `SHELL` complete, `CACHE_SHELL` bumped, docs updated.
 - [x] `npm test`, `npm run test:browser` and `npm run lint` green.
 
@@ -319,7 +321,9 @@ sentence); `docs/notes/map-and-panel.md`; in `CLAUDE.md` one line under
 ## Implementation notes (2026-12-23)
 
 - Built as specified; no decision had to be revised.
-- **Still open: the check on a real iPhone and Android phone**, the one item
+- **Tested on a real phone on 2026-12-23** by the idea's originator: it works.
+  The kind of device is not recorded.
+- **Still open: the check on the other system** (iPhone or Android), the one item
   not ticked above. It needs a person, because a headless browser shows no
   permission prompt. Everything after the prompt is covered by browser tests.
 - The box an address is searched in and the fallback of E5 are now one

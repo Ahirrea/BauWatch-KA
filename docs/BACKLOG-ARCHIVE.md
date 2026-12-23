@@ -1558,6 +1558,27 @@ Karlsruhe leads to its street or square, and the label says so ("Marktplatz").
 Tests: real answers in `test-geocode.mjs`; the search and the route in the
 browser tests, where a namesake outside now comes first.
 
+### ✅ #86 The commute form does not say how little there is to type
+Status: done (from the idea's originator's own phone, 2026-12-23)
+
+Her words: "Es ist mühselig, beim Arbeitsweg eine lange Adresse einzutippen."
+The fields "Start" and "Ziel" were empty and gave no example, so a full
+address with postcode and city looked necessary. Street and house number are
+enough, because `placeQuery()` adds the city (#84).
+**DoD:** the dialog says so with an example, in German and English; the
+example and its short form are found by the live service; labels stay visible.
+(Label: `frontend`)
+
+**Done 2026-12-23.** One line above the fields: "Straße und Hausnummer
+reichen, z. B. Kaiserstr. 100." It is a line and not a placeholder, because a
+placeholder is gone with the first letter and can pass for a filled field.
+Both fields name it in `aria-describedby`. `--text-muted` on `--surface`:
+7.05:1 light, 7.00:1 dark. Asked at Nominatim with the app's own query:
+"Kaiserstraße 100", "Kaiserstr. 100" and "kaiserstr 100" find the same house;
+"Rheinstr. 20", "Pfinztalstr. 30", "Herrenalber Str. 40" and
+"Karl-Friedrich-Str. 10" find theirs. Setting points on the map instead of
+typing is a requirement of its own (A-23).
+
 ---
 
 ## Implementing elaborated requirements

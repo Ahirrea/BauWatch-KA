@@ -292,6 +292,32 @@ for (const [device, options] of [['desktop', {}], ['phone', PHONE]]) {
   });
 }
 
+test('route: the dialog says how little to type, and the example holds (#86)', PHONE, async ({ page, site, outside }) => {
+  await openMap(page, site);
+  await page.click('#route-btn');
+  const hint = page.locator('#route-hint');
+  assert.ok(await hint.isVisible());
+  // Read out with each field, next to a visible label and never instead of it.
+  for (const [field, label] of [['start', 'Start'], ['ziel', 'Ziel']]) {
+    assert.match(await page.getAttribute(`#route-${field}`, 'aria-describedby'), /^route-hint /);
+    assert.equal(await text(page, `label[for="route-${field}"]`), label);
+  }
+  const example = async () => (await text(page, '#route-hint')).match(/(?:z\. B\.|e\.g\.) (.+)\.$/)[1];
+  const typed = await example();
+  await page.fill('#route-start', typed);
+  await page.fill('#route-ziel', 'Zielweg');
+  assert.ok(await hint.isVisible(), 'the hint goes away while typing');
+  await page.click('#route-submit');
+  await page.waitForFunction(() => document.getElementById('route-form-status').textContent === '');
+  // The hint asks for no city because the page adds it (#84).
+  assert.equal(outside.nominatim[0], `${typed} Karlsruhe`);
+  await page.keyboard.press('Escape');
+  await page.click('#menu-btn');
+  await page.click('[data-lang="en"]');
+  assert.match(await text(page, '#route-hint'), /^Street and house number/);
+  assert.equal(await example(), typed);
+});
+
 test('route: closing the dialog drops the request (A-21/E7)', {}, async ({ page, site, outside }) => {
   await openMap(page, site);
   let answer;
