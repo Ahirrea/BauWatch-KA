@@ -12,7 +12,7 @@
 // UTC-Mitternacht zusammen, ein CI-Läufer auf UTC kann den Fehler also
 // prinzipiell nicht sehen, ein Rechner in Europa schon.
 
-import { parseDate, formatDate, daysBetween, restdauer, formatRange, stripHtml } from '../src/lib/format.js';
+import { parseDate, formatDate, daysBetween, restdauer, formatRange, stripHtml, placeLabel } from '../src/lib/format.js';
 import { check, finish } from './check.mjs';
 
 // --- parseDate: Formate und Konsistenz ---------------------------------------
@@ -93,6 +93,31 @@ for (const [name, input, expected] of [
     r.error ? `threw ${r.error.name}: ${r.error.message}` : JSON.stringify(r.value)
   );
 }
+
+// --- placeLabel: what a Nominatim hit is called (#82) ------------------------
+// Answers as Nominatim gave them on 2026-12-23, cut to the fields that count.
+
+for (const [query, name, display_name, house_number, road, expected] of [
+  ['Kaiserstraße 100', '', '100, Kaiserstraße, Innenstadt-West, Karlsruhe', '100', 'Kaiserstraße', 'Kaiserstraße 100'],
+  // An address with a shop or an office in it is still the address asked for.
+  ['Kaiserstraße 217', 'Postgalerie', 'Postgalerie, 217, Kaiserstraße, Karlsruhe', '217', 'Kaiserstraße', 'Kaiserstraße 217'],
+  ['kaiserallee 12 E', 'Volkshochschule Karlsruhe', 'Volkshochschule Karlsruhe, 12e, Kaiserallee, Karlsruhe', '12e', 'Kaiserallee', 'Kaiserallee 12e'],
+  ['Erbprinzenstraße 4-12', 'Südstern', 'Südstern, 4-12, Erbprinzenstraße, Karlsruhe', '4-12', 'Erbprinzenstraße', 'Erbprinzenstraße 4-12'],
+  // Asked for by name: the name stays, whatever its address.
+  ['Rathaus', 'Rathaus', 'Rathaus, 10, Karl-Friedrich-Straße, Karlsruhe', '10', 'Karl-Friedrich-Straße', 'Rathaus'],
+  ['Rathaus 76133', 'Rathaus', 'Rathaus, 10, Karl-Friedrich-Straße, Karlsruhe', '10', 'Karl-Friedrich-Straße', 'Rathaus'],
+  // No house number in the answer.
+  ['Kaiserstraße', 'Kaiserstraße', 'Kaiserstraße, Innenstadt-West, Karlsruhe', undefined, 'Kaiserstraße', 'Kaiserstraße'],
+  ['Pforzheimer Straße 5a', 'Pforzheimer Straße', 'Pforzheimer Straße, Durlach, Karlsruhe', undefined, 'Pforzheimer Straße', 'Pforzheimer Straße'],
+  ['Durlach', 'Durlach', 'Durlach, Karlsruhe', undefined, undefined, 'Durlach'],
+  ['76133', '76133', '76133, Innenstadt-West, Karlsruhe', undefined, undefined, '76133'],
+  // Invented: a house that belongs to no street.
+  ['Lindenplatz 3', '', '3, Lindenplatz, Karlsruhe', '3', undefined, 'Lindenplatz 3'],
+]) {
+  const label = placeLabel({ name, display_name, address: { house_number, road } }, query);
+  check(`placeLabel: "${query}" → "${expected}"`, label === expected, label);
+}
+check('placeLabel: an answer without name and address still has a label', placeLabel({ display_name: 'Marktplatz, Karlsruhe' }, 'Markt') === 'Marktplatz');
 
 // --- Reinheit: keine DOM-/npm-Abhängigkeit ----------------------------------
 // (dieselbe harte Zusicherung wie für die übrigen src/lib/-Module)

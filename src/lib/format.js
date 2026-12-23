@@ -158,3 +158,27 @@ export function formatRange(von, bis, lang = 'de') {
   if (b) return p.until(b);
   return p.unknown;
 }
+
+/**
+ * What to call a Nominatim hit (jsonv2 with addressdetails) so that the
+ * visitor recognises their own query (#82). `display_name` puts the house
+ * number first ("100, Kaiserstraße, …"), and before it the name of whoever
+ * is at that address ("Postgalerie, 217, Kaiserstraße, …").
+ *
+ * An address was asked for → "Kaiserstraße 217"; a name, street, square or
+ * district → the name of the hit. Asked for an address means: the query holds
+ * the hit's house number. A postcode in the query is not one.
+ * @param {{name?: string, display_name: string, address?: object}} hit
+ * @param {string} [query] what the visitor typed
+ */
+export function placeLabel(hit, query = '') {
+  const parts = String(hit.display_name ?? '').split(',').map((s) => s.trim());
+  const number = hit.address?.house_number;
+  // The street follows its number; `road` is missing where a house belongs
+  // to a square or a hamlet.
+  const street = number && (hit.address.road || parts[parts.indexOf(number) + 1]);
+  const numbersIn = (s) => String(s).match(/\d+/g) ?? [];
+  const asked = numbersIn(query);
+  if (street && (!hit.name || numbersIn(number).some((n) => asked.includes(n)))) return `${street} ${number}`;
+  return hit.name || parts[0];
+}

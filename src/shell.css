@@ -600,7 +600,14 @@ html:has(body.app) {
   margin-top: 0.35rem;
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.3rem;
+}
+/* The kind of work (#83): text, not a pill — the pills are the modes of
+   transport — in the badges' size, so both fit one line on a phone. */
+.item-art {
+  font-size: 0.78rem;
+  margin-right: 0.15rem;
 }
 .badge {
   font-size: 0.78rem;

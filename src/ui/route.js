@@ -108,15 +108,6 @@ async function fetchRoute(start, ziel, modus) {
 const NOMINATIM_GAP_MS = 1000;
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-// A label as Nominatim names the place, like a searched place (E16). For a
-// street address the first part is the house number alone ("12"), which
-// says nothing next to an arrow, so the street goes in front of it.
-function placeLabel(hit) {
-  const parts = (hit.displayName || hit.label || '').split(',').map((p) => p.trim()).filter(Boolean);
-  if (parts.length >= 2 && /^\d+\s*[a-z]?$/i.test(parts[0])) return `${parts[1]} ${parts[0]}`;
-  return parts[0] || hit.label;
-}
-
 // --- Map layer (E13) ------------------------------------------------------------
 // In the district outline's pane, below areas and markers, non-interactive.
 // The band is a faint round-capped stroke whose width is the buffer in
@@ -376,8 +367,8 @@ async function submit(e) {
     }
     if (mySeq !== seq) return;
     const entry = makeArbeitsweg({
-      start: { label: placeLabel(startHit), center: startHit.center },
-      ziel: { label: placeLabel(zielHit), center: zielHit.center },
+      start: { label: startHit.label, center: startHit.center },
+      ziel: { label: zielHit.label, center: zielHit.center },
       modus,
       coordinates,
       quelle,

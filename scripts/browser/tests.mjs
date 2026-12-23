@@ -65,6 +65,57 @@ async function assertCentred(page, latLon, what) {
   assert.ok(Math.hypot(off.x, off.y) <= 20, `${what} is ${Math.round(off.x)}/${Math.round(off.y)} px off the centre`);
 }
 
+// --- What a site says about itself --------------------------------------------------
+
+// F-001 has a kind of work, F-002 a cryptic code, F-003 an empty field and
+// F-004 none at all.
+const mixedArt = structuredClone(SNAPSHOT);
+const setArt = (id, art) => Object.assign(mixedArt.features.find((f) => f.properties.id === id).properties, art);
+setArt('F-001', { art: 'Strom bzw. TK-Versorgung' });
+setArt('F-002', { art: 'Baustelle (K12)', artCode: 'K12', artKnown: false });
+setArt('F-003', { art: '' });
+setArt('F-004', { art: undefined, artKnown: undefined });
+
+for (const [device, options] of [['desktop', {}], ['phone', PHONE]]) {
+  test(`kind of work (${device}): in card and popup, and no gap where it is unknown (#83)`, { ...options, files: { 'data/baustellen.geojson': mixedArt } }, async ({ page, site }) => {
+    await openMap(page, site);
+    // By script: on a phone the rows sit in the collapsed sheet.
+    const open = async (id) => {
+      await row(page, id).evaluate((btn) => btn.click());
+      // The previous popup is still fading out, on the second round with the
+      // same title.
+      await page.waitForFunction(
+        (title) => {
+          const all = document.querySelectorAll('.leaflet-popup');
+          return all.length === 1 && all[0].textContent.includes(title);
+        },
+        siteOf(id).titel
+      );
+      return popup(page);
+    };
+    for (const lang of ['de', 'en']) {
+      await page.evaluate((l) => document.querySelector(`[data-lang="${l}"]`).click(), lang);
+      assert.equal(await row(page, 'F-001').locator('.item-art').textContent(), 'Strom bzw. TK-Versorgung');
+      // It shares the badges' line, so the card grows by nothing.
+      const middles = await row(page, 'F-001').locator('.item-badges > *').evaluateAll((all) =>
+        all.map((e) => e.getBoundingClientRect()).map((r) => (r.top + r.bottom) / 2)
+      );
+      assert.equal(middles.length, 3);
+      assert.ok(Math.max(...middles) - Math.min(...middles) < 2, `the card's last line is broken up: ${middles}`);
+      assert.equal(await (await open('F-001')).locator('.popup-art').textContent(), 'Strom bzw. TK-Versorgung');
+
+      for (const id of ['F-002', 'F-003', 'F-004']) {
+        const mine = await open(id);
+        assert.equal(await row(page, id).locator('.item-art').count(), 0, `${id}: empty element in the card`);
+        assert.equal(await mine.locator('.popup-art').count(), 0, `${id}: empty line in the popup`);
+        for (const said of [await row(page, id).textContent(), await mine.locator('.leaflet-popup-content').textContent()]) {
+          assert.doesNotMatch(said, /undefined|K12|·\s*(·|$)/);
+        }
+      }
+    }
+  });
+}
+
 // --- Start ------------------------------------------------------------------------
 
 for (const [device, options] of [['desktop', {}], ['phone', PHONE]]) {
@@ -369,6 +420,15 @@ test('search: not found, and a late answer never replaces a district (#51)', {},
   assert.equal(await text(page, '#search-status'), '');
 });
 
+test('search: a house number is named with its street, not alone (#82)', {}, async ({ page, site }) => {
+  await openMap(page, site);
+  await page.fill('#search-input', 'Startweg 12');
+  await page.press('#search-input', 'Enter');
+  await page.locator('#search-reset').waitFor();
+  assert.equal(await text(page, '#search-status'), 'Umkreis 1,5 km um „Startweg 12".');
+  assert.match(await text(page, '#list-status'), / · Umkreis um „Startweg 12"$/);
+});
+
 async function setUpRoute(page) {
   await page.click('#menu-btn');
   await page.fill('#route-start', 'Startweg 12');
@@ -395,6 +455,8 @@ test('route: set up, kept on the device only, hidden and deleted (A-1)', {}, asy
   // ADR-008: exactly these fields, no timestamp, and a visit asks nobody.
   const saved = await storage(page);
   assert.deepEqual(Object.keys(saved), ['bauwatch.arbeitsweg']);
+  const { start, ziel } = JSON.parse(saved['bauwatch.arbeitsweg']);
+  assert.deepEqual([start.label, ziel.label], ['Startweg 12', 'Zielweg']);
   assert.deepEqual(sorted(Object.keys(JSON.parse(saved['bauwatch.arbeitsweg']))), ['modus', 'route', 'start', 'version', 'ziel']);
   const asked = outside.nominatim.length + outside.routing.length;
   await openMap(page, site);

@@ -114,11 +114,11 @@ export const HISTORY = [3, 2, 1, 0].map((n) => ({ ...historyEntry(SNAPSHOT), dat
 
 // --- The outside world -----------------------------------------------------------
 
-/** What Nominatim would answer, by the first word of the query. */
+/** What Nominatim would answer (with addressdetails), by the first word of the query. */
 export const PLACES = {
-  Marktplatz: { lat: 49.0094, lon: 8.4044, display_name: 'Marktplatz, Innenstadt-West, Karlsruhe' },
-  Startweg: { lat: 49.0093, lon: 8.37, display_name: '12, Startweg, Weststadt, Karlsruhe' },
-  Zielweg: { lat: 49.0093, lon: 8.435, display_name: 'Zielweg, Oststadt, Karlsruhe' },
+  Marktplatz: { lat: 49.0094, lon: 8.4044, name: 'Marktplatz', display_name: 'Marktplatz, Innenstadt-West, Karlsruhe', address: {} },
+  Startweg: { lat: 49.0093, lon: 8.37, name: '', display_name: '12, Startweg, Weststadt, Karlsruhe', address: { house_number: '12', road: 'Startweg' } },
+  Zielweg: { lat: 49.0093, lon: 8.435, name: 'Zielweg', display_name: 'Zielweg, Oststadt, Karlsruhe', address: { road: 'Zielweg' } },
 };
 
 /** A route from Startweg to Zielweg, west to east, [lon, lat]. */

@@ -3,19 +3,21 @@
 
 import { state } from './state.js';
 import { el } from './dom.js';
+import { placeLabel } from '../lib/format.js';
 import { RADIUS_KM } from './geo.js';
 import { formatKm, str } from './text.js';
 
 /**
  * One Nominatim lookup inside a box around Karlsruhe (`bounded=1`), so an
  * address outside the box finds nothing. Shared by the radius search and
- * "Mein Arbeitsweg" (A-1/E11). Resolves to null when nothing was found.
+ * "Mein Arbeitsweg" (A-1/E11), label included. Resolves to null when nothing
+ * was found. `addressdetails` names the house number in the answer (#82).
  */
 export async function geocode(query) {
   // Bounding-Box grob um Karlsruhe, um Treffer zu fokussieren.
   const viewbox = '8.28,49.10,8.55,48.95'; // left,top,right,bottom
   const url =
-    'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1' +
+    'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&addressdetails=1' +
     '&countrycodes=de&bounded=1&viewbox=' +
     encodeURIComponent(viewbox) +
     '&q=' +
@@ -30,8 +32,7 @@ export async function geocode(query) {
   const hit = data[0];
   return {
     center: [parseFloat(hit.lat), parseFloat(hit.lon)],
-    label: hit.display_name.split(',')[0],
-    displayName: hit.display_name,
+    label: placeLabel(hit, query),
   };
 }
 

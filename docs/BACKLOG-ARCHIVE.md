@@ -1498,6 +1498,41 @@ harmless, and two were in shipped files. `scripts/check.mjs` replaces the
 copies: the output of all 18 test scripts is the same line for line, and each
 still exits 1 on a failing check.
 
+### ✅ #82 The address search names a house by its number alone
+Status: done (from a critical review of the app, 2026-12-23)
+
+A search for "Kaiserstraße 100" reported a radius around "100": the label was
+the first part of Nominatim's `display_name`, which starts with the house
+number.
+**DoD:** the label reads as what was typed; streets, squares, districts and
+named places keep theirs; "Mein Arbeitsweg" and routes already saved work as
+before. (Label: `frontend`)
+
+**Done 2026-12-23.** `placeLabel()` in `src/lib/format.js` names the hit for
+the search and the route alike; the route's own copy, which knew only part of
+the problem, is gone. The request asks for `addressdetails` (same host, nothing
+more is sent). Live answers showed a second case: "Kaiserstraße 217" came back
+as "Postgalerie", because a shop at the address goes before its number. An
+address that was asked for is therefore named as an address, a place asked for
+by name by its name. Saved routes keep the label they were stored with; the
+schema is unchanged. Tests: real answers in `test-format.mjs`, the page's two
+lines and the stored label in the browser tests.
+
+### ✅ #83 Popup and list card do not say what is being built
+Status: done (from the same review, 2026-12-23)
+
+Every site carries `art` ("Fernwärmeversorgung", "Gleisbau"), but outside the
+statistics tab it was only a fallback for a missing Sperrgrad.
+**DoD:** popup and card show it as the statistics tab does; an unknown or
+missing value leaves no gap and no loose separator; no extra line on the card.
+(Label: `frontend`)
+
+**Done 2026-12-23.** A line of its own in the popup, before the city's free
+text. On the card it stands in the badge row, as text and not as a pill: that
+row has room, while in the meta line it made 59 of 124 cards taller at 390 px.
+In the badge row it is one, with the longest of the 14 values. The text is the
+dataset's own and stays German in English, as in the statistics tab.
+
 ---
 
 ## Implementing elaborated requirements
