@@ -4,7 +4,7 @@
 //
 // The sheet's heights live in src/shell.css; this module only switches
 // data-sheet, measures what the CSS needs (--sheet-collapsed,
-// --searchbar-bottom) and tells the map which part of it the chrome covers, so
+// --searchbar-bottom, --quick-*) and tells the map which part of it the chrome covers, so
 // a popup's autoPan keeps clear of it (A-14/E9). Nothing here is stored
 // (E10): every visit starts collapsed, on the Liste tab, panel open.
 
@@ -44,6 +44,12 @@ function measure() {
   const root = document.documentElement.style;
   root.setProperty('--sheet-collapsed', `${Math.ceil(el('panel-head').getBoundingClientRect().height)}px`);
   root.setProperty('--searchbar-bottom', `${Math.ceil(el('searchbar').getBoundingClientRect().bottom)}px`);
+  // The buttons on the map (A-21): the zoom control and the update banner sit
+  // below them, and on a landscape phone the search bar leaves them its width.
+  // After the line above, which on a phone moves them.
+  const quick = el('quick').getBoundingClientRect();
+  root.setProperty('--quick-width', `${Math.ceil(quick.width)}px`);
+  root.setProperty('--quick-bottom', `${Math.ceil(quick.bottom)}px`);
 }
 
 /**
@@ -54,16 +60,18 @@ function measure() {
  */
 export function chromeInsets(target = sheet) {
   const credits = el('map-credits').getBoundingClientRect();
+  const quickBottom = el('quick').getBoundingClientRect().bottom;
   if (isDesktop()) {
     const collapsed = document.body.classList.contains('panel-collapsed');
     const left = collapsed ? 12 : el('panel').getBoundingClientRect().right + 12;
     // Bottom: the credits strip. The zoom control (top right) covers only a
     // corner, not a strip — leaving it out keeps views centred between panel
-    // and edge.
-    return { top: 12, left, right: 12, bottom: credits.height + 12 };
+    // and edge. The buttons at the top (A-21) do count: at 900 px they span
+    // about two thirds of the free width, and a popup would open under them.
+    return { top: quickBottom + 8, left, right: 12, bottom: credits.height + 12 };
   }
   const H = window.innerHeight;
-  const top = el('searchbar').getBoundingClientRect().bottom + 8;
+  const top = Math.max(el('searchbar').getBoundingClientRect().bottom, quickBottom) + 8;
   const collapsedH = cssPx('--sheet-collapsed');
   // A full sheet leaves no map to centre in. Measured, top + bottom came to
   // the viewport plus 24 px: a district fit hit zoom 15 at the wrong place,
@@ -259,6 +267,7 @@ export function initPanel({ onChromeChange, onTabChange }) {
   // --searchbar-bottom stayed stale: the zoom "+" and a full sheet's handle
   // sat under the bar (#47).
   observer.observe(el('searchbar'));
+  observer.observe(el('quick'));
   window.addEventListener('resize', () => {
     measure();
     handlers.onChromeChange(chromeInsets());

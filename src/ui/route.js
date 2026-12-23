@@ -1,6 +1,6 @@
-// route.js — "Mein Arbeitsweg" (A-1): the menu section that sets the route
-// up, the line in the panel head that reports on it, the routing request,
-// the map layer and the storage under ADR-008.
+// route.js — "Mein Arbeitsweg" (A-1): the button on the map and the dialog
+// that sets the route up (A-21), the line in the panel head that reports on
+// it, the routing request, the map layer and the storage under ADR-008.
 //
 // The geometry is pure and lives in src/lib/route.js; this module is the
 // side that touches the DOM, the network and localStorage. What showing and
@@ -11,6 +11,7 @@ import { state } from './state.js';
 import { el, prefersReducedMotion } from './dom.js';
 import { str } from './text.js';
 import { geocode } from './search.js';
+import { wireDialog } from './menu.js';
 import { fitInVisibleArea, getMap } from './map.js';
 import { summarize } from '../lib/stats.js';
 import {
@@ -34,7 +35,7 @@ import {
 const ARBEITSWEG_KEY = 'bauwatch.arbeitsweg';
 
 // false once a write failed (private mode, blocked or full storage): the
-// route then lives for the session only, and the menu says so.
+// route then lives for the session only, and the dialog says so.
 let persisted = false;
 
 /** The saved route, or null; a corrupt or unknown-version entry is removed. */
@@ -207,8 +208,29 @@ function strong(text) {
   return b;
 }
 
-/** Writes the head line from `base` (filteredBase(), without the Sperrgrad). */
+/**
+ * The button on the map (A-21/E3): it sets a route up, brings a hidden one
+ * back, or opens the shown one for changes. Its name says which, as the sheet
+ * handle's does; a tap follows the same condition (wireRoute()).
+ */
+function syncRouteButton() {
+  const btn = el('route-btn');
+  const shown = Boolean(state.route && state.routeShown);
+  btn.classList.toggle('is-active', shown);
+  btn.setAttribute(
+    'aria-label',
+    shown ? str('routeBtnManage') : state.route ? str('routeBtnShow') : str('routeBtnSetup')
+  );
+  if (state.route && !shown) btn.removeAttribute('aria-haspopup');
+  else btn.setAttribute('aria-haspopup', 'dialog');
+}
+
+/**
+ * Writes the head line from `base` (filteredBase(), without the Sperrgrad),
+ * and the button with it: both change with every render().
+ */
 export function renderRouteSummary(base) {
+  syncRouteButton();
   const row = el('route-row');
   const summary = el('route-summary');
   const hideBtn = el('route-hide');
@@ -241,7 +263,7 @@ export function renderRouteSummary(base) {
   summary.replaceChildren(...parts);
 }
 
-// --- The menu section (E7) ---------------------------------------------------------
+// --- The dialog (A-1/E7, A-21/E2) -------------------------------------------------
 
 let handlers = { onShow: () => {}, onHide: () => {}, onDelete: () => {} };
 let busy = false;
@@ -287,7 +309,7 @@ function syncOnline() {
 }
 
 /** Shows the form or the saved route, as the state says; called on every opening. */
-export function syncRouteSection() {
+function syncRouteSection() {
   const hasRoute = Boolean(state.route);
   const showForm = !hasRoute || editing;
   el('route-form').hidden = !showForm;
@@ -297,7 +319,7 @@ export function syncRouteSection() {
     el('route-saved-start').textContent = state.route.start.label;
     el('route-saved-ziel').textContent = state.route.ziel.label;
     el('route-saved-modus').textContent = modusLabel(state.route.modus);
-    el('route-show').hidden = state.routeShown;
+    el('route-hide-saved').hidden = !state.routeShown;
     const notes = [];
     if (state.route.route.quelle === 'luftlinie') notes.push(str('routeRough'));
     if (!persisted) notes.push(str('routeSessionOnly'));
@@ -342,6 +364,8 @@ async function submit(e) {
       return;
     }
     await sleep(Math.max(0, NOMINATIM_GAP_MS - (Date.now() - t0)));
+    // Closed meanwhile: the destination is not even asked for (A-21/E7).
+    if (mySeq !== seq) return;
     const zielHit = await geocode(zielQ);
     if (mySeq !== seq) return;
     if (!zielHit) {
@@ -378,7 +402,7 @@ async function submit(e) {
     state.route = entry;
     editing = false;
     setFormStatus(null);
-    el('menu').close();
+    el('route-dialog').close();
     handlers.onShow();
   } catch (err) {
     if (mySeq !== seq) return;
@@ -392,10 +416,29 @@ async function submit(e) {
   }
 }
 
+// Drops a request that is still running: its answer finds a newer number.
+function cancelRequest() {
+  seq++;
+  busy = false;
+  setFormStatus(null);
+  syncOnline();
+}
+
+function openRouteDialog() {
+  // Every opening starts from the saved state, not a half-edited form.
+  editing = false;
+  syncRouteSection();
+  el('route-dialog').showModal();
+  // showModal() puts focus on the ✕; the first thing to do is further down.
+  const first = state.route ? el('route-change') : el('route-start');
+  if (!first.disabled) first.focus();
+}
+
 /**
- * Wires the menu section and the head line's ×. `onShow()` runs after a
- * route was set up or "Weg anzeigen" was pressed, `onHide()` after the ×,
- * `onDelete()` after "Weg löschen" — the entry module does the rest.
+ * Wires the button, the dialog and the head line's ×. `onShow()` runs after a
+ * route was set up or the button brought it back, `onHide()` after the × or
+ * "Weg ausblenden", `onDelete()` after "Weg löschen" — the entry module does
+ * the rest.
  */
 export function wireRoute({ onShow, onHide, onDelete }) {
   handlers = { onShow, onHide, onDelete };
@@ -411,9 +454,20 @@ export function wireRoute({ onShow, onHide, onDelete }) {
       if (fieldMessage[field]) setFieldMessage(field, null);
     });
   }
-  el('route-show').addEventListener('click', () => {
-    el('menu').close();
-    handlers.onShow();
+  el('route-btn').addEventListener('click', () => {
+    if (state.route && !state.routeShown) handlers.onShow();
+    else openRouteDialog();
+  });
+  const dialog = el('route-dialog');
+  wireDialog(dialog, el('route-btn'));
+  // Whoever closes the dialog has moved on: a route arriving late must not
+  // replace what they asked for since (A-21/E7, #51).
+  dialog.addEventListener('close', () => {
+    if (busy) cancelRequest();
+  });
+  el('route-hide-saved').addEventListener('click', () => {
+    dialog.close();
+    handlers.onHide();
   });
   el('route-change').addEventListener('click', () => {
     editing = true;
@@ -424,10 +478,8 @@ export function wireRoute({ onShow, onHide, onDelete }) {
     el('route-start').focus();
   });
   el('route-cancel').addEventListener('click', () => {
-    seq++;
-    busy = false;
+    cancelRequest();
     editing = false;
-    setFormStatus(null);
     syncRouteSection();
     el('route-change').focus();
   });
@@ -442,11 +494,6 @@ export function wireRoute({ onShow, onHide, onDelete }) {
     el('route-start').focus();
   });
   el('route-hide').addEventListener('click', () => handlers.onHide());
-  // Every opening starts from the saved state, not a half-edited form.
-  el('menu-btn').addEventListener('click', () => {
-    if (!busy) editing = false;
-    syncRouteSection();
-  });
   window.addEventListener('online', syncOnline);
   window.addEventListener('offline', syncOnline);
   syncRouteSection();

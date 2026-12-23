@@ -60,6 +60,22 @@
          (E3). <main> wraps panel and map: the list is the primary accessible
          content and must not end up in a complementary landmark. -->
     <main class="shell">
+      <!-- What floats at the top of the map (A-21/E1). Not inside the panel: the
+           desktop collapse moves that with a transform. #quick is hidden until
+           app.js runs, without it the buttons would do nothing. -->
+      <div class="map-bar" id="map-bar">
+        <!-- Desktop only: brings the collapsed side panel back (A-14/E14). -->
+        <button type="button" class="panel-open" id="panel-open" hidden data-i18n="panelOpen">Liste anzeigen</button>
+        <div class="quick" id="quick" role="group" hidden aria-label="Betrifft mich das?" data-i18n-attr="aria-label:quickAriaLabel">
+          <!-- What a tap does follows the state, and the name says it (A-21/E3):
+               syncRouteButton() in src/ui/route.js. -->
+          <button type="button" class="quick-btn" id="route-btn" aria-haspopup="dialog" aria-label="Mein Arbeitsweg einrichten" data-i18n-attr="aria-label:routeBtnSetup">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="6" cy="18.5" r="2.5" /><circle cx="18" cy="5.5" r="2.5" /><path d="M8.5 18.5H15a3.5 3.5 0 0 0 0-7H9a3 3 0 0 1 0-6h6.5" /></svg>
+            <span data-i18n="routeTitle">Mein Arbeitsweg</span>
+          </button>
+        </div>
+      </div>
+
       <section class="panel" id="panel" data-sheet="collapsed" aria-labelledby="app-title">
         <div class="panel-head" id="panel-head">
           <div class="brand">
@@ -228,9 +244,6 @@
       <div class="map-area">
         <div id="map" role="region" aria-label="Karte der Baustellen in Karlsruhe" data-i18n-attr="aria-label:mapAriaLabel"></div>
       </div>
-
-      <!-- Desktop only: brings the collapsed side panel back (E14). -->
-      <button type="button" class="panel-open" id="panel-open" hidden data-i18n="panelOpen">Liste anzeigen</button>
     </main>
 
     <!-- Update-Hinweis der PWA. Bleibt leer, bis app.js eine neue Version
@@ -274,52 +287,6 @@
       </div>
       <p class="menu-lead" data-i18n="tagline">Offene Baustellen in Karlsruhe — betrifft mich das?</p>
 
-      <!-- "Mein Arbeitsweg" (A-1/E7). Start and destination are geocoded only
-           on "Weg anzeigen"; the route is stored on the device (ADR-008). -->
-      <h3 id="route-title" data-i18n="routeTitle">Mein Arbeitsweg</h3>
-      <section class="route-section" aria-labelledby="route-title">
-        <form class="route-form" id="route-form" novalidate>
-          <label class="route-label" for="route-start" data-i18n="routeStart">Start</label>
-          <input type="text" class="route-input" id="route-start" autocomplete="off" enterkeyhint="next" aria-describedby="route-start-msg" />
-          <p class="route-field-msg" id="route-start-msg" aria-live="polite"></p>
-          <label class="route-label" for="route-ziel" data-i18n="routeZiel">Ziel</label>
-          <input type="text" class="route-input" id="route-ziel" autocomplete="off" enterkeyhint="go" aria-describedby="route-ziel-msg" />
-          <p class="route-field-msg" id="route-ziel-msg" aria-live="polite"></p>
-          <div class="segments route-modus" id="route-modus" role="group" aria-label="Verkehrsmittel" data-i18n-attr="aria-label:filterVerkehrsmittelAriaLabel">
-            <button type="button" data-modus="fuss" aria-pressed="false" data-i18n="filterFuss">zu Fuß</button>
-            <button type="button" data-modus="rad" aria-pressed="true" class="is-active" data-i18n="filterRad">Rad</button>
-            <button type="button" data-modus="auto" aria-pressed="false" data-i18n="filterAuto">Auto</button>
-          </div>
-          <div class="route-actions">
-            <button type="submit" class="route-btn route-btn-primary" id="route-submit" data-i18n="routeShow">Weg anzeigen</button>
-            <button type="button" class="route-btn" id="route-cancel" hidden data-i18n="routeCancel">Abbrechen</button>
-          </div>
-          <p class="route-offline" id="route-offline" hidden data-i18n="routeOfflineHint">Einen Weg einrichten braucht Internet.</p>
-          <p class="route-form-status" id="route-form-status" role="status" aria-live="polite"></p>
-        </form>
-        <div class="route-saved" id="route-saved" hidden>
-          <p class="route-saved-desc">
-            <span id="route-saved-start"></span> → <span id="route-saved-ziel"></span>
-            · <span id="route-saved-modus"></span>
-          </p>
-          <p class="route-saved-note" id="route-saved-note" hidden></p>
-          <div class="route-actions">
-            <button type="button" class="route-btn route-btn-primary" id="route-show" data-i18n="routeShow">Weg anzeigen</button>
-            <button type="button" class="route-btn" id="route-change" data-i18n="routeChange">Anderen Weg wählen</button>
-            <button type="button" class="route-btn" id="route-delete" data-i18n="routeDelete">Weg löschen</button>
-          </div>
-        </div>
-        <!-- The FOSSGIS usage terms ask for the OSM credit and a link to
-             fixthemap wherever the routing service is used (A-1, step 0). -->
-        <p class="menu-text route-credit">
-          <span data-i18n="routeCreditLead">Wege berechnet mit</span>
-          <a href="https://routing.openstreetmap.de/about.html" rel="noopener">OSRM (FOSSGIS)</a>,
-          <span data-i18n="routeCreditData">Daten</span> © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a>-Mitwirkende
-          (<a href="https://opendatacommons.org/licenses/odbl/" rel="noopener">ODbL</a>) ·
-          <a href="https://www.openstreetmap.org/fixthemap" rel="noopener" data-i18n="routeCreditFix">Fehler melden</a>
-        </p>
-      </section>
-
       <h3 data-i18n="menuSettings">Einstellungen</h3>
       <div class="setting">
         <span class="setting-label" data-i18n="menuLanguage">Sprache</span>
@@ -356,6 +323,64 @@
         <li><a href="https://github.com/Ahirrea/BauWatch-KA" rel="noopener">Quellcode &amp; Info</a></li>
         <li>Adresssuche über <a href="https://nominatim.openstreetmap.org/" rel="noopener">Nominatim</a></li>
       </ul>
+    </dialog>
+
+    <!-- "Mein Arbeitsweg" (A-1, in a dialog of its own since A-21/E2), opened
+         from the button on the map. Start and destination are geocoded only on
+         "Weg anzeigen"; the route is stored on the device (ADR-008). `display`
+         is set under [open] only, as for the menu. -->
+    <dialog class="route-dialog" id="route-dialog" aria-labelledby="route-title">
+      <div class="menu-head">
+        <h2 id="route-title" data-i18n="routeTitle">Mein Arbeitsweg</h2>
+        <form method="dialog">
+          <button type="submit" class="icon-btn" aria-label="Fenster schließen" data-i18n-attr="aria-label:dialogClose">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18" /></svg>
+          </button>
+        </form>
+      </div>
+      <p class="menu-lead" data-i18n="routeLead">Zeigt bei jedem Öffnen sofort, ob auf deinem Weg gebaut wird. Gespeichert wird der Weg nur auf deinem Gerät.</p>
+      <section class="route-section" aria-labelledby="route-title">
+        <form class="route-form" id="route-form" novalidate>
+          <label class="route-label" for="route-start" data-i18n="routeStart">Start</label>
+          <input type="text" class="route-input" id="route-start" autocomplete="off" enterkeyhint="next" aria-describedby="route-start-msg" />
+          <p class="route-field-msg" id="route-start-msg" aria-live="polite"></p>
+          <label class="route-label" for="route-ziel" data-i18n="routeZiel">Ziel</label>
+          <input type="text" class="route-input" id="route-ziel" autocomplete="off" enterkeyhint="go" aria-describedby="route-ziel-msg" />
+          <p class="route-field-msg" id="route-ziel-msg" aria-live="polite"></p>
+          <div class="segments route-modus" id="route-modus" role="group" aria-label="Verkehrsmittel" data-i18n-attr="aria-label:filterVerkehrsmittelAriaLabel">
+            <button type="button" data-modus="fuss" aria-pressed="false" data-i18n="filterFuss">zu Fuß</button>
+            <button type="button" data-modus="rad" aria-pressed="true" class="is-active" data-i18n="filterRad">Rad</button>
+            <button type="button" data-modus="auto" aria-pressed="false" data-i18n="filterAuto">Auto</button>
+          </div>
+          <div class="route-actions">
+            <button type="submit" class="route-btn route-btn-primary" id="route-submit" data-i18n="routeShow">Weg anzeigen</button>
+            <button type="button" class="route-btn" id="route-cancel" hidden data-i18n="routeCancel">Abbrechen</button>
+          </div>
+          <p class="route-offline" id="route-offline" hidden data-i18n="routeOfflineHint">Einen Weg einrichten braucht Internet.</p>
+          <p class="route-form-status" id="route-form-status" role="status" aria-live="polite"></p>
+        </form>
+        <div class="route-saved" id="route-saved" hidden>
+          <p class="route-saved-desc">
+            <span id="route-saved-start"></span> → <span id="route-saved-ziel"></span>
+            · <span id="route-saved-modus"></span>
+          </p>
+          <p class="route-saved-note" id="route-saved-note" hidden></p>
+          <div class="route-actions">
+            <button type="button" class="route-btn" id="route-change" data-i18n="routeChange">Anderen Weg wählen</button>
+            <button type="button" class="route-btn" id="route-hide-saved" data-i18n="routeHide">Weg ausblenden</button>
+            <button type="button" class="route-btn" id="route-delete" data-i18n="routeDelete">Weg löschen</button>
+          </div>
+        </div>
+        <!-- The FOSSGIS usage terms ask for the OSM credit and a link to
+             fixthemap wherever the routing service is used (A-1, step 0). -->
+        <p class="menu-text route-credit">
+          <span data-i18n="routeCreditLead">Wege berechnet mit</span>
+          <a href="https://routing.openstreetmap.de/about.html" rel="noopener">OSRM (FOSSGIS)</a>,
+          <span data-i18n="routeCreditData">Daten</span> © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a>-Mitwirkende
+          (<a href="https://opendatacommons.org/licenses/odbl/" rel="noopener">ODbL</a>) ·
+          <a href="https://www.openstreetmap.org/fixthemap" rel="noopener" data-i18n="routeCreditFix">Fehler melden</a>
+        </p>
+      </section>
     </dialog>
 
     <script src="vendor/leaflet/leaflet.js"></script>

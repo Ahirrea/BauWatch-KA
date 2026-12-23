@@ -128,7 +128,9 @@ for (const [device, options] of [['desktop', {}], ['phone', PHONE]]) {
     await assertCentred(page, [49.0094, 8.4044], 'the Marktplatz'); // A-14/E13
 
     // #34: `display` set outside [open] shows a dialog nobody opened.
-    assert.equal(await page.$eval('#menu', (d) => getComputedStyle(d).display), 'none');
+    for (const id of ['#menu', '#route-dialog']) {
+      assert.equal(await page.$eval(id, (d) => getComputedStyle(d).display), 'none');
+    }
     // The dataset is third-party text: shown as text, never run as markup.
     assert.ok((await row(page, 'F-010').textContent()).includes(XSS_TITLE));
     await page.evaluate(() => document.querySelector('#liste li[data-key="id:F-010"] button').click());
@@ -161,6 +163,162 @@ test('start: without JavaScript the credits are there', { javaScriptEnabled: fal
   assert.ok(await page.locator('#attribution').isVisible());
   assert.ok(await page.locator('#map-credits a[href="impressum.html"]').isVisible());
   assert.ok(await page.locator('#map-credits a[href="datenschutz.html"]').isVisible());
+  assert.ok(!(await page.locator('#quick').isVisible()), 'buttons that do nothing');
+});
+
+// --- The buttons on the map (A-21) -------------------------------------------------
+
+/** What a tap in the middle of the element would hit is the element itself. */
+const onTop = (page, selector) =>
+  page.$eval(selector, (e) => {
+    const r = e.getBoundingClientRect();
+    return e.contains(document.elementFromPoint((r.left + r.right) / 2, (r.top + r.bottom) / 2));
+  });
+const routeName = (page) => page.getAttribute('#route-btn', 'aria-label');
+
+// Phones upright and landscape, the narrowest side panel layout, desktop.
+const SIZES = [[320, 640], [360, 640], [399, 800], [414, 800], [568, 320], [667, 375], [740, 360], [900, 700], [1280, 760]];
+for (const lang of ['de', 'en']) {
+  test(`buttons (${lang}): free on every layout, clear of search bar, zoom and edge (A-21/E6)`, {}, async ({ page, site }) => {
+    await openMap(page, site);
+    await page.evaluate((l) => document.querySelector(`[data-lang="${l}"]`).click(), lang);
+    for (const [width, height] of SIZES) {
+      await page.setViewportSize({ width, height });
+      await settled(page);
+      const at = `${width} × ${height}`;
+      const boxes = await page.evaluate(() =>
+        Object.fromEntries(
+          [...document.querySelectorAll('.quick-btn:not([hidden]), #searchbar, .leaflet-control-zoom, #panel')].map((e) => {
+            const { left, top, right, bottom } = e.getBoundingClientRect();
+            return [e.id || 'zoom', { left, top, right, bottom }];
+          })
+        )
+      );
+      const buttons = Object.keys(boxes).filter((id) => id.endsWith('-btn'));
+      assert.ok(buttons.includes('route-btn'));
+      for (const id of buttons) {
+        const b = boxes[id];
+        assert.ok(b.left >= 0 && b.right <= width, `${at}: ${id} leaves the screen`);
+        assert.ok(await onTop(page, `#${id}`), `${at}: ${id} is covered`);
+        for (const [other, o] of Object.entries(boxes)) {
+          if (other === id) continue;
+          const apart = b.right <= o.left || o.right <= b.left || b.bottom <= o.top || o.bottom <= b.top;
+          assert.ok(apart, `${at}: ${id} overlaps ${other}`);
+        }
+      }
+    }
+    // Desktop, panel collapsed: one line with "Liste anzeigen".
+    await page.click('#panel-collapse');
+    await settled(page);
+    const [open, quick] = await Promise.all([page.locator('#panel-open').boundingBox(), page.locator('#quick').boundingBox()]);
+    assert.ok(open.x + open.width <= quick.x, '"Liste anzeigen" lies under the buttons');
+    assert.ok(await onTop(page, '#panel-open'));
+  });
+}
+
+test('buttons: a full sheet takes them out of the tab order (A-21/E6)', PHONE, async ({ page, site }) => {
+  await openMap(page, site);
+  const focusable = () => page.$eval('#route-btn', (b) => (b.focus(), document.activeElement === b));
+  assert.ok(await focusable());
+  await page.tap('#sheet-handle');
+  await settled(page);
+  await page.tap('#sheet-handle');
+  await settled(page);
+  assert.equal(await sheetState(page), 'full');
+  await page.evaluate(() => document.activeElement.blur());
+  assert.ok(!(await focusable()));
+});
+
+for (const [device, options] of [['desktop', {}], ['phone', PHONE]]) {
+  test(`buttons (${device}): a popup never opens under them (A-21)`, options, async ({ page, site }) => {
+    await openMap(page, site);
+    // The marker right below the buttons: its popup needs the space they take.
+    await page.evaluate((ll) => {
+      const map = window.__map;
+      const r = document.getElementById('route-btn').getBoundingClientRect();
+      const p = map.latLngToContainerPoint(ll);
+      map.panBy([p.x - (r.left + r.right) / 2, p.y - r.bottom - 30], { animate: false });
+    }, siteOf('F-001').latLon);
+    await page.evaluate(() => document.querySelector('#liste li[data-key="id:F-001"] button').click());
+    await assertPopupVisible(page, 'F-001');
+  });
+
+  test(`route (${device}): the button sets up, manages and brings back, and says so (A-21/E3)`, options, async ({ page, site }) => {
+    await openMap(page, site);
+    const button = page.locator('#route-btn');
+    const dialog = page.locator('#route-dialog');
+    const filled = () => button.evaluate((b) => b.classList.contains('is-active'));
+    const focused = () => page.evaluate(() => document.activeElement.id);
+    assert.equal(await routeName(page), 'Mein Arbeitsweg einrichten');
+    assert.ok(!(await filled()));
+    assert.equal(await page.locator('#menu .route-section').count(), 0); // one entry, not two
+
+    // Every way out returns focus to the button.
+    const outside = { x: 5, y: (page.viewportSize().height * 3) / 4 };
+    for (const close of [
+      () => page.keyboard.press('Escape'),
+      () => dialog.locator('.menu-head button').click(),
+      () => page.mouse.click(outside.x, outside.y),
+    ]) {
+      await button.click();
+      assert.equal(await focused(), 'route-start');
+      await close();
+      await dialog.waitFor({ state: 'hidden' });
+      assert.equal(await focused(), 'route-btn');
+    }
+
+    // Enter in the field, not a click: that one reports the point 0/0, which
+    // must not count as a click beside the dialog.
+    await button.click();
+    await page.fill('#route-start', 'Startweg 12');
+    await page.fill('#route-ziel', 'Zielweg');
+    await page.press('#route-ziel', 'Enter');
+    await page.locator('#route-row.is-shown').waitFor();
+    assert.equal(await routeName(page), 'Mein Arbeitsweg ändern oder ausblenden');
+    assert.ok(await filled());
+
+    await button.click();
+    await page.click('#route-hide-saved');
+    assert.ok(!(await dialog.isVisible()));
+    assert.equal(await page.locator('path.m-route').count(), 0);
+    assert.equal(await routeName(page), 'Mein Arbeitsweg anzeigen');
+    assert.ok(!(await filled()));
+
+    await button.click();
+    await page.locator('path.m-route').waitFor();
+    assert.ok(!(await dialog.isVisible()), 'bringing the route back asks something');
+    await page.evaluate(() => document.querySelector('[data-lang="en"]').click());
+    assert.equal(await routeName(page), 'My commute: change or hide');
+  });
+}
+
+test('route: closing the dialog drops the request (A-21/E7)', {}, async ({ page, site, outside }) => {
+  await openMap(page, site);
+  let answer;
+  outside.holdSearch = new Promise((resolve) => (answer = resolve));
+  await page.click('#route-btn');
+  await page.fill('#route-start', 'Startweg 12');
+  await page.fill('#route-ziel', 'Zielweg');
+  const answered = page.waitForResponse(/nominatim/);
+  await page.click('#route-submit');
+  await page.keyboard.press('Escape');
+  answer();
+  await (await answered).finished();
+  outside.holdSearch = null;
+  // Again, now in the second's pause between start and destination.
+  await page.click('#route-btn');
+  const again = page.waitForResponse(/nominatim/);
+  await page.click('#route-submit');
+  await (await again).finished();
+  await page.keyboard.press('Escape');
+  await page.waitForTimeout(1500);
+  assert.equal(outside.nominatim.length, 2, 'the destination was still asked for');
+  assert.deepEqual(outside.routing, []);
+  assert.deepEqual(await storage(page), {});
+  assert.deepEqual(await listedIds(page), ALL_IDS);
+  // The form is free again.
+  await setUpRoute(page);
+  assert.deepEqual(await listedIds(page), ON_ROUTE_BY_BIKE);
 });
 
 test('start: after a failed load the error stays', { files: { 'data/baustellen.geojson': 503 }, expectsErrors: true }, async ({ page, site }) => {
@@ -457,7 +615,7 @@ test('search: a place in Karlsruhe, never its namesake or a town next door (#84)
 
 test('route: a destination outside Karlsruhe is not found, and no route is asked for (#84)', {}, async ({ page, site, outside }) => {
   await openMap(page, site);
-  await page.click('#menu-btn');
+  await page.click('#route-btn');
   await page.fill('#route-start', 'Marktplatz 1');
   await page.fill('#route-ziel', 'Rheinstetten');
   await page.click('#route-submit');
@@ -469,7 +627,7 @@ test('route: a destination outside Karlsruhe is not found, and no route is asked
 });
 
 async function setUpRoute(page) {
-  await page.click('#menu-btn');
+  await page.click('#route-btn');
   await page.fill('#route-start', 'Startweg 12');
   await page.fill('#route-ziel', 'Zielweg');
   await page.click('#route-submit');
@@ -481,7 +639,7 @@ test('route: set up, kept on the device only, hidden and deleted (A-1)', {}, asy
   await openMap(page, site);
   assert.deepEqual(await storage(page), {});
   await setUpRoute(page);
-  assert.ok(!(await page.locator('#menu').isVisible()));
+  assert.ok(!(await page.locator('#route-dialog').isVisible()));
   assert.deepEqual(outside.routing.map((p) => p.split('/')[1]), ['routed-bike']);
   assert.deepEqual(await listedIds(page), ON_ROUTE_BY_BIKE); // in travel order
   assert.equal(await text(page, '#route-summary'), 'Auf deinem Weg: 3 Baustellen, davon 1 Vollsperrung');
@@ -509,15 +667,17 @@ test('route: set up, kept on the device only, hidden and deleted (A-1)', {}, asy
   await page.click('#route-hide');
   assert.equal(await page.locator('path.m-route').count(), 0);
   assert.deepEqual(await storage(page), saved);
-  await page.click('#menu-btn');
-  await page.click('#route-show');
+  await page.click('#route-btn'); // brings it back without a dialog (A-21/E3)
   await page.selectOption('#filter-district', siteOf('F-005').district);
   assert.equal(await page.locator('path.m-route').count(), 0);
   assert.deepEqual(await storage(page), saved);
 
-  await page.click('#menu-btn');
+  await page.click('#route-btn');
+  await page.locator('path.m-route').waitFor();
+  await page.click('#route-btn');
   await page.click('#route-delete');
   assert.deepEqual(await storage(page), {});
+  assert.ok(await page.locator('#route-start').isVisible(), 'the dialog does not offer a new route');
 });
 
 test('route: without the routing service a straight line that says so', { expectsErrors: true }, async ({ page, site, outside }) => {

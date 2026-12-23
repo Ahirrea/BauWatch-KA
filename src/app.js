@@ -247,6 +247,9 @@ state.theme = liesGespeichertesFarbschema();
 // Zustand der Knöpfe dazu — vor allem anderen, damit nichts kurz falsch
 // eingefärbt dasteht.
 wireThemeToggle();
+// The buttons on the map do nothing without this script, so it shows them
+// (A-21) — before the panel measures what the chrome covers.
+el('quick').hidden = false;
 // The panel first: it measures the chrome and reports what it covers, which
 // the map needs before its first view (A-14/E9, E13).
 initPanel({
@@ -286,7 +289,7 @@ function resetDistrict() {
 
 // "Mein Arbeitsweg" (A-1) is the third answer to "where" (E9): showing the
 // route clears the search and the district, and a search or a district hides
-// the route again — the saved route stays, the menu offers to show it.
+// the route again — the saved route stays, its button brings it back (A-21).
 function hideRoute() {
   state.routeShown = false;
   removeRouteLayer();

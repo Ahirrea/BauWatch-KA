@@ -263,18 +263,18 @@ than with it. It is the maintainer's to supply; no code depends on it.
 
 ## Definition of Done
 
-- [ ] A first-time visitor sees "Mein Arbeitsweg" without opening anything, on
+- [x] A first-time visitor sees "Mein Arbeitsweg" without opening anything, on
   phone and desktop.
-- [ ] The collapsed head is as high as before (122 px at 414 px), and the
+- [x] The collapsed head is as high as before (122 px at 414 px), and the
   filters on desktop have not moved.
-- [ ] E3's three states behave and are named as in the table.
-- [ ] The commute is gone from the ☰ menu; its dialog carries the routing
+- [x] E3's three states behave and are named as in the table.
+- [x] The commute is gone from the ☰ menu; its dialog carries the routing
   credit.
-- [ ] No overlap at the widths in the test plan, DE and EN.
-- [ ] Contrast of both button looks computed in light and dark.
-- [ ] `datenschutz.html`, `README.md`, notes and `CLAUDE.md` updated,
+- [x] No overlap at the widths in the test plan, DE and EN.
+- [x] Contrast of both button looks computed in light and dark.
+- [x] `datenschutz.html`, `README.md`, notes and `CLAUDE.md` updated,
   `CACHE_SHELL` bumped.
-- [ ] `npm test`, `npm run test:browser` and `npm run lint` green.
+- [x] `npm test`, `npm run test:browser` and `npm run lint` green.
 
 ## Implementation steps
 
@@ -286,3 +286,13 @@ than with it. It is the maintainer's to supply; no code depends on it.
 3. The button's three states, updated wherever `state.route` or
    `state.routeShown` changes.
 4. Strings, privacy wording, docs, `CACHE_SHELL`, new tests, screenshots.
+
+## Implementation notes (2026-12-23)
+
+- Built as specified; no decision had to be revised.
+- Contrast, light / dark: label on the plain button 17.4 / 14.0, its icon
+  9.1 / 6.1, label on the filled one 9.1 / 7.2.
+- A click on the backdrop had to be told apart from the click at 0/0 that Enter
+  in a field causes: `docs/notes/map-and-panel.md`, "The buttons on the map".
+- With one button in the row nothing collides under 400 px yet. The rule that
+  moves the zoom control below the row is needed from A-22 on.

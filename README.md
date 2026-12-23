@@ -173,9 +173,10 @@ A third job runs ESLint (#81): `npm install`, then `npm run lint`.
 
 ## Mein Arbeitsweg
 
-*(My commute, [A-1](docs/anforderungen/A-1-mein-arbeitsweg.md))* Open the
-☰ menu, enter start and destination (addresses in Karlsruhe), pick on foot,
-bike or car and press "Weg anzeigen". The page looks both addresses up at
+*(My commute, [A-1](docs/anforderungen/A-1-mein-arbeitsweg.md))* Tap
+"Mein Arbeitsweg" on the map ([A-21](docs/anforderungen/A-21-arbeitsweg-nach-vorn.md)),
+enter start and destination (addresses in Karlsruhe), pick on foot, bike or
+car and press "Weg anzeigen". The page looks both addresses up at
 Nominatim and asks the FOSSGIS routing service (`routing.openstreetmap.de`,
 OSRM) for the route, once. The route appears on the map with a band as wide
 as the corridor that counts (150 m on foot, 200 m by bike, 300 m by car),
@@ -187,8 +188,8 @@ answer, a straight line stands in, marked "grob geschätzt".
 The route is kept in the browser's `localStorage` (`bauwatch.arbeitsweg`,
 [ADR-008](docs/adr/ADR-008-arbeitsweg-speicherung.md)) and shown again on
 the next visit without asking any service, offline too. Nothing of it is
-sent anywhere afterwards. The × in the head line hides it, "Weg löschen" in
-the menu removes it. A radius search or a district hides the route, and
+sent anywhere afterwards. The × in the head line hides it, a tap on the button
+brings it back, "Weg löschen" in the button's window removes it. A radius search or a district hides the route, and
 showing the route clears them: one answer to "where" at a time. Public
 transport is not covered ([BACKLOG #19](docs/BACKLOG.md)).
 

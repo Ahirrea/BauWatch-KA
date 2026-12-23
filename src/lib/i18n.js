@@ -43,6 +43,7 @@ export const STRINGS = {
     // name says what the NEXT press does (E2), so it has three of them.
     menuButton: 'Menü',
     menuClose: 'Menü schließen',
+    dialogClose: 'Fenster schließen',
     menuSettings: 'Einstellungen',
     menuLanguage: 'Sprache',
     menuAbout: 'Über die Daten',
@@ -146,6 +147,15 @@ export const STRINGS = {
     listStatusRouteSuffix: ' auf deinem Weg',
     listStatusEmptyRoute: 'Keine Baustellen auf deinem Weg mit diesen Filtern.',
     routeTitle: 'Mein Arbeitsweg',
+    // The buttons on the map (A-21). The route button's name says what the next
+    // tap does and starts with its visible label (E3).
+    quickAriaLabel: 'Betrifft mich das?',
+    routeBtnSetup: 'Mein Arbeitsweg einrichten',
+    routeBtnShow: 'Mein Arbeitsweg anzeigen',
+    routeBtnManage: 'Mein Arbeitsweg ändern oder ausblenden',
+    // "Gespeichert", not "bleibt": the addresses do go to Nominatim and the
+    // routing service once.
+    routeLead: 'Zeigt bei jedem Öffnen sofort, ob auf deinem Weg gebaut wird. Gespeichert wird der Weg nur auf deinem Gerät.',
     routeStart: 'Start',
     routeZiel: 'Ziel',
     routeShow: 'Weg anzeigen',
@@ -247,6 +257,7 @@ export const STRINGS = {
 
     menuButton: 'Menu',
     menuClose: 'Close menu',
+    dialogClose: 'Close window',
     menuSettings: 'Settings',
     menuLanguage: 'Language',
     menuAbout: 'About the data',
@@ -343,6 +354,11 @@ export const STRINGS = {
     listStatusRouteSuffix: ' on your route',
     listStatusEmptyRoute: 'No construction sites on your route with these filters.',
     routeTitle: 'My commute',
+    quickAriaLabel: 'Does this affect me?',
+    routeBtnSetup: 'My commute: set up',
+    routeBtnShow: 'My commute: show',
+    routeBtnManage: 'My commute: change or hide',
+    routeLead: 'Shows on every visit whether there is construction on your route. The route is stored on your device only.',
     routeStart: 'Start',
     routeZiel: 'Destination',
     routeShow: 'Show route',

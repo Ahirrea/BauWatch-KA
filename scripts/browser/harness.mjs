@@ -251,12 +251,12 @@ export const sheetState = (page) => page.getAttribute('#panel', 'data-sheet');
 export const uncoveredMap = (page) =>
   page.evaluate(() => {
     const box = (id) => document.getElementById(id).getBoundingClientRect();
-    const [panel, bar, credits] = [box('panel'), box('searchbar'), box('map-credits')];
+    const [panel, bar, credits, quick] = [box('panel'), box('searchbar'), box('map-credits'), box('quick')];
     if (window.matchMedia('(min-width: 900px)').matches) {
-      return { left: panel.right, top: 0, right: window.innerWidth, bottom: credits.top };
+      return { left: panel.right, top: quick.bottom, right: window.innerWidth, bottom: credits.top };
     }
     const collapsed = document.getElementById('panel').dataset.sheet === 'collapsed';
-    return { left: 0, top: bar.bottom, right: window.innerWidth, bottom: collapsed ? credits.top : panel.top };
+    return { left: 0, top: Math.max(bar.bottom, quick.bottom), right: window.innerWidth, bottom: collapsed ? credits.top : panel.top };
   });
 
 /** Where a [lat, lon] sits on screen, relative to the middle of the uncovered map. */
