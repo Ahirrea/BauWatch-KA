@@ -1533,6 +1533,31 @@ row has room, while in the meta line it made 59 of 124 cards taller at 390 px.
 In the badge row it is one, with the longest of the 14 values. The text is the
 dataset's own and stays German in English, as in the statistics tab.
 
+### ✅ #84 The address search lands outside Karlsruhe
+Status: done (found while fixing #82, 2026-12-23)
+
+"Marktplatz 1" led to Rheinstetten, "Schloss" to the Regierungspräsidium. The
+search took Nominatim's first answer unchecked.
+**DoD:** a place that exists in Karlsruhe is found there, also if a
+neighbouring town has a namesake; a place that exists only outside gets "nicht
+gefunden"; search and "Mein Arbeitsweg" behave the same; still one request per
+search. (Label: `frontend`)
+
+**Done 2026-12-23.** Four causes, each measured against the live service:
+(1) the suffix ", Karlsruhe" also matches the *Landkreis* Karlsruhe, and the
+box reaches into its towns; `pickPlace()` (`src/lib/geocode.js`) now takes the
+first of up to 40 answers whose `address.city` is Karlsruhe. (2) With a comma
+before the city Nominatim does not return the palace for "Schloss" at all,
+without one it does. (3) "Ettlingen" found a motorway exit and "Schloss
+Ettlingen" a board beside the A 5, both on Karlsruhe ground; such signs no
+longer count. (4) The box ended at 48.95° N and cut off the south of the city,
+so "Palmbach" found nothing. The answer is asked for in German, because the
+browser's language can change how the city is spelled. Of 20 typical entries, 8
+were wrong before and none is now. A house number that OSM does not know in
+Karlsruhe leads to its street or square, and the label says so ("Marktplatz").
+Tests: real answers in `test-geocode.mjs`; the search and the route in the
+browser tests, where a namesake outside now comes first.
+
 ---
 
 ## Implementing elaborated requirements

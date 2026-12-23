@@ -4,32 +4,34 @@
 import { state } from './state.js';
 import { el } from './dom.js';
 import { placeLabel } from '../lib/format.js';
+import { pickPlace, placeQuery } from '../lib/geocode.js';
 import { RADIUS_KM } from './geo.js';
 import { formatKm, str } from './text.js';
 
 /**
- * One Nominatim lookup inside a box around Karlsruhe (`bounded=1`), so an
- * address outside the box finds nothing. Shared by the radius search and
- * "Mein Arbeitsweg" (A-1/E11), label included. Resolves to null when nothing
- * was found. `addressdetails` names the house number in the answer (#82).
+ * One Nominatim lookup for a place in Karlsruhe. Shared by the radius search
+ * and "Mein Arbeitsweg" (A-1/E11), label included. Resolves to null when the
+ * city has no such place, also if a neighbouring town has one (#84): the box
+ * reaches into those, so pickPlace() decides, and `limit` leaves it a choice.
+ * `addressdetails` names the house number (#82) and the city; in German, as
+ * the browser's own language could spell the city differently.
  */
 export async function geocode(query) {
-  // Bounding-Box grob um Karlsruhe, um Treffer zu fokussieren.
-  const viewbox = '8.28,49.10,8.55,48.95'; // left,top,right,bottom
+  // The city's extent, rounded outwards.
+  const viewbox = '8.27,49.10,8.55,48.94'; // left,top,right,bottom
   const url =
-    'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&addressdetails=1' +
-    '&countrycodes=de&bounded=1&viewbox=' +
+    'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=40&addressdetails=1' +
+    '&accept-language=de&countrycodes=de&bounded=1&viewbox=' +
     encodeURIComponent(viewbox) +
     '&q=' +
-    encodeURIComponent(query + ', Karlsruhe');
+    encodeURIComponent(placeQuery(query));
   // Hinweis: Der Browser sendet automatisch den Referer (unsere Seite) als
   // Identifikation gemäß Nominatim-Nutzungsrichtlinie; ein eigener User-Agent
   // lässt sich per fetch nicht setzen.
   const res = await fetch(url, { headers: { Accept: 'application/json' } });
   if (!res.ok) throw new Error(`Geocoding-Dienst antwortete mit ${res.status}`);
-  const data = await res.json();
-  if (!Array.isArray(data) || data.length === 0) return null;
-  const hit = data[0];
+  const hit = pickPlace(await res.json());
+  if (!hit) return null;
   return {
     center: [parseFloat(hit.lat), parseFloat(hit.lon)],
     label: placeLabel(hit, query),

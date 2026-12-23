@@ -114,11 +114,24 @@ export const HISTORY = [3, 2, 1, 0].map((n) => ({ ...historyEntry(SNAPSHOT), dat
 
 // --- The outside world -----------------------------------------------------------
 
-/** What Nominatim would answer (with addressdetails), by the first word of the query. */
+/**
+ * What Nominatim would answer (with addressdetails), best first, by the first
+ * word of the query. As in the live answers, a namesake in a neighbouring town
+ * can come first, and a motorway exit carries the name of the town it leads to.
+ */
 export const PLACES = {
-  Marktplatz: { lat: 49.0094, lon: 8.4044, name: 'Marktplatz', display_name: 'Marktplatz, Innenstadt-West, Karlsruhe', address: {} },
-  Startweg: { lat: 49.0093, lon: 8.37, name: '', display_name: '12, Startweg, Weststadt, Karlsruhe', address: { house_number: '12', road: 'Startweg' } },
-  Zielweg: { lat: 49.0093, lon: 8.435, name: 'Zielweg', display_name: 'Zielweg, Oststadt, Karlsruhe', address: { road: 'Zielweg' } },
+  Marktplatz: [
+    { lat: 48.9672, lon: 8.306, name: 'Bürgerhaus', display_name: 'Bürgerhaus, 1, Marktplatz, Rheinstetten, Landkreis Karlsruhe', address: { house_number: '1', road: 'Marktplatz', town: 'Rheinstetten', county: 'Landkreis Karlsruhe' } },
+    { lat: 49.0094, lon: 8.4044, name: 'Marktplatz', display_name: 'Marktplatz, Innenstadt-West, Karlsruhe', address: { city: 'Karlsruhe' } },
+  ],
+  Rheinstetten: [
+    { lat: 48.9685, lon: 8.3097, name: 'Rheinstetten', display_name: 'Rheinstetten, Landkreis Karlsruhe', address: { town: 'Rheinstetten', county: 'Landkreis Karlsruhe' } },
+  ],
+  Ettlingen: [
+    { lat: 48.9615, lon: 8.41, category: 'highway', type: 'motorway_junction', name: 'Ettlingen', display_name: 'Ettlingen, A 5, Rüppurr, Karlsruhe', address: { city: 'Karlsruhe' } },
+  ],
+  Startweg: [{ lat: 49.0093, lon: 8.37, name: '', display_name: '12, Startweg, Weststadt, Karlsruhe', address: { house_number: '12', road: 'Startweg', city: 'Karlsruhe' } }],
+  Zielweg: [{ lat: 49.0093, lon: 8.435, name: 'Zielweg', display_name: 'Zielweg, Oststadt, Karlsruhe', address: { road: 'Zielweg', city: 'Karlsruhe' } }],
 };
 
 /** A route from Startweg to Zielweg, west to east, [lon, lat]. */

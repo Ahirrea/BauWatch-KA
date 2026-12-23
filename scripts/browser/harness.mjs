@@ -125,8 +125,13 @@ async function fakeOutside(context, origin) {
         const q = url.searchParams.get('q') ?? '';
         outside.nominatim.push(q);
         if (outside.holdSearch) await outside.holdSearch;
-        const hit = PLACES[q.split(/[\s,]/)[0]];
-        return json(route, hit ? [hit] : []);
+        const hits = structuredClone(PLACES[q.split(/[\s,]/)[0]] ?? []);
+        // Without a language of its own the request gets the browser's, and
+        // with it other spellings of the city.
+        if (url.searchParams.get('accept-language') !== 'de') {
+          for (const { address } of hits) if (address.city) address.city = 'Карлсруэ';
+        }
+        return json(route, hits.slice(0, Number(url.searchParams.get('limit') ?? 10)));
       }
       if (url.host === 'routing.openstreetmap.de') {
         outside.routing.push(url.pathname);

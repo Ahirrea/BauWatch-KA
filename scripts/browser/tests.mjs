@@ -369,7 +369,7 @@ test('selection (phone): a full sheet steps down and the popup is free (A-14/E9)
 
 // --- Where: search, district, route, "Neu" ----------------------------------------
 
-const MARKTPLATZ = [PLACES.Marktplatz.lat, PLACES.Marktplatz.lon];
+const MARKTPLATZ = [PLACES.Marktplatz[1].lat, PLACES.Marktplatz[1].lon];
 
 for (const [device, options] of [['desktop', {}], ['phone', PHONE]]) {
   test(`search (${device}): the radius, nearest first, centred in the free map`, options, async ({ page, site, outside }) => {
@@ -427,6 +427,45 @@ test('search: a house number is named with its street, not alone (#82)', {}, asy
   await page.locator('#search-reset').waitFor();
   assert.equal(await text(page, '#search-status'), 'Umkreis 1,5 km um „Startweg 12".');
   assert.match(await text(page, '#list-status'), / · Umkreis um „Startweg 12"$/);
+});
+
+test('search: a place in Karlsruhe, never its namesake or a town next door (#84)', {}, async ({ page, site, outside }) => {
+  await openMap(page, site);
+  await page.fill('#search-input', 'Marktplatz 1');
+  await page.press('#search-input', 'Enter');
+  await page.locator('#search-reset').waitFor();
+  await assertCentred(page, MARKTPLATZ, 'the square in Karlsruhe');
+  assert.equal(await text(page, '#search-status'), 'Umkreis 1,5 km um „Marktplatz".');
+  assert.equal(outside.nominatim.length, 1);
+  await page.click('#search-reset');
+  await settled(page);
+
+  // Only outside the city, and a motorway exit in it that is named after a town.
+  const before = await camera(page);
+  for (const [n, elsewhere] of ['Rheinstetten', 'Ettlingen'].entries()) {
+    await page.fill('#search-input', elsewhere);
+    await page.press('#search-input', 'Enter');
+    await page.locator('#search-status.is-error').waitFor();
+    assert.equal(await text(page, '#search-status'), 'Adresse in Karlsruhe nicht gefunden. Bitte genauer angeben.');
+    assert.equal(outside.nominatim.length, n + 2);
+    assert.equal(await page.locator('path.m-search').count(), 0);
+    assert.deepEqual(await camera(page), before);
+    assert.deepEqual(await listedIds(page), ALL_IDS);
+    await openMap(page, site);
+  }
+});
+
+test('route: a destination outside Karlsruhe is not found, and no route is asked for (#84)', {}, async ({ page, site, outside }) => {
+  await openMap(page, site);
+  await page.click('#menu-btn');
+  await page.fill('#route-start', 'Marktplatz 1');
+  await page.fill('#route-ziel', 'Rheinstetten');
+  await page.click('#route-submit');
+  await page.locator('#route-ziel[aria-invalid]').waitFor();
+  assert.equal(await text(page, '#route-ziel-msg'), 'Nicht gefunden. Nur Adressen in Karlsruhe.');
+  assert.equal(await text(page, '#route-start-msg'), '');
+  assert.deepEqual(outside.routing, []);
+  assert.deepEqual(await storage(page), {});
 });
 
 async function setUpRoute(page) {
