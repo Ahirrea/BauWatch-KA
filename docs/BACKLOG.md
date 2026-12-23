@@ -81,3 +81,33 @@ a decimal point. The status line writes "1,5 km" through `formatKm()` since
 #68.
 **DoD:** the badge reads "0,1 km" in German and "0.1 km" in English, always
 with one decimal, and a browser test covers both. (Label: `frontend`)
+
+### ⬜ #87 Start dates appear to be one day early
+Status: needs-triage (found while measuring for A-24; the raw values are unseen)
+
+Of the 651 cases that appeared between 2026-07-21 and 2026-12-23, none showed up
+on its `von` or before, and 560 exactly one day after it. 409 of all 837 cases
+"start" on a Sunday. `bis` looks right: 141 cases end on the last day of a month,
+and cases vanish the day after.
+
+**Likely cause, not proven:** the WFS sends local midnight as a UTC timestamp
+(`…T22:00:00Z`), and `toIso()` in `scripts/build-data.mjs` takes the calendar day
+on a UTC runner. The WFS is blocked in cloud sessions, so the raw values need an
+inspection step in an Action run (`docs/notes/data-pipeline.md`).
+**DoD:** the raw format of both dates is recorded in the note; `von` is the day the
+city means, on a runner in any time zone, with a test on the raw format; `bis` is
+unchanged. The first run after the fix changes nearly every case: it must not
+flood the "Neu" tab and the feed. (Label: `data`)
+
+### ⬜ #88 Long bars in the statistics tab are cut off
+Status: ready-for-agent (found while preparing A-24)
+
+`barsHtml()` in `src/ui/stats.js` sets the width as a share of the whole track, and
+`.stats-bar` in `src/shell.css` caps it at `calc(100% - 2.5rem)` to leave room for the
+number. At 414 px the cap is 156 of 196 px. Every bar above about 80 % of the largest
+value is therefore drawn equally long, and the others are too long next to it: on
+2026-12-23, 34 sites got 148 px next to 156 px for 45. The printed numbers are right.
+**Fix:** scale the share to the space that is left, such as
+`calc((100% - 2.5rem) * share)`, and drop the cap.
+**DoD:** a browser test compares bar widths with their values at 414 and 1280 px. A-24
+draws shares with the same bars and needs this first. (Label: `frontend`)
