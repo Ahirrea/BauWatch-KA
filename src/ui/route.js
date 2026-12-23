@@ -12,6 +12,7 @@ import { el, prefersReducedMotion } from './dom.js';
 import { str } from './text.js';
 import { geocode } from './search.js';
 import { wireDialog } from './menu.js';
+import { pickPlaceOnMap, placeName } from './pick.js';
 import { fitInVisibleArea, getMap } from './map.js';
 import { summarize } from '../lib/stats.js';
 import {
@@ -273,6 +274,14 @@ let editing = false;
 let formMessage = null; // () => string, kept for the language switch (#68)
 let formError = false;
 const fieldMessage = { start: null, ziel: null };
+// The place a field stands for, a tapped point or an end of the saved route,
+// until someone types in it (A-23/E7). Only typed text is looked up.
+const fieldPlace = { start: null, ziel: null };
+
+function setFieldPlace(field, place) {
+  fieldPlace[field] = place;
+  el(`route-${field}`).value = place ? placeName(place) : '';
+}
 
 function setFormStatus(message, { error = false } = {}) {
   formMessage = message;
@@ -303,7 +312,8 @@ function syncModusButtons() {
 // Nominatim and the routing service. A saved route still works (E15).
 function syncOnline() {
   const offline = !navigator.onLine;
-  for (const id of ['route-start', 'route-ziel', 'route-submit']) el(id).disabled = offline || (busy && id === 'route-submit');
+  for (const id of ['route-start', 'route-ziel', 'route-start-map', 'route-ziel-map']) el(id).disabled = offline;
+  el('route-submit').disabled = offline || busy;
   document.querySelectorAll('#route-modus button').forEach((b) => (b.disabled = offline));
   el('route-offline').hidden = !offline;
 }
@@ -316,8 +326,8 @@ function syncRouteSection() {
   el('route-saved').hidden = showForm;
   el('route-cancel').hidden = !(hasRoute && editing);
   if (hasRoute) {
-    el('route-saved-start').textContent = state.route.start.label;
-    el('route-saved-ziel').textContent = state.route.ziel.label;
+    el('route-saved-start').textContent = placeName(state.route.start);
+    el('route-saved-ziel').textContent = placeName(state.route.ziel);
     el('route-saved-modus').textContent = modusLabel(state.route.modus);
     el('route-hide-saved').hidden = !state.routeShown;
     const notes = [];
@@ -333,7 +343,10 @@ function syncRouteSection() {
 /** Writes the section's messages again in the current language (#68). */
 export function refreshRouteTexts() {
   setFormStatus(formMessage, { error: formError });
-  for (const field of ['start', 'ziel']) setFieldMessage(field, fieldMessage[field]);
+  for (const field of ['start', 'ziel']) {
+    setFieldMessage(field, fieldMessage[field]);
+    if (fieldPlace[field]) setFieldPlace(field, fieldPlace[field]);
+  }
   if (el('route-form')) syncRouteSection();
 }
 
@@ -355,7 +368,7 @@ async function submit(e) {
   setFormStatus(() => str('routeStatusSearching'));
   try {
     const t0 = Date.now();
-    const startHit = await geocode(startQ);
+    const startHit = fieldPlace.start ?? (await geocode(startQ));
     if (mySeq !== seq) return;
     if (!startHit) {
       setFieldMessage('start', () => str('routeFieldNotFound'));
@@ -363,10 +376,10 @@ async function submit(e) {
       el('route-start').focus();
       return;
     }
-    await sleep(Math.max(0, NOMINATIM_GAP_MS - (Date.now() - t0)));
+    if (!fieldPlace.start && !fieldPlace.ziel) await sleep(Math.max(0, NOMINATIM_GAP_MS - (Date.now() - t0)));
     // Closed meanwhile: the destination is not even asked for (A-21/E7).
     if (mySeq !== seq) return;
-    const zielHit = await geocode(zielQ);
+    const zielHit = fieldPlace.ziel ?? (await geocode(zielQ));
     if (mySeq !== seq) return;
     if (!zielHit) {
       setFieldMessage('ziel', () => str('routeFieldNotFound'));
@@ -391,8 +404,8 @@ async function submit(e) {
     }
     if (mySeq !== seq) return;
     const entry = makeArbeitsweg({
-      start: { label: startHit.label, center: startHit.center },
-      ziel: { label: zielHit.label, center: zielHit.center },
+      start: startHit,
+      ziel: zielHit,
       modus,
       coordinates,
       quelle,
@@ -434,6 +447,23 @@ function openRouteDialog() {
   if (!first.disabled) first.focus();
 }
 
+/** "Auf der Karte" at a field: off to the map, and back with the form as it was. */
+async function chooseOnMap(field) {
+  const dialog = el('route-dialog');
+  const other = field === 'start' ? 'ziel' : 'start';
+  dialog.close();
+  const place = await pickPlaceOnMap({ field, place: fieldPlace[field], other: fieldPlace[other] });
+  if (place) {
+    setFieldPlace(field, place);
+    setFieldMessage(field, null);
+  }
+  syncOnline();
+  dialog.showModal();
+  // Never into a text field: that would open the phone's keyboard.
+  const next = !place ? `route-${field}-map` : el(`route-${other}`).value.trim() ? 'route-submit' : `route-${other}-map`;
+  el(next).focus();
+}
+
 /**
  * Wires the button, the dialog and the head line's ×. `onShow()` runs after a
  * route was set up or the button brought it back, `onHide()` after the × or
@@ -450,7 +480,14 @@ export function wireRoute({ onShow, onHide, onDelete }) {
     })
   );
   for (const field of ['start', 'ziel']) {
-    el(`route-${field}`).addEventListener('input', () => {
+    const input = el(`route-${field}`);
+    // A point's name is no address to edit: the first letter replaces it.
+    input.addEventListener('focus', () => {
+      if (fieldPlace[field]?.punkt) input.select();
+    });
+    el(`route-${field}-map`).addEventListener('click', () => chooseOnMap(field));
+    input.addEventListener('input', () => {
+      fieldPlace[field] = null;
       if (fieldMessage[field]) setFieldMessage(field, null);
     });
   }
@@ -471,8 +508,8 @@ export function wireRoute({ onShow, onHide, onDelete }) {
   });
   el('route-change').addEventListener('click', () => {
     editing = true;
-    el('route-start').value = state.route?.start.label ?? '';
-    el('route-ziel').value = state.route?.ziel.label ?? '';
+    setFieldPlace('start', state.route?.start ?? null);
+    setFieldPlace('ziel', state.route?.ziel ?? null);
     modusChoice = state.route?.modus ?? modusChoice;
     syncRouteSection();
     el('route-start').focus();
@@ -487,8 +524,8 @@ export function wireRoute({ onShow, onHide, onDelete }) {
     forgetSavedRoute();
     state.route = null;
     editing = false;
-    el('route-start').value = '';
-    el('route-ziel').value = '';
+    setFieldPlace('start', null);
+    setFieldPlace('ziel', null);
     handlers.onDelete();
     syncRouteSection();
     el('route-start').focus();

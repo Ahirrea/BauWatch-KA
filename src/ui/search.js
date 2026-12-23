@@ -45,6 +45,8 @@ let searchBusy = false;
 // is dropped: a district chosen while Nominatim was still answering would
 // otherwise be replaced by the late search (#51).
 let searchSeq = 0;
+// Whether an answer is still awaited, for an address or a position.
+let pending = false;
 
 // The status line's current message, kept as a function so a language switch
 // can write it again in the new language (#68) — written once, it stayed
@@ -109,6 +111,7 @@ export function syncNearButton() {
  */
 async function searchNearby(onResult) {
   const seq = ++searchSeq;
+  pending = true;
   // An address still being looked up is dropped, and its lock with it.
   searchBusy = false;
   syncOnline();
@@ -119,12 +122,14 @@ async function searchNearby(onResult) {
     position = await locate();
   } catch (err) {
     if (seq !== searchSeq) return;
+    pending = false;
     // Offline there is no address search to point to.
     if (err.code === DENIED) say(() => (navigator.onLine ? str('nearStatusDenied') : str('nearStatusDeniedOffline')), true);
     else say(() => (navigator.onLine ? str('nearStatusUnavailable') : str('nearStatusUnavailableOffline')), true);
     return;
   }
   if (seq !== searchSeq) return;
+  pending = false;
   const { lat, lon, accuracyM } = position;
   const verdict = judgePosition(position, state.districts);
   if (verdict === 'inaccurate') {
@@ -171,6 +176,7 @@ export function wireSearch({ onResult, onReset }) {
     const q = input.value.trim();
     if (!q || searchBusy) return;
     const seq = ++searchSeq;
+    pending = true;
     searchBusy = true;
     btn.disabled = true;
     showStatus(() => str('searchStatusSearching'));
@@ -193,6 +199,7 @@ export function wireSearch({ onResult, onReset }) {
       // A stale search leaves the busy flag alone: clearSearch() released it,
       // and a newer search may hold it by now.
       if (seq === searchSeq) {
+        pending = false;
         searchBusy = false;
         syncOnline();
       }
@@ -214,6 +221,19 @@ export function wireSearch({ onResult, onReset }) {
 }
 
 /**
+ * Drops an answer still awaited and leaves a search on screen alone: whoever
+ * starts choosing a point on the map (A-23) has moved on.
+ */
+export function dropPendingSearch() {
+  if (!pending) return;
+  searchSeq++;
+  pending = false;
+  searchBusy = false;
+  showStatus(null);
+  syncOnline();
+}
+
+/**
  * Clears the search — state, field, status and reset button — without moving
  * the map. A district choice replaces the search this way (A-17/E5); the
  * reset button adds the camera move on top.
@@ -222,6 +242,7 @@ export function clearSearch() {
   // Drops a search still waiting for Nominatim as well (#51), and frees the
   // button it was holding.
   searchSeq++;
+  pending = false;
   searchBusy = false;
   state.search = null;
   el('search-reset').hidden = true;

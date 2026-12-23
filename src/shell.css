@@ -101,9 +101,18 @@ html:has(body.app) {
 .leaflet-districts-pane path.m-route-band {
   stroke: var(--map-search);
 }
-.leaflet-districts-pane path.m-route-end {
+.leaflet-districts-pane path.m-route-end,
+.leaflet-pick-pane path.m-route-end {
   stroke: #ffffff;
   fill: var(--map-search);
+}
+.m-pin path {
+  fill: var(--map-search);
+  stroke: #ffffff;
+  stroke-width: 2;
+}
+.m-pin circle {
+  fill: var(--surface);
 }
 
 /* Leaflet chrome on the tokens (#27). */
@@ -1155,6 +1164,34 @@ dialog.route-dialog::backdrop {
   font-size: 0.85rem;
   font-weight: 600;
 }
+.route-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.route-map-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 2.75rem;
+  padding: 0 0.3rem;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.route-map-btn svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.1;
+  stroke-linejoin: round;
+}
 .route-input {
   height: 2.75rem;
   padding: 0 0.6rem;
@@ -1170,6 +1207,7 @@ dialog.route-dialog::backdrop {
 }
 .route-input:disabled,
 .route-modus button:disabled,
+.route-map-btn:disabled,
 .route-btn:disabled {
   opacity: 0.55;
   cursor: not-allowed;
@@ -1239,6 +1277,88 @@ dialog.route-dialog::backdrop {
 }
 .route-credit a {
   color: var(--accent);
+}
+
+/* --- Choosing a point on the map (A-23) ----------------------------------------
+   The card stands alone: everything else that floats leaves, by visibility, so
+   it leaves the tab order too and keeps its measured size. The credits stay,
+   they are a licence condition. */
+body.is-picking :is(.panel, .map-bar, .update-banner, .skip-link) {
+  visibility: hidden;
+}
+/* Faded, so the streets can be read, and no target: a tap on a marker means
+   the place below it. More specific than Leaflet's own rule. */
+body.is-picking :is(.leaflet-overlay-pane, .leaflet-districts-pane) {
+  opacity: 0.35;
+}
+body.is-picking .leaflet-overlay-pane path.leaflet-interactive {
+  pointer-events: none;
+}
+body.is-picking #map {
+  cursor: crosshair;
+}
+/* `display` only while it is shown, or it would beat `hidden`. */
+.pick-card:not([hidden]) {
+  position: fixed;
+  z-index: 1000;
+  display: block;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0.9rem calc(1rem + env(safe-area-inset-right)) calc(1rem + env(safe-area-inset-bottom)) calc(1rem + env(safe-area-inset-left));
+  border-radius: 16px 16px 0 0;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 -1px 0 var(--border), var(--float-shadow);
+}
+.pick-card h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+/* Focus lands here to be read out; it is no control. */
+.pick-card h2:focus {
+  outline: none;
+}
+.pick-card p {
+  margin: 0.2rem 0 0.6rem;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+.pick-card p.is-error {
+  color: var(--red);
+}
+@media (max-width: 899px) {
+  body.is-picking .map-credits {
+    bottom: var(--pick-height, 9rem);
+  }
+}
+@media (min-width: 900px) {
+  .pick-card:not([hidden]) {
+    top: 0.75rem;
+    left: 0.75rem;
+    right: auto;
+    bottom: auto;
+    width: 25rem;
+    border-radius: 14px;
+    box-shadow: var(--float-shadow);
+  }
+}
+/* Landscape phones: text and buttons side by side, the map is low enough. */
+@media (min-width: 560px) and (max-width: 899px) and (max-height: 499px) {
+  .pick-card:not([hidden]) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.6rem;
+  }
+  .pick-card p {
+    margin-bottom: 0;
+  }
+  .pick-card .route-actions {
+    flex: none;
+    margin-top: 0;
+  }
 }
 
 /* --- Buttons on the map (A-21) -------------------------------------------------
@@ -1601,7 +1721,8 @@ dialog.route-dialog::backdrop {
   .searchbar,
   .map-credits,
   .quick-btn,
-  .panel-open {
+  .panel-open,
+  .pick-card {
     border: 1px solid CanvasText;
   }
 }

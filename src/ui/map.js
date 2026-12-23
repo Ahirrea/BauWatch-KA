@@ -26,6 +26,9 @@ let searchLayer;
 let districtLayer;
 const markerById = new Map(); // key -> Leaflet-Marker
 const areaById = new Map(); // key -> Leaflet-Layer der Fläche (A-7)
+// Above areas and markers, below the popups: the pin of A-23 and the route's
+// other end while a point is chosen.
+const PICK_PANE = 'pick';
 let handlers = { onSelect: () => {}, onHover: () => {} };
 // What the floating chrome covers (A-14/E9), from src/ui/panel.js — the
 // popups' autoPan keeps clear of it, and views are centred in what is left.
@@ -53,6 +56,7 @@ export function initMap({ onSelect, onHover }) {
   // pane (400), so areas and markers always lie on top of it.
   map.createPane('districts').style.zIndex = '390';
   districtLayer = L.layerGroup().addTo(map);
+  map.createPane(PICK_PANE).style.zIndex = '620';
   return map;
 }
 
@@ -296,4 +300,71 @@ export function drawSearchCircle(center) {
 
 export function clearSearchCircle() {
   searchLayer.clearLayers();
+}
+
+// --- A point by a tap (A-23) ---------------------------------------------------
+
+const PIN_SVG =
+  '<svg viewBox="0 0 34 44" aria-hidden="true"><path d="M17 42C17 42 31 26 31 16A14 14 0 1 0 3 16C3 26 17 42 17 42Z"/><circle cx="17" cy="16" r="5"/></svg>';
+
+/**
+ * Makes a tap on the map mean "here" until `stop()`. The tiers below are faded
+ * and take no pointer events through `body.is-picking` (src/shell.css), so a
+ * tap on a marker arrives here too. `onTap([lat, lon])` hears every tap;
+ * `setPin()` shows the point and, below `zoom`, brings the map closer once
+ * (E3). `stop()` puts back the view from before (E6).
+ */
+export function startPicking({ pin, other, onTap }) {
+  const before = { center: map.getCenter(), zoom: map.getZoom() };
+  const layer = L.layerGroup().addTo(map);
+  // The dot of "In meiner Nähe" is the device's position. It is no offer.
+  const hidesLocation = Boolean(state.search?.location);
+  if (hidesLocation) searchLayer.remove();
+  map.closePopup();
+  if (other) {
+    L.circleMarker(other, {
+      pane: PICK_PANE,
+      interactive: false,
+      className: 'm-route-end',
+      radius: 6,
+      weight: 2,
+      fillOpacity: 1,
+    }).addTo(layer);
+  }
+  // From the call on, not from `_animatingZoom`: Leaflet starts the animation
+  // one frame later, and whoever leaves in between would be zoomed in after all.
+  let zooming = false;
+  const inFlight = () => zooming || map._animatingZoom;
+  let marker = null;
+  const setPin = (center, { zoom = 0, animate = false } = {}) => {
+    if (marker) marker.setLatLng(center);
+    else {
+      const icon = L.divIcon({ className: 'm-pin', html: PIN_SVG, iconSize: [34, 44], iconAnchor: [17, 42] });
+      marker = L.marker(center, { icon, pane: PICK_PANE, interactive: false, keyboard: false }).addTo(layer);
+    }
+    if (map.getZoom() < zoom) {
+      zooming = true;
+      map.once('zoomend', () => (zooming = false));
+      setViewInVisibleArea(center, zoom, { animate });
+    }
+  };
+  if (pin) setPin(pin);
+  const tapped = (e) => {
+    // While the map is still zooming, the place under the finger is not settled.
+    if (!inFlight()) onTap([e.latlng.lat, e.latlng.lng]);
+  };
+  map.on('click', tapped);
+  return {
+    setPin,
+    stop() {
+      map.off('click', tapped);
+      layer.remove();
+      if (hidesLocation) searchLayer.addTo(map);
+      // The exact view from before, so no visible-area arithmetic. A zoom still
+      // in flight would end after this and overwrite it, so it goes first.
+      const restore = () => map.setView(before.center, before.zoom, { animate: false });
+      if (inFlight()) map.once('zoomend', restore);
+      else restore();
+    },
+  };
 }

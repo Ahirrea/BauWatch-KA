@@ -103,7 +103,7 @@
                   <code>tile.openstreetmap.org</code> (OpenStreetMap Foundation)
                 </th>
                 <td>automatisch beim Laden der Karte</td>
-                <td>IP-Adresse, Referer, angeforderte Kartenausschnitte (Kacheln) — nach „In meiner Nähe" die der Gegend um Ihren Standort</td>
+                <td>IP-Adresse, Referer, angeforderte Kartenausschnitte (Kacheln) — nach „In meiner Nähe" die der Gegend um Ihren Standort, beim Antippen von Start oder Ziel für „Mein Arbeitsweg" die um den angetippten Punkt</td>
                 <td>Anzeige der Karte</td>
                 <td>
                   <a href="https://osmfoundation.org/wiki/Privacy_Policy" rel="noopener">OSMF-Datenschutzerklärung</a>
@@ -125,7 +125,7 @@
                   <code>nominatim.openstreetmap.org</code> (OpenStreetMap Foundation) — „Mein Arbeitsweg"
                 </th>
                 <td><strong>nur</strong> beim Klick auf „Weg anzeigen" im Fenster „Mein Arbeitsweg"</td>
-                <td>IP-Adresse, Referer und <strong>die eingegebenen Adressen von Start und Ziel</strong> (zwei Anfragen)</td>
+                <td>IP-Adresse, Referer und <strong>die eingegebenen Adressen von Start und Ziel</strong> (höchstens zwei Anfragen). Ein auf der Karte angetippter Punkt geht nicht an Nominatim.</td>
                 <td>Umrechnung von Start und Ziel in Koordinaten</td>
                 <td>
                   <a href="https://osmfoundation.org/wiki/Privacy_Policy" rel="noopener">OSMF-Datenschutzerklärung</a>
@@ -155,7 +155,8 @@
           Autovervollständigung, die bei jedem Tastendruck anfragen würde.
           Dasselbe gilt für „Mein Arbeitsweg": Start und Ziel gehen nur beim
           Klick auf „Weg anzeigen" an Nominatim und an den Routing-Dienst des
-          FOSSGIS e.&nbsp;V.; ein gespeicherter Weg wird beim nächsten Besuch
+          FOSSGIS e.&nbsp;V., ein auf der Karte angetippter Punkt nur an den
+          Routing-Dienst; ein gespeicherter Weg wird beim nächsten Besuch
           von Ihrem Gerät gelesen und nicht erneut angefragt.
         </p>
 
@@ -224,8 +225,8 @@
         <p>
           Nur wenn Sie über „Mein Arbeitsweg" einen Weg einrichten, kommt ein dritter
           Schlüssel dazu: <code>bauwatch.arbeitsweg</code>. Er enthält, was
-          Sie eingegeben haben — Start und Ziel als Adressbezeichnung und
-          Koordinaten —, das gewählte Verkehrsmittel und den berechneten
+          Sie eingegeben haben — Start und Ziel als Adressbezeichnung (bei
+          einem angetippten Punkt: als Stadtteil) und Koordinaten —, das gewählte Verkehrsmittel und den berechneten
           Wegverlauf, sonst nichts (kein Zeitstempel, kein Zähler). Weil Start
           und Ziel meist Wohnung und Arbeitsplatz sind, sind das Angaben über
           Sie. Dieser Eintrag <strong>bleibt auf Ihrem Gerät</strong>: Die Seite
@@ -250,7 +251,7 @@
           technisch fehlerfreien Bereitstellen und an der Darstellung dieser
           Seite. Die Adresssuche und die damit verbundene Übermittlung an
           Nominatim lösen Sie durch das Absenden des Suchformulars selbst aus,
-          ebenso die Übermittlung von Start und Ziel an Nominatim und an den
+          ebenso die Übermittlung von Start und Ziel an Nominatim (nur Adressen) und an den
           FOSSGIS-Routing-Dienst durch den Klick auf „Weg anzeigen" und die
           Standortabfrage durch das Antippen von „In meiner Nähe".
         </p>

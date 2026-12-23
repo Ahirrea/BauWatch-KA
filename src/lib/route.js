@@ -143,6 +143,14 @@ const isLatLon = (c) =>
   Array.isArray(c) && c.length === 2 && c.every(Number.isFinite) && Math.abs(c[0]) <= 90 && Math.abs(c[1]) <= 180;
 const isPlace = (p) => p && typeof p === 'object' && typeof p.label === 'string' && isLatLon(p.center);
 
+// A point tapped on the map carries `punkt: true` and its district as label
+// (A-23/E8). The version stays 1: without the field an entry reads as before.
+const placeOf = ({ label, center, punkt }) => ({
+  label,
+  center: [center[0], center[1]],
+  ...(punkt === true ? { punkt } : {}),
+});
+
 /**
  * The entry as ADR-008 allows it: exactly the fields needed to draw the route
  * again (no timestamp, no counter). Anything else — a missing field, an
@@ -158,8 +166,8 @@ export function parseArbeitsweg(value) {
   if (coordinates.length < 2 || coordinates.length !== route.coordinates.length) return null;
   return {
     version: ARBEITSWEG_VERSION,
-    start: { label: start.label, center: [start.center[0], start.center[1]] },
-    ziel: { label: ziel.label, center: [ziel.center[0], ziel.center[1]] },
+    start: placeOf(start),
+    ziel: placeOf(ziel),
     modus,
     route: { coordinates, quelle: route.quelle },
   };

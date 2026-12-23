@@ -177,6 +177,21 @@ check(
   parsed && Object.keys(parsed).sort().join() === 'modus,route,start,version,ziel'
 );
 check('extra fields are dropped, not kept', parseArbeitsweg({ ...good, gespeichert_am: '2026-12-22' })?.gespeichert_am === undefined);
+// A-23/E8: a tapped point is marked, and nothing else changes for old entries.
+check('an entry without a point parses exactly as saved', JSON.stringify(parseArbeitsweg(good)) === JSON.stringify(good));
+const withPoint = { ...good, start: { label: 'Südstadt', center: MARKT, punkt: true } };
+check(
+  'a tapped point survives the round trip',
+  JSON.stringify(parseArbeitsweg(JSON.parse(JSON.stringify(withPoint)))) === JSON.stringify(withPoint)
+);
+check(
+  'a point without a district name is valid',
+  parseArbeitsweg({ ...good, start: { label: '', center: MARKT, punkt: true } })?.start.punkt === true
+);
+for (const punkt of [false, 1, 'true', null, {}]) {
+  const start = parseArbeitsweg({ ...good, start: { ...good.start, punkt } })?.start;
+  check(`punkt: ${JSON.stringify(punkt)} is dropped, the entry stays`, Boolean(start) && !('punkt' in start));
+}
 const bad = {
   'unknown version': { ...good, version: 2 },
   'no version': { ...good, version: undefined },

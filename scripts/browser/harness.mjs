@@ -252,7 +252,12 @@ export const uncoveredMap = (page) =>
   page.evaluate(() => {
     const box = (id) => document.getElementById(id).getBoundingClientRect();
     const [panel, bar, credits, quick] = [box('panel'), box('searchbar'), box('map-credits'), box('quick')];
-    if (window.matchMedia('(min-width: 900px)').matches) {
+    const desktop = window.matchMedia('(min-width: 900px)').matches;
+    // While a point is chosen the card is all that covers the map (A-23).
+    if (!document.getElementById('pick-card').hidden) {
+      return { left: desktop ? box('pick-card').right : 0, top: 0, right: window.innerWidth, bottom: credits.top };
+    }
+    if (desktop) {
       return { left: panel.right, top: quick.bottom, right: window.innerWidth, bottom: credits.top };
     }
     const collapsed = document.getElementById('panel').dataset.sheet === 'collapsed';

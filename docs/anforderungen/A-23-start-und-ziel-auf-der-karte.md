@@ -213,6 +213,7 @@ route uses.
 | "Weg löschen" | clears both fields and their places |
 | Offline | both buttons disabled with the form, today's hint. Going offline while choosing: finish, then the hint |
 | After "In meiner Nähe" | the circle and its dot are hidden while choosing, and no pin is preset |
+| An address or a position is still awaited when choosing starts | dropped: its answer would move the map meanwhile *(added while building, 2026-12-23)* |
 | Snapshot reloads, screen turns or crosses 900 px | the mode, the pin and the name stay |
 | Browser's back button | leaves the page, as everywhere in the app |
 | Side panel was collapsed before | is collapsed again afterwards |
@@ -264,7 +265,9 @@ it to the routing service.
 - `src/ui/route.js`: the place per field (E7), the way back into a half-filled
   form, the name.
 - `src/ui/map.js`: the pin, the faded layers as **one class on the map
-  container**, so that a `render()` meanwhile does not undo it.
+  container**, so that a `render()` meanwhile does not undo it. *Revised
+  (2026-12-23): the class is on `<body>`, because the same one also hides panel,
+  buttons, banner and skip link.*
 - `src/ui/panel.js`: `chromeInsets()` answers for the card while it is there.
 - `src/lib/boundary.js`: one pure function "in the city, and in which district";
   `judgePosition()` uses it too.
@@ -321,21 +324,41 @@ of modules in `src/ui/`, and "the build assigns `district`" gets "of a site".
 
 ## Definition of Done
 
-- [ ] Start and destination can each be tapped or typed, in any mix, on phone
+- [x] Start and destination can each be tapped or typed, in any mix, on phone
   and desktop.
-- [ ] Two tapped points lead to a route without any request to Nominatim.
-- [ ] One rough tap from the initial view plus "Übernehmen" is enough; a second
+- [x] Two tapped points lead to a route without any request to Nominatim.
+- [x] One rough tap from the initial view plus "Übernehmen" is enough; a second
   tap corrects.
-- [ ] While choosing, no popup opens and no hidden control can be reached; the
+- [x] While choosing, no popup opens and no hidden control can be reached; the
   credits stay visible.
-- [ ] "Zurück" and Escape leave form, storage and view unchanged.
-- [ ] Routes saved before the change are shown as before.
-- [ ] The device's position is never offered or preset as a point.
-- [ ] `datenschutz.html` changed in the same commit as the code.
-- [ ] `SHELL` complete, `CACHE_SHELL` bumped, docs updated.
-- [ ] `npm test`, `npm run test:browser` and `npm run lint` green.
+- [x] "Zurück" and Escape leave form, storage and view unchanged.
+- [x] Routes saved before the change are shown as before.
+- [x] The device's position is never offered or preset as a point.
+- [x] `datenschutz.html` changed in the same commit as the code.
+- [x] `SHELL` complete, `CACHE_SHELL` bumped, docs updated.
+- [x] `npm test`, `npm run test:browser` and `npm run lint` green.
 - [ ] Tried by hand on a real phone: hitting the spot, the zoom after the first
   tap, no keyboard popping up on the way back.
+
+## Implementation notes (2026-12-23)
+
+Two things only the running page showed:
+
+- **Escape closed the dialog as well.** The dialog is open again before the key
+  press is over, and the browser closed it with the same Escape. `pick.js`
+  cancels the key press.
+- **"Zurück" right after the first tap ended at zoom 16.** Leaflet starts a zoom
+  animation one frame after the call, and `_animatingZoom` is false until then.
+  `startPicking()` keeps its own flag from the call on.
+
+Each new browser test was proven by breaking the code: 20 seeded breaks, all
+caught. Contrast on the card: text 17.40:1 light and 13.96:1 dark, second line
+7.05 and 7.00, message 5.92 and 5.62; the pin against the tile background 7.95
+and 8.32 (background colour assumed, #f2efe9 and #23211d).
+
+**Not checked:** the real routing service and the real tiles, which a cloud
+session does not reach (stand-ins in the tests, a drawn map in the screenshots),
+and a real phone.
 
 ## Implementation steps
 

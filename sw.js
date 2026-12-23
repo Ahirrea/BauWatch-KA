@@ -22,7 +22,7 @@
 // echtes Push", siehe A-2): kein `push`-, kein
 // `notificationclick`-, kein `sync`-/`periodicsync`-Handler.
 
-const CACHE_SHELL = 'bauwatch-shell-v44';
+const CACHE_SHELL = 'bauwatch-shell-v45';
 const CACHE_DATA = 'bauwatch-data-v1';
 
 // App-Shell. `'./'` ist der Navigations-Einstieg (liefert index.html aus) und
@@ -54,6 +54,7 @@ const SHELL = [
   'src/ui/map.js',
   'src/ui/menu.js',
   'src/ui/panel.js',
+  'src/ui/pick.js',
   'src/ui/pwa.js',
   'src/ui/route.js',
   'src/ui/search.js',

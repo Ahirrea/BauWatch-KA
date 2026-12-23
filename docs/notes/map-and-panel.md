@@ -22,6 +22,18 @@ note below still says that only a manual browser check catches the mistake.
 - **A backdrop click is `e.target === dialog`, never the coordinates alone.** Enter in a form field makes the browser fire a click at 0/0 on the submit button. In a dialog away from the corner that lies "outside" and would close it on every submit. `wireDialog()` in `src/ui/menu.js` has the check; use it for every new dialog.
 - **Closing the commute dialog drops a running lookup** (A-21/E7). `route.js` checks `seq` after *each* wait, the one-second pause between the two Nominatim requests included.
 
+## Choosing a point on the map (A-23)
+
+- **One class on `<body>`, `is-picking`, is the whole mode for the eye.** It hides panel, buttons, banner and skip link by `visibility` (out of the tab order too, sizes kept, the collapsed panel's own `inert` untouched), fades the site and district layers and takes their pointer events. A `render()` meanwhile rebuilds the layers and changes nothing. A new control that floats on the map must join that rule. The credits stay.
+- **Leaflet's `path.leaflet-interactive` sets `pointer-events` itself**, so `none` on the pane is not enough: the rule has to name the paths. Symptom: a tap on a marker opens its popup instead of setting the pin.
+- **Two views more that move the camera.** The first tap below zoom 16 goes there through `setViewInVisibleArea()`; `chromeInsets()` answers for the card while it is shown. Leaving puts back the exact centre and zoom from before with a plain `setView()`, the one place where that is right: nothing is being centred. If a zoom animation is still running it waits for `zoomend`, or the animation's end would overwrite it. `_animatingZoom` alone does not say so: Leaflet starts the animation a frame after the call, hence the flag in `startPicking()`.
+- **Nothing is preset, and there is no needle in the middle.** After "In meiner Nähe" the middle of the free map is the device (measured: 0 / 1.5 px off), one tap away from the routing service and the storage. For the same reason the location's circle and dot are hidden meanwhile.
+- **A pending address or position is dropped on entering** (`dropPendingSearch()`), or its answer would move the map under the finger.
+- **`wireDialog()` hands focus to `#route-btn` on `close`, which arrives late.** The class is set before that, the button is invisible then, and `focus()` on it does nothing. Without the class first, the card would lose focus.
+- **A key handler that opens a `<dialog>` on Escape must cancel the key press**, or the browser closes the dialog with the same one.
+- **A field holds a place until someone types** (`fieldPlace` in `src/ui/route.js`). Only typed text is looked up, so the pause between two Nominatim requests applies only when both are.
+- **A stored point has the district's bare name as `label`** and `punkt: true`. "Punkt in …" is added by `placeName()` on display. Printing `label` directly is wrong.
+
 ## The radius search, around an address or the device
 
 - **"In meiner Nähe" (A-22) is the radius search with another centre.** `state.search` is `{ center, label }` for an address and `{ center, location: true }` for the device, so a text that prints `label` needs the other case too. Filter, order, circle, camera and the mutual exclusion come from the search.

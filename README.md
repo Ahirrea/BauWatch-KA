@@ -176,9 +176,10 @@ A third job runs ESLint (#81): `npm install`, then `npm run lint`.
 
 *(My commute, [A-1](docs/anforderungen/A-1-mein-arbeitsweg.md))* Tap
 "Mein Arbeitsweg" on the map ([A-21](docs/anforderungen/A-21-arbeitsweg-nach-vorn.md)),
-enter start and destination (addresses in Karlsruhe), pick on foot, bike or
-car and press "Weg anzeigen". The page looks both addresses up at
-Nominatim and asks the FOSSGIS routing service (`routing.openstreetmap.de`,
+enter start and destination (addresses in Karlsruhe) or tap them on the map
+("Auf der Karte", [A-23](docs/anforderungen/A-23-start-und-ziel-auf-der-karte.md)), pick on foot, bike or
+car and press "Weg anzeigen". The page looks typed addresses up at
+Nominatim, a tapped point needs no lookup, and asks the FOSSGIS routing service (`routing.openstreetmap.de`,
 OSRM) for the route, once. The route appears on the map with a band as wide
 as the corridor that counts (150 m on foot, 200 m by bike, 300 m by car),
 the list shows the sites along it in travel order, and a line in the panel

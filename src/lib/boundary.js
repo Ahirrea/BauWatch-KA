@@ -1,7 +1,7 @@
 // boundary.js — is a point inside a boundary, and is the visitor's position
 // good enough to show a radius around it (A-17/E2, A-22/E4, E5). Pure and
-// DOM-free: the build assigns districts with it, the browser only asks "in
-// the city?".
+// DOM-free: the build assigns every site its district with it, the browser
+// judges the visitor's position and names a point they tapped (A-23).
 
 const M_PER_DEG = 111320; // metres per degree of latitude (and of longitude at the equator)
 
@@ -96,19 +96,30 @@ export const PRECISE_M = 200;
 export const USABLE_M = 750;
 
 /**
+ * Whether a point lies in the city, and in which district: null outside,
+ * otherwise `{ district }`. Without the boundaries the coarser box decides and
+ * the district is null.
+ * @param {[number, number]} point [lon, lat]
+ * @param {{features: object[]} | null} districts
+ */
+export function cityDistrict([lon, lat], districts) {
+  if (districts?.features?.length) {
+    const district = assignDistrict([lon, lat], districts);
+    return district === null ? null : { district };
+  }
+  const { left, top, right, bottom } = CITY_BOX;
+  return lon >= left && lon <= right && lat >= bottom && lat <= top ? { district: null } : null;
+}
+
+/**
  * What a device position is good for (A-22/E4, E5). Accuracy comes first: a
  * point known to within kilometres is neither inside nor outside the city.
- * Without the boundaries the coarser box decides.
  * @param {{lat: number, lon: number, accuracyM: number}} position
  * @param {{features: object[]} | null} districts
  * @returns {'ok' | 'imprecise' | 'inaccurate' | 'outside'}
  */
 export function judgePosition({ lat, lon, accuracyM }, districts) {
   if (!(accuracyM <= USABLE_M)) return 'inaccurate';
-  const { left, top, right, bottom } = CITY_BOX;
-  const inCity = districts?.features?.length
-    ? assignDistrict([lon, lat], districts) !== null
-    : lon >= left && lon <= right && lat >= bottom && lat <= top;
-  if (!inCity) return 'outside';
+  if (!cityDistrict([lon, lat], districts)) return 'outside';
   return accuracyM <= PRECISE_M ? 'ok' : 'imprecise';
 }

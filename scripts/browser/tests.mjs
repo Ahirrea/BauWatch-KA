@@ -302,7 +302,7 @@ test('route: the dialog says how little to type, and the example holds (#86)', P
     assert.match(await page.getAttribute(`#route-${field}`, 'aria-describedby'), /^route-hint /);
     assert.equal(await text(page, `label[for="route-${field}"]`), label);
   }
-  const example = async () => (await text(page, '#route-hint')).match(/(?:z\. B\.|e\.g\.) (.+)\.$/)[1];
+  const example = async () => (await text(page, '#route-hint')).match(/(?:z\. B\.|e\.g\.) (.+)\. O(?:der|r) /)[1];
   const typed = await example();
   await page.fill('#route-start', typed);
   await page.fill('#route-ziel', 'Zielweg');
@@ -990,6 +990,327 @@ test('route: without the routing service a straight line that says so', { expect
   assert.ok(await page.locator('path.m-route').getAttribute('stroke-dasharray'), 'the guess is drawn like a route');
   assert.equal(JSON.parse((await storage(page))['bauwatch.arbeitsweg']).route.quelle, 'luftlinie');
   assert.match(await text(page, '#route-summary'), /Baustellen?, .+ · ./);
+});
+
+// --- Start and destination on the map (A-23) ------------------------------------------
+
+/** Clicks or taps the map at a [lat, lon], where the page draws it now. */
+async function tapMap(page, latLon) {
+  await settled(page);
+  const p = await page.evaluate((ll) => ({ ...window.__map.latLngToContainerPoint(ll) }), latLon);
+  await page.mouse.click(p.x, p.y);
+  await settled(page);
+}
+const pinAt = (page) =>
+  page.evaluate(() => {
+    let at = null;
+    window.__map.eachLayer((l) => {
+      if (l.options.icon?.options.className === 'm-pin') at = { ...l.getLatLng() };
+    });
+    return at;
+  });
+const focusedId = (page) => page.evaluate(() => document.activeElement.id);
+const pickCard = (page) => page.locator('#pick-card');
+async function choose(page, field, latLon) {
+  await page.click(`#route-${field}-map`);
+  await tapMap(page, latLon);
+  await page.click('#pick-ok');
+}
+const near = (got, want, metres) => assert.ok(haversineKm(got, want) * 1000 <= metres, `${got} is not ${want}`);
+// Both visible in the initial view of a phone.
+const START = [49.0095, 8.38];
+const ZIEL = [49.0093, 8.435];
+
+for (const [device, options] of [['desktop', {}], ['phone', PHONE]]) {
+  test(`pick (${device}): two taps make a route, and nobody looks them up (A-23)`, options, async ({ page, site, outside }) => {
+    await openMap(page, site);
+    await page.click('#route-btn');
+    const before = await camera(page);
+    await page.click('#route-start-map');
+    assert.ok(!(await page.locator('#route-dialog').isVisible()));
+    assert.equal(await focusedId(page), 'pick-title');
+    assert.equal(await text(page, '#pick-title'), 'Start auf der Karte antippen');
+    assert.ok(await page.locator('#pick-ok').isDisabled());
+    assert.deepEqual(await camera(page), before);
+
+    // The first tap brings the map closer, the pin in the middle of what is free.
+    await tapMap(page, START);
+    const closer = await camera(page);
+    assert.equal(closer.zoom, 16);
+    await assertCentred(page, Object.values(await pinAt(page)), 'the pin');
+    assert.match(await text(page, '#pick-title'), /^Start: Punkt in \S/);
+    // The second one corrects it, and the map stands still.
+    await tapMap(page, START);
+    assert.deepEqual(await camera(page), closer);
+    near(Object.values(await pinAt(page)), START, 3);
+    assert.deepEqual(await storage(page), {});
+
+    await page.click('#pick-ok');
+    assert.equal(await focusedId(page), 'route-ziel-map');
+    assert.match(await page.inputValue('#route-start'), /^Punkt in \S/);
+    const after = await camera(page);
+    assert.equal(after.zoom, before.zoom);
+    near([after.lat, after.lng], [before.lat, before.lng], 1);
+
+    await choose(page, 'ziel', ZIEL);
+    assert.equal(await focusedId(page), 'route-submit');
+    assert.deepEqual([outside.nominatim, outside.routing, await storage(page)], [[], [], {}]);
+    await page.click('#route-submit');
+    await page.locator('#route-row.is-shown').waitFor();
+    assert.deepEqual(outside.nominatim, []);
+    assert.equal(outside.routing.length, 1);
+    const [from, to] = outside.routing[0].split('/').at(-1).split(';').map((p) => p.split(',').map(Number).reverse());
+    near(from, START, 3);
+    near(to, ZIEL, 40);
+    const saved = JSON.parse((await storage(page))['bauwatch.arbeitsweg']);
+    assert.ok(!/Punkt/.test(saved.start.label + saved.ziel.label), 'the finished sentence is stored');
+    assert.deepEqual([saved.start.punkt, saved.ziel.punkt], [true, true]);
+
+    // Read back after a reload, and the name follows the language.
+    await openMap(page, site);
+    await page.click('#route-btn');
+    assert.equal(await text(page, '#route-saved-start'), `Punkt in ${saved.start.label}`);
+    await page.click('#route-change');
+    await page.evaluate(() => document.querySelector('[data-lang="en"]').click());
+    assert.equal(await page.inputValue('#route-start'), `Point in ${saved.start.label}`);
+  });
+
+  test(`pick (${device}): a tap on a marker means the place, and only while choosing (A-23)`, options, async ({ page, site }) => {
+    await openMap(page, site);
+    const target = siteOf('F-001').latLon;
+    await page.evaluate((ll) => window.__map.setView(ll, 16, { animate: false }), target);
+    // A popup open from before goes.
+    await page.evaluate(() => document.querySelector('#liste li[data-key="id:F-001"] button').click());
+    await popup(page).waitFor();
+    await settled(page);
+    await page.evaluate(() => document.getElementById('route-btn').click());
+    await page.click('#route-start-map');
+    await settled(page);
+    assert.equal(await popup(page).count(), 0);
+    // A render() meanwhile rebuilds the layers and must not wake them up.
+    await page.evaluate(() => document.querySelector('[data-value="voll"]').click());
+    const before = await camera(page);
+    await tapMap(page, target);
+    near(Object.values(await pinAt(page)), target, 3);
+    assert.equal(await popup(page).count(), 0);
+    assert.deepEqual(await camera(page), before);
+    await page.click('#pick-back');
+    assert.equal(await pinAt(page), null);
+    await page.keyboard.press('Escape');
+    if (device === 'phone') await page.evaluate((ll) => window.__map.setView([ll[0] - 0.002, ll[1]], 16, { animate: false }), target);
+    await tapMap(page, target);
+    await popup(page).filter({ hasText: siteOf('F-001').titel }).waitFor();
+  });
+}
+
+test('pick: a point and an address mix, and an unchanged end is not looked up (A-23/E7)', PHONE, async ({ page, site, outside }) => {
+  await openMap(page, site);
+  await page.click('#route-btn');
+  await choose(page, 'start', START);
+  await page.fill('#route-ziel', 'Zielweg');
+  await page.click('#route-submit');
+  await page.locator('#route-row.is-shown').waitFor();
+  assert.deepEqual(outside.nominatim, ['Zielweg Karlsruhe']);
+
+  // Typing into a point's field drops the point; the other end stays a place.
+  await page.click('#route-btn');
+  await page.click('#route-change');
+  assert.deepEqual(
+    await page.$eval('#route-start', (i) => [i.selectionStart, i.selectionEnd === i.value.length]),
+    [0, true]
+  );
+  await page.keyboard.type('Startweg 12');
+  assert.equal(await page.inputValue('#route-start'), 'Startweg 12');
+  await page.click('#route-submit');
+  await page.locator('#route-dialog').waitFor({ state: 'hidden' });
+  assert.deepEqual(outside.nominatim, ['Zielweg Karlsruhe', 'Startweg 12 Karlsruhe']);
+  const { start, ziel } = JSON.parse((await storage(page))['bauwatch.arbeitsweg']);
+  assert.deepEqual([start.label, start.punkt, ziel.label], ['Startweg 12', undefined, 'Zielweg']);
+
+  // "Weg löschen" forgets the places with the text.
+  await page.click('#route-btn');
+  await page.click('#route-delete');
+  assert.deepEqual(await page.$$eval('#route-start, #route-ziel', (f) => f.map((i) => i.value)), ['', '']);
+  await page.fill('#route-start', 'Startweg 12');
+  await page.fill('#route-ziel', 'Zielweg');
+  await page.click('#route-submit');
+  await page.locator('#route-row.is-shown').waitFor();
+  assert.equal(outside.nominatim.length, 4);
+});
+
+test('pick: outside Karlsruhe changes nothing but the message (A-23)', {}, async ({ page, site }) => {
+  await openMap(page, site);
+  await page.evaluate(() => window.__map.setView([48.99, 8.36], 12, { animate: false }));
+  await page.click('#route-btn');
+  await page.click('#route-ziel-map');
+  const before = await camera(page);
+  await tapMap(page, [48.9685, 8.3097]); // Rheinstetten
+  assert.match(await text(page, '#pick-line'), /^Das liegt außerhalb von Karlsruhe\./);
+  assert.ok(await page.locator('#pick-ok').isDisabled());
+  assert.equal(await pinAt(page), null);
+  assert.deepEqual(await camera(page), before);
+  await tapMap(page, ZIEL);
+  const [title, pin, closer] = [await text(page, '#pick-title'), await pinAt(page), await camera(page)];
+  assert.match(title, /^Ziel: Punkt in /);
+  await page.evaluate(() => window.__map.setView([48.9685, 8.3097], 16, { animate: false }));
+  await tapMap(page, [48.9685, 8.3097]);
+  assert.match(await text(page, '#pick-line'), /^Das liegt außerhalb/);
+  assert.equal(await text(page, '#pick-title'), title);
+  assert.deepEqual(await pinAt(page), pin);
+  assert.ok(await page.locator('#pick-ok').isEnabled());
+  assert.equal(closer.zoom, 16);
+});
+
+test('pick: without the boundaries the box decides and the name is plain (A-23)', { files: { 'data/districts.geojson': 404 }, expectsErrors: true }, async ({ page, site }) => {
+  await openMap(page, site);
+  await page.click('#route-btn');
+  await choose(page, 'start', START);
+  assert.equal(await page.inputValue('#route-start'), 'Punkt auf der Karte');
+});
+
+test('pick: "Zurück" and Escape leave form, storage and view alone (A-23/E6)', {}, async ({ page, site }) => {
+  await openMap(page, site);
+  await page.click('#panel-collapse');
+  await page.click('#route-btn');
+  await page.fill('#route-start', 'halb getippt');
+  const before = await camera(page);
+  assert.equal(before.zoom, 13);
+  await choose(page, 'ziel', ZIEL);
+  const ziel = await page.inputValue('#route-ziel');
+  for (const back of [() => page.click('#pick-back'), () => page.keyboard.press('Escape')]) {
+    await page.click('#route-ziel-map');
+    near(Object.values(await pinAt(page)), ZIEL, 40); // the field's place is there from the start
+    assert.ok(await page.locator('#pick-ok').isEnabled());
+    await tapMap(page, START);
+    assert.equal((await camera(page)).zoom, 16);
+    await back();
+    await page.locator('#route-dialog').waitFor();
+    await settled(page);
+    assert.equal(await focusedId(page), 'route-ziel-map');
+    assert.deepEqual(await page.$$eval('#route-start, #route-ziel', (f) => f.map((i) => i.value)), ['halb getippt', ziel]);
+    const after = await camera(page);
+    assert.equal(after.zoom, before.zoom);
+    near([after.lat, after.lng], [before.lat, before.lng], 1);
+    assert.deepEqual(await storage(page), {});
+    assert.ok(!(await pickCard(page).isVisible()));
+  }
+  // Leaving in the middle of the zoom ends at the same view.
+  await page.click('#route-ziel-map');
+  await settled(page);
+  // In one go: Leaflet starts the animation a frame after the tap.
+  await page.evaluate(() => {
+    window.__map.fire('click', { latlng: window.L.latLng(49.0095, 8.38) });
+    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+  });
+  await page.waitForTimeout(600);
+  await settled(page);
+  assert.equal((await camera(page)).zoom, before.zoom);
+  await page.keyboard.press('Escape');
+  assert.ok(await page.$eval('#panel', (p) => p.inert), 'the collapsed panel came back');
+});
+
+const locatedAt = { geolocation: { latitude: MARKTPLATZ[0], longitude: MARKTPLATZ[1], accuracy: 20 }, permissions: ['geolocation'] };
+test('pick: the device position is neither offered nor shown (A-23/E1, ADR-009)', { ...PHONE, ...locatedAt }, async ({ page, site, outside }) => {
+  await openMap(page, site);
+  await page.click('#near-btn');
+  await page.locator('#search-reset').waitFor();
+  await settled(page);
+  await page.click('#route-btn');
+  await page.click('#route-start-map');
+  assert.equal(await page.locator('path.m-search').count(), 0);
+  assert.equal(await pinAt(page), null);
+  assert.ok(await page.locator('#pick-ok').isDisabled());
+  await page.click('#pick-back');
+  assert.equal(await page.locator('path.m-search').count(), 1);
+  await choose(page, 'start', [49.0085, 8.392]);
+  await choose(page, 'ziel', [49.0085, 8.416]);
+  await page.click('#route-submit');
+  await page.locator('#route-row.is-shown').waitFor();
+  // The line itself is the stand-in's and passes the Marktplatz.
+  const { start, ziel } = JSON.parse((await storage(page))['bauwatch.arbeitsweg']);
+  assert.ok(!/49\.0094|8\.4044/.test(outside.routing.join() + JSON.stringify([start, ziel])));
+});
+
+test('pick: a position still awaited does not move the map (A-23)', {}, async ({ page, site }) => {
+  await holdLocation(page);
+  await openMap(page, site);
+  await page.click('#near-btn');
+  await page.click('#route-btn');
+  await page.click('#route-start-map');
+  const before = await camera(page);
+  await answerLocation(page, 0, [49.0, 8.47]);
+  await settled(page);
+  assert.deepEqual(await camera(page), before);
+  assert.equal(await status(page), '');
+});
+
+test('pick: offline the way to the map is closed with the form (A-23)', {}, async ({ page, site, context }) => {
+  await openMap(page, site);
+  await page.click('#route-btn');
+  await page.click('#route-start-map');
+  await tapMap(page, START);
+  await context.setOffline(true);
+  await page.click('#pick-ok');
+  assert.match(await page.inputValue('#route-start'), /^Punkt in /);
+  for (const id of ['route-start-map', 'route-ziel-map', 'route-submit']) assert.ok(await page.locator(`#${id}`).isDisabled(), id);
+  assert.ok(await page.locator('#route-offline').isVisible());
+});
+
+for (const lang of ['de', 'en']) {
+  test(`pick (${lang}): the card stands alone and leaves room on every layout (A-23/E5)`, {}, async ({ page, site }) => {
+    await openMap(page, site);
+    await page.evaluate((l) => document.querySelector(`[data-lang="${l}"]`).click(), lang);
+    await page.click('#route-btn');
+    await page.click('#route-ziel-map');
+    await tapMap(page, ZIEL);
+    for (const outsideCity of [false, true]) {
+      // The longest line the card can show.
+      if (outsideCity) {
+        await page.evaluate(() => window.__map.setView([48.9685, 8.3097], 16, { animate: false }));
+        await tapMap(page, [48.9685, 8.3097]);
+      }
+      for (const [width, height] of SIZES) {
+        await page.setViewportSize({ width, height });
+        await settled(page);
+        const at = `${width} × ${height}${outsideCity ? ', message' : ''}`;
+        const boxes = await page.evaluate(() =>
+          ['#pick-card', '#map-credits', '.leaflet-control-zoom'].map((s) => {
+            const { left, top, right, bottom } = document.querySelector(s).getBoundingClientRect();
+            return { left, top, right, bottom };
+          })
+        );
+        const [card, ...others] = boxes;
+        for (const o of others) {
+          const apart = card.right <= o.left || o.right <= card.left || card.bottom <= o.top + 1 || o.bottom <= card.top + 1;
+          assert.ok(apart, `${at}: the card covers ${JSON.stringify(o)}, card ${JSON.stringify(card)}`);
+        }
+        if (width < 900) assert.ok(others[0].top >= height / 2, `${at}: only ${others[0].top} px of map left`);
+        for (const id of ['pick-ok', 'pick-back']) {
+          assert.ok(await onTop(page, `#${id}`), `${at}: ${id} is covered`);
+          assert.ok((await page.locator(`#${id}`).boundingBox()).height >= 44, `${at}: ${id} is too small`);
+        }
+      }
+    }
+  });
+}
+
+test('pick: Tab reaches the map, its zoom, the credits and the card only (A-23)', {}, async ({ page, site }) => {
+  await openMap(page, site);
+  await page.click('#route-btn');
+  await page.click('#route-start-map');
+  await tapMap(page, START);
+  const reached = new Set();
+  for (let i = 0; i < 25; i++) {
+    await page.keyboard.press('Tab');
+    reached.add(
+      await page.evaluate(() => {
+        const e = document.activeElement;
+        return e === document.body ? 'end' : e.closest('#pick-card, #map-credits, #map')?.id ?? `${e.id || e.className}`;
+      })
+    );
+  }
+  reached.delete('end');
+  assert.deepEqual(sorted(reached), ['map', 'map-credits', 'pick-card']);
 });
 
 for (const [device, options] of [['desktop', {}], ['phone', PHONE]]) {

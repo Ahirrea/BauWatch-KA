@@ -50,6 +50,8 @@ function measure() {
   const quick = el('quick').getBoundingClientRect();
   root.setProperty('--quick-width', `${Math.ceil(quick.width)}px`);
   root.setProperty('--quick-bottom', `${Math.ceil(quick.bottom)}px`);
+  // The card of A-23: on a phone the credits ride on it.
+  root.setProperty('--pick-height', `${Math.ceil(el('pick-card').getBoundingClientRect().height)}px`);
 }
 
 /**
@@ -60,6 +62,13 @@ function measure() {
  */
 export function chromeInsets(target = sheet) {
   const credits = el('map-credits').getBoundingClientRect();
+  // While a point is chosen the card is all there is (A-23/E5).
+  const card = el('pick-card');
+  if (!card.hidden) {
+    const box = card.getBoundingClientRect();
+    if (isDesktop()) return { top: 12, left: box.right + 12, right: 12, bottom: credits.height + 12 };
+    return { top: 10, left: 10, right: 10, bottom: box.height + credits.height + 10 };
+  }
   const quickBottom = el('quick').getBoundingClientRect().bottom;
   if (isDesktop()) {
     const collapsed = document.body.classList.contains('panel-collapsed');
@@ -84,6 +93,12 @@ export function chromeInsets(target = sheet) {
   // credits (measured in the A-14 prototype).
   const bottom = (target === 'collapsed' ? collapsedH + credits.height : heights[target]) + 24;
   return { top, left: 10, right: 10, bottom };
+}
+
+/** Measures and reports again, for a caller that just changed what stands on the map. */
+export function syncChrome() {
+  measure();
+  handlers.onChromeChange(chromeInsets());
 }
 
 // The handle's name says what the NEXT press does (E2).
@@ -257,10 +272,7 @@ export function initPanel({ onChromeChange, onTabChange }) {
   const panel = el('panel');
 
   measure();
-  const observer = new ResizeObserver(() => {
-    measure();
-    handlers.onChromeChange(chromeInsets());
-  });
+  const observer = new ResizeObserver(syncChrome);
   observer.observe(el('panel-head'));
   // On a phone the search bar is position: fixed, outside the head's box, so
   // its growth (a two-line "nicht gefunden") never resized the head and
@@ -268,10 +280,8 @@ export function initPanel({ onChromeChange, onTabChange }) {
   // sat under the bar (#47).
   observer.observe(el('searchbar'));
   observer.observe(el('quick'));
-  window.addEventListener('resize', () => {
-    measure();
-    handlers.onChromeChange(chromeInsets());
-  });
+  observer.observe(el('pick-card'));
+  window.addEventListener('resize', syncChrome);
   panel.addEventListener('transitionend', (e) => {
     if (e.target === panel) handlers.onChromeChange(chromeInsets());
   });

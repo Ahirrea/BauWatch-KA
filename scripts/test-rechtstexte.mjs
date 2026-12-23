@@ -376,6 +376,20 @@ if (localStorageKeys.has('bauwatch.arbeitsweg')) {
   }
 }
 
+// A-23: a point tapped on the map is entered on purpose, like an address. It
+// goes to the routing service with "Weg anzeigen" and never to Nominatim; the
+// module that takes the tap neither sends nor stores.
+{
+  const PICK = 'src/ui/pick.js';
+  check(
+    `A-23: ${PICK} contains no request and no storage`,
+    !/\bfetch\b|\bgeocode\b|XMLHttpRequest|sendBeacon|WebSocket|EventSource|new Image|Storage\b|indexedDB|\bcookie\b|\bcaches\b/.test(lies(PICK))
+  );
+  check('A-23: datenschutz.html says a tapped point does not go to Nominatim', /angetippter Punkt geht nicht an Nominatim/.test(datenschutzText));
+  check('A-23: … and that the tiles around it are requested', /Kacheln\)[^|]{0,200}angetippten Punkt/.test(datenschutzText));
+  check('A-23: … and what is stored for it', /angetippten Punkt: als Stadtteil/.test(datenschutzText));
+}
+
 // Gegenprobe zur Gegenprobe: die Behauptungen stehen auch wirklich drin —
 // sonst ginge die Prüfung oben stillschweigend durch.
 check('datenschutz.html sagt „keine Cookies"', /keine Cookies/i.test(datenschutzText));

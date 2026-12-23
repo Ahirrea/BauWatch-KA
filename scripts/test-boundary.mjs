@@ -5,7 +5,7 @@
 // build's re-export; here it meets the city's real boundaries.
 
 import { readFileSync } from 'node:fs';
-import { CITY_BOX, NEAREST_MAX_M, PRECISE_M, USABLE_M, distanceToBoundaryM, judgePosition } from '../src/lib/boundary.js';
+import { CITY_BOX, NEAREST_MAX_M, PRECISE_M, USABLE_M, cityDistrict, distanceToBoundaryM, judgePosition } from '../src/lib/boundary.js';
 import { RADIUS_KM } from '../src/ui/geo.js';
 import { check, finish } from './check.mjs';
 
@@ -73,6 +73,21 @@ for (const districts of [null, undefined, { features: [] }]) {
   is(`${name}, Marktplatz`, at(49.0094, 8.4044), districts, 'ok');
   is(`${name}, Rheinstetten (the coarser answer)`, at(48.9685, 8.3097), districts, 'ok');
   is(`${name}, Mannheim`, at(49.4875, 8.466), districts, 'outside');
+}
+
+// --- a tapped point: in the city, and in which district (A-23) -----------------
+
+const names = (name, lat, lon, districts, want) => {
+  const got = cityDistrict([lon, lat], districts);
+  check(`${name} → ${JSON.stringify(want)}`, JSON.stringify(got) === JSON.stringify(want), JSON.stringify(got));
+};
+names('point in Durlach', 48.9993, 8.4727, city, { district: 'Durlach' });
+names('point in Rheinstetten', 48.9685, 8.3097, city, null);
+names('point 90 m beyond the edge', 49.0108, 8.405, square, { district: 'Quadrat' });
+names('point 111 m beyond the edge', 49.011, 8.405, square, null);
+for (const districts of [null, { features: [] }]) {
+  names('point without boundaries', 49.0094, 8.4044, districts, { district: null });
+  names('point without boundaries, outside the box', 49.4875, 8.466, districts, null);
 }
 
 finish('All boundary tests passed.');
