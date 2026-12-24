@@ -2,6 +2,17 @@
 
 Automatisch von der Daten-Action gepflegt. Neueste Änderung zuerst.
 
+## 24.12.2026, 01:19 — 2 neu, 6 entfernt (gesamt 120)
+
+- ➕ **Marie-Alexandra-Straße zw. Karlstraße und Karolinenstraße**
+- ➕ **Pfalzstraße zw. Kirschstraße und Kastenwörtstraße**
+- ➖ ~~Scheffelstraße Höhe Goethestraße~~
+- ➖ ~~St.-Florian-Straße zw. Litzenhardtstraße und Wendehammer~~
+- ➖ ~~Brauerstraße zw. Putlitzstraße u. Kriegstraße~~
+- ➖ ~~Fichtestraße zw. Moltkestraße und Jahnstraße~~
+- ➖ ~~Marie-Alexandra-Straße zw. Karlstraße und Karolinenstraße~~
+- ➖ ~~Thüringer Straße zw. Esslinger Straße und Böhmerwaldstraße~~
+
 ## 23.12.2026, 01:28 — 8 entfernt (gesamt 124)
 
 - ➖ ~~Reinhold-Frank-Straße zwischen Belfortstraße und Kaiserallee~~
