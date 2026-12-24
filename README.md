@@ -16,7 +16,7 @@ time period?"**
 - 📍 "In meiner Nähe": the sites within 1.5 km of your device, on a tap only — the location is neither stored nor sent to any service (the map tiles loaded there show the rough area)
 - 🧭 "Mein Arbeitsweg": save your daily route (start → destination, on foot, by bike or by car) and see on every opening how many construction sites lie on it — stored only on your device
 - 🏘️ Districts: filter the sites by Stadtteil, see the chosen district outlined on the map, and the counts per district in the statistics
-- 📊 Statistics — what is being built, by whom, for how long, which modes of transport are affected, and how the number of open sites has developed day by day since July 2026 (all of Karlsruhe)
+- 📊 Statistics — what is being built, by whom, for how long, which modes of transport are affected, and how the number of open sites has developed day by day since July 2026 (all of Karlsruhe). From the project's own archive: how often the announced end date holds, and how long finished sites took
 - 🆕 "What's new?" — the data changes of the last 30 days, right in the app
 - 📡 Subscribe to the changes as an Atom feed — in any feed reader, no account, no push
 - 🌐 Interface in German and English (legal pages stay German)
@@ -238,6 +238,10 @@ follow the places where you can see *whether* and *what* changed:
   end of that day, by closure severity (A-16). Drawn in the statistics tab;
   written in the same run as a real change, never pruned, backfilled once from
   the snapshot's Git history (`scripts/backfill-history.mjs`).
+- **`data/cases.json`** — one line per site: its first announced dates, its latest
+  end date and the day it disappeared (A-24). The statistics tab counts from it how
+  reliable end dates are and how long sites take; written in the same run as a real
+  change, backfilled once (`scripts/backfill-cases.mjs`).
 - **`data/QUALITY.md`** — a quality report generated during the build
   (feature counts per pipeline stage, empty required fields, etc.), to
   quickly spot anomalies in the raw data.

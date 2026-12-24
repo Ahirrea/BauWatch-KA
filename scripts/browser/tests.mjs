@@ -10,7 +10,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT } from '../client-modules.mjs';
 import { haversineKm } from '../../src/lib/route.js';
-import { ON_ROUTE_BY_BIKE, PLACES, SNAPSHOT, XSS_TITLE, site as siteOf } from './fixtures.mjs';
+import { CASES, ON_ROUTE_BY_BIKE, PLACES, SNAPSHOT, XSS_TITLE, site as siteOf } from './fixtures.mjs';
 import {
   PHONE,
   camera,
@@ -141,7 +141,7 @@ for (const [device, options] of [['desktop', {}], ['phone', PHONE]]) {
 }
 
 const committed = Object.fromEntries(
-  ['data/baustellen.geojson', 'data/changelog.json', 'data/history.json'].map((f) => [f, undefined])
+  ['data/baustellen.geojson', 'data/changelog.json', 'data/history.json', 'data/cases.json'].map((f) => [f, undefined])
 );
 test('start: the committed snapshot renders completely, in all three tabs', { files: committed }, async ({ page, site }) => {
   const { features } = JSON.parse(readRepo('data/baustellen.geojson'));
@@ -152,6 +152,8 @@ test('start: the committed snapshot renders completely, in all three tabs', { fi
   assert.equal(Number(counts.voll) + Number(counts.teil) + Number(counts.gering), features.length);
   await page.click('#tab-statistik');
   await page.locator('#stats h3').first().waitFor();
+  await page.locator('#stats-end .stats-bar').first().waitFor();
+  await page.locator('#stats-done .stats-bar').first().waitFor();
   await page.click('#tab-neu');
   await page.locator('.whats-new-run').first().waitFor();
 });
@@ -1337,6 +1339,121 @@ for (const [device, options] of [['desktop', {}], ['phone', PHONE]]) {
     if (options === PHONE) assert.equal(await sheetState(page), 'half');
   });
 }
+
+// --- Statistics ---------------------------------------------------------------------
+
+const openStats = async (page, site) => {
+  await openMap(page, site);
+  await page.click('#tab-statistik');
+  await page.locator('#stats-done h3').waitFor();
+};
+const barsOf = (page, section) =>
+  page.$$eval(`${section} .stats-bar-track`, (tracks) =>
+    tracks.map((t) => ({
+      label: t.previousElementSibling.textContent,
+      value: t.querySelector('.stats-bar-value').textContent.replace(/\s/g, ' '),
+      width: t.querySelector('.stats-bar').getBoundingClientRect().width,
+      room: t.clientWidth,
+    }))
+  );
+
+for (const [device, options] of [['desktop', {}], ['phone', PHONE]]) {
+  test(`statistics (${device}): how the end dates held and how long sites took (A-24)`, options, async ({ page, site }) => {
+    await openStats(page, site);
+    await page.locator('#stats-end .stats-bar').first().waitFor();
+    assert.equal(
+      await text(page, '#stats-end .stats-text'),
+      'Von 80 Baustellen endeten 80 % am angekündigten Tag, 13 % später und 8 % früher. ' +
+        'Bei den späteren lag das Ende im Mittel (Median) 10 Tage nach dem angekündigten.'
+    );
+    // Ten long ones ended too, but ten are too few for a row.
+    const kept = await barsOf(page, '#stats-end');
+    assert.deepEqual(kept.map((b) => [b.label, b.value]), [['bis 1 Woche', '90 %'], ['1–4 Wochen', '60 %']]);
+    assert.match(await text(page, '#stats-done .stats-text'), /^Die Hälfte ist nach 16 Tagen vorbei\./);
+    assert.match(await text(page, '#stats-done'), /80 beendete Baustellen seit \d\d\.\d\d\.\d{4}, laut Angaben der Stadt\./);
+    assert.deepEqual((await barsOf(page, '#stats-done')).map((b) => b.value), ['36', '34', '10', '0', '0']);
+    assert.equal(await text(page, '#stats-kpi-done'), '16 Tage');
+  });
+
+  test(`statistics (${device}): a bar is as long as its number says (#88)`, options, async ({ page, site }) => {
+    await openStats(page, site);
+    await page.locator('#stats-end .stats-bar').first().waitFor();
+    // 90 % against 60 % of a whole, 36 against 34 against 10 of the largest.
+    const [week, month] = await barsOf(page, '#stats-end');
+    assert.ok(Math.abs(month.width / week.width - 60 / 90) < 0.02, `60 % is ${month.width} px, 90 % is ${week.width} px`);
+    const [a, b, c] = await barsOf(page, '#stats-done');
+    assert.ok(Math.abs(b.width / a.width - 34 / 36) < 0.02, `34 is ${b.width} px, 36 is ${a.width} px`);
+    assert.ok(Math.abs(c.width / a.width - 10 / 36) < 0.02, `10 is ${c.width} px, 36 is ${a.width} px`);
+    // Shares are drawn against 100 %, not against the largest one.
+    assert.ok(week.width / a.width > 0.87 && week.width / a.width < 0.93, `90 % fills ${week.width} of ${a.width} px`);
+    assert.ok(a.width > a.room * 0.6, 'the longest bar uses the room it has');
+  });
+}
+
+for (const lang of ['de', 'en']) {
+  test(`statistics (${lang}): nothing sticks out at 320 px (A-24)`, { ...PHONE, viewport: { width: 320, height: 640 } }, async ({ page, site }) => {
+    await page.addInitScript((l) => localStorage.setItem('bauwatch.sprache', l), lang);
+    await openStats(page, site);
+    await page.locator('#stats-end .stats-bar').first().waitFor();
+    const out = await page.$$eval('#stats *', (all) => {
+      const right = document.getElementById('stats').getBoundingClientRect().right;
+      return all.filter((e) => e.getBoundingClientRect().right > right + 0.5).map((e) => e.className || e.tagName);
+    });
+    assert.deepEqual(out, []);
+    assert.match(await text(page, '#stats-end h3'), lang === 'de' ? /^Wie verlässlich/ : /^How reliable/);
+    assert.match(await text(page, '#stats-end .stats-text'), lang === 'de' ? /80 % am/ : /80% ended/);
+  });
+}
+
+test('statistics: without the archive the rest stands, and the tile claims nothing (A-24/E3)', { files: { 'data/cases.json': 503 }, expectsErrors: true }, async ({ page, site }) => {
+  await openStats(page, site);
+  await page.waitForFunction(() => /nicht verfügbar/.test(document.getElementById('stats-end').textContent));
+  assert.match(await text(page, '#stats-done'), /nicht verfügbar/);
+  // Not the median of the open sites under the label of the finished ones.
+  assert.equal(await text(page, '#stats-kpi-done'), '–');
+  assert.equal(await page.locator('.stats-kpi-value').first().textContent(), '12');
+  await page.locator('#stats-history .hist-svg').first().waitFor();
+  // The next opening tries again.
+  site.files['data/cases.json'] = CASES;
+  await page.click('#tab-liste');
+  await page.click('#tab-statistik');
+  await page.locator('#stats-end .stats-bar').first().waitFor();
+  assert.equal(await text(page, '#stats-kpi-done'), '16 Tage');
+});
+
+test('statistics: a page resumed after hours reads the archive again (A-24)', {}, async ({ page, site }) => {
+  await openStats(page, site);
+  await page.locator('#stats-end .stats-bar').first().waitFor();
+  site.files['data/cases.json'] = CASES.filter((e) => !e.id.startsWith('C-long'));
+  await page.evaluate(() => {
+    const now = Date.now;
+    Date.now = () => now() + 2 * 3_600_000;
+    document.dispatchEvent(new Event('visibilitychange'));
+  });
+  await page.waitForFunction(() => /Von 70 Baustellen/.test(document.getElementById('stats-end').textContent));
+  assert.match(await text(page, '#stats-done'), /70 beendete/);
+});
+
+test('statistics: too few finished sites give no figure (A-24/E9)', { files: { 'data/cases.json': CASES.slice(0, 30) } }, async ({ page, site }) => {
+  await openStats(page, site);
+  await page.waitForFunction(() => /zu wenige/.test(document.getElementById('stats-end').textContent));
+  assert.match(await text(page, '#stats-done'), /Noch zu wenige beendete Baustellen/);
+  assert.equal(await text(page, '#stats-kpi-done'), '–');
+  assert.equal(await page.locator('#stats-end .stats-bar, #stats-done .stats-bar').count(), 0);
+});
+
+test('statistics: offline the archive comes from the device and says so (A-24)', { serviceWorker: true, expectsErrors: true }, async ({ page, site }) => {
+  await openStats(page, site);
+  await page.waitForFunction(() => navigator.serviceWorker.controller);
+  await openStats(page, site);
+  await page.locator('#stats-end .stats-bar').first().waitFor();
+  assert.ok(!/Gerätespeicher/.test(await text(page, '#stats-end')));
+  site.offline = true;
+  await openStats(page, site);
+  await page.locator('#stats-end .stats-bar').first().waitFor();
+  assert.match(await text(page, '#stats-end'), /Aus dem Gerätespeicher\./);
+  assert.match(await text(page, '#stats-done'), /Aus dem Gerätespeicher\./);
+});
 
 // --- Settings ---------------------------------------------------------------------
 

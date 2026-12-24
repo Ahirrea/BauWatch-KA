@@ -28,7 +28,7 @@ It gets its own number, because A-15 to A-17 are done
   reusable. `durationDays()` stays for "Am längsten".
 - **`src/ui/stats.js`**: tiles, `section()`, `barsHtml()`, `dauerText()`.
   `barsHtml()` scales to the largest value and draws long bars wrongly
-  ([#88](../BACKLOG.md)); a share needs a fixed scale to 100 %.
+  ([#88](../BACKLOG-ARCHIVE.md)); a share needs a fixed scale to 100 %.
 - **`src/ui/history.js`**: the pattern for loading on the first opening, with its
   loading, error and offline states.
 
@@ -198,6 +198,14 @@ duration (E9) and the actual one (E7), nowhere else.
 - **Whoever fixes #87** corrects `von` in `data/cases.json` in the same commit and
   adds the `+ 1` to the one helper that counts days.
 
+**E11 revised (2026-12-24)** — #87 was proven and landed first, so its correction is
+part of A-24 from the start.
+- `spanDays()` counts `bis − von + 1`, like `durationDays()`.
+- `scripts/backfill-cases.mjs` moves every `von` from a snapshot before the fix by one
+  day. All 1,026 entries carry the corrected start.
+- **No figure changes:** the reference numbers of the test plan are the same before
+  and after. The 19 days measured above would come from moving `von` without the `+ 1`.
+
 ## Superseded decisions
 
 | Decision | Was | Now | Why |
@@ -356,6 +364,31 @@ next to the other two), `README.md` (features, "tracking changes"), the overview
 6. Browser tests, screenshots, docs.
 7. Right before landing: both backfills once more.
 
+## Implementation record (2026-12-24)
+
+Built as specified, on the originator's green light, together with
+[#88](../BACKLOG-ARCHIVE.md). `npm test`, `npm run lint` and all 69 browser tests
+pass; the reference numbers of the test plan hold.
+
+Settled while building:
+
+- **The earliest `von` over all entries of a case counts** (E7), not that of the
+  first one. A returning case can have its start corrected backwards.
+- **A case with an unusable date is left out as a whole.** Dropping one of its
+  entries would make a listed case look finished.
+- **`barsHtml()` takes shares and a format, not a maximum.** Its scale never ends
+  below 1, so a share is drawn against 100 % by itself.
+- **The build reads `cases.json` with the loader of `history.json`**, so a damaged
+  file is treated the same way.
+- **#87 landed first**, so the archive starts out with corrected starts (E11 revised).
+
+Checked beyond the suites: a simulated build with a stand-in for the city's service
+(vanished, moved and new cases; a second run changes no byte; a damaged file stays as
+it is), and seeded breaks in end-date cap, refresh, minimum number, rows and service
+worker, each caught by a test.
+
+**Not checked:** a real Action run with the new file, and a real phone.
+
 ## Open question for the city
 
 Is there an archive of construction sites from before 2026-07-20, and may it be
@@ -363,5 +396,5 @@ published? Nothing here depends on the answer.
 
 ## Side findings
 
-[#87](../BACKLOG.md): `von` appears to be one day early throughout the app (E11).
-[#88](../BACKLOG.md): long bars in the statistics tab are cut off.
+[#87](../BACKLOG-ARCHIVE.md): `von` was one day early throughout the app (E11).
+[#88](../BACKLOG-ARCHIVE.md): long bars in the statistics tab are cut off.

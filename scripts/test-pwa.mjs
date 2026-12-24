@@ -305,8 +305,8 @@ check(
   );
   const dataPaths = (sw.match(/const DATA_PATHS = new Set\(\[([^\]]*)\]\)/)?.[1] ?? '').split(',').map((x) => x.trim());
   check(
-    'DATA_PATHS enthält DATA_PATH, CHANGELOG_PATH und HISTORY_PATH',
-    ['DATA_PATH', 'CHANGELOG_PATH', 'HISTORY_PATH'].every((p) => dataPaths.includes(p)),
+    'DATA_PATHS enthält DATA_PATH, CHANGELOG_PATH, HISTORY_PATH und CASES_PATH',
+    ['DATA_PATH', 'CHANGELOG_PATH', 'HISTORY_PATH', 'CASES_PATH'].every((p) => dataPaths.includes(p)),
     dataPaths.join(', ')
   );
 }
@@ -319,6 +319,13 @@ check(
   /HISTORY_PATH = new URL\('data\/history\.json', self\.location\)/.test(sw)
 );
 check('data/history.json is NOT in SHELL (data, not shell)', !SHELL.includes('data/history.json'));
+
+// --- Fourth data path: data/cases.json (A-24, ADR-010) ----------------------
+check(
+  'sw.js knows data/cases.json as a data path (A-24)',
+  /CASES_PATH = new URL\('data\/cases\.json', self\.location\)/.test(sw)
+);
+check('data/cases.json is NOT in SHELL (data, not shell)', !SHELL.includes('data/cases.json'));
 
 // The registration and the offline marker may live in any client module
 // (A-14/E11) — checked across the whole graph, not just the entry file.

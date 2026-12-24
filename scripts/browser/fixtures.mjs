@@ -112,6 +112,29 @@ export const CHANGELOG = [
 
 export const HISTORY = [3, 2, 1, 0].map((n) => ({ ...historyEntry(SNAPSHOT), date: isoDay(-n) }));
 
+// The archive (A-24): `n` cases planned for `plan` days that ended `off` days after
+// (or before) the announced day. All of them long over, the first entry apart: it
+// marks the archive's first day, whose cases are not judged.
+const over = (n, plan, off, key) =>
+  Array.from({ length: n }, (_, i) => ({
+    id: `C-${key}-${String(i).padStart(2, '0')}`,
+    seen: isoDay(-120),
+    von: isoDay(-120),
+    bis0: isoDay(-121 + plan),
+    bis: isoDay(-121 + plan + off),
+    gone: isoDay(-120 + plan + off),
+  }));
+export const CASES = [
+  { id: 'C-000', seen: isoDay(-130), von: isoDay(-900), bis0: isoDay(300), bis: isoDay(300), gone: null },
+  ...over(36, 5, 0, 'week-kept'),
+  ...over(4, 5, 10, 'week-later'),
+  ...over(18, 20, 0, 'month-kept'),
+  ...over(6, 20, 10, 'month-later'),
+  ...over(6, 20, -4, 'month-earlier'),
+  // Fewer than 30: no row of their own (A-24/E9).
+  ...over(10, 60, 0, 'long-kept'),
+];
+
 // --- The outside world -----------------------------------------------------------
 
 /**

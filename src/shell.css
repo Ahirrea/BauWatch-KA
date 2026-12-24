@@ -767,6 +767,11 @@ html:has(body.app) {
   font-size: 0.8rem;
   color: var(--text-muted);
 }
+/* A sentence that carries the figures of a section (A-24). */
+.stats-text {
+  margin: 0.2rem 0 0.45rem;
+  font-size: 0.88rem;
+}
 .stats-stack {
   display: flex;
   gap: 2px;
@@ -814,7 +819,9 @@ html:has(body.app) {
 .stats-bar {
   display: block;
   height: 0.75rem;
-  max-width: calc(100% - 2.5rem);
+  /* A share of the room the number leaves. A share of the whole track, capped,
+     drew every bar above 80 % equally long (#88). */
+  width: calc((100% - 2.75rem) * var(--share));
   border-radius: 0 4px 4px 0;
   background: var(--bar);
 }

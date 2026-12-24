@@ -39,6 +39,7 @@ import {
 } from './diff-data.mjs';
 import { analyzeQuality, summarizeQuality, renderQualityMarkdown } from './quality-report.mjs';
 import { historyEntry, serializeHistory, upsertHistory } from './history.mjs';
+import { serializeCases, updateCases } from './cases.mjs';
 import { FEED_PATH, renderAtomFeed } from './feed.mjs';
 import { assignDistrict, loadDistrictsFile } from './districts.mjs';
 
@@ -49,6 +50,7 @@ const CHANGELOG_FILE = join(ROOT, 'data', 'CHANGELOG.md');
 const CHANGELOG_JSON_FILE = join(ROOT, 'data', 'changelog.json');
 const QUALITY_FILE = join(ROOT, 'data', 'QUALITY.md');
 const HISTORY_FILE = join(ROOT, 'data', 'history.json');
+const CASES_FILE = join(ROOT, 'data', 'cases.json');
 const FEED_FILE = join(ROOT, FEED_PATH);
 // District boundaries (A-17, ADR-007): a committed static input, read here and
 // never fetched by the regular run.
@@ -405,9 +407,9 @@ function writeAtomic(path, content) {
   renameSync(tmp, path);
 }
 
-// The existing data/history.json (A-16). Missing → the history starts here.
-// Unreadable → null: this run leaves the file alone rather than replace a
-// long history with a single day (the backfill or Git can restore it).
+// The existing data/history.json (A-16) or data/cases.json (A-24). Missing →
+// it starts here. Unreadable → null: this run leaves the file alone rather than
+// replace a long history with a single day (the backfill or Git can restore it).
 // Exported with a path parameter for test-history.mjs (#66).
 function loadHistory(file = HISTORY_FILE) {
   if (!existsSync(file)) return [];
@@ -622,6 +624,18 @@ async function main() {
     writeAtomic(HISTORY_FILE, serializeHistory(upsertHistory(history, historyEntry(collection))));
   } else {
     const warning = 'WARNUNG: data/history.json ist nicht lesbar — Verlauf in diesem Lauf nicht fortgeschrieben.';
+    console.warn(warning);
+    if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `\n> ${warning}\n`);
+  }
+
+  // data/cases.json (A-24, ADR-010) — one line per case and presence, the same
+  // rules: real changes only, dated by `stand`, never pruned, on the `git add`
+  // list.
+  const cases = loadHistory(CASES_FILE);
+  if (cases) {
+    writeAtomic(CASES_FILE, serializeCases(updateCases(cases, collection)));
+  } else {
+    const warning = 'WARNUNG: data/cases.json ist nicht lesbar — Archiv in diesem Lauf nicht fortgeschrieben.';
     console.warn(warning);
     if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `\n> ${warning}\n`);
   }

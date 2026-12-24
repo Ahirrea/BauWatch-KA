@@ -81,16 +81,3 @@ a decimal point. The status line writes "1,5 km" through `formatKm()` since
 #68.
 **DoD:** the badge reads "0,1 km" in German and "0.1 km" in English, always
 with one decimal, and a browser test covers both. (Label: `frontend`)
-
-### ⬜ #88 Long bars in the statistics tab are cut off
-Status: ready-for-agent (found while preparing A-24)
-
-`barsHtml()` in `src/ui/stats.js` sets the width as a share of the whole track, and
-`.stats-bar` in `src/shell.css` caps it at `calc(100% - 2.5rem)` to leave room for the
-number. At 414 px the cap is 156 of 196 px. Every bar above about 80 % of the largest
-value is therefore drawn equally long, and the others are too long next to it: on
-2026-12-23, 34 sites got 148 px next to 156 px for 45. The printed numbers are right.
-**Fix:** scale the share to the space that is left, such as
-`calc((100% - 2.5rem) * share)`, and drop the cap.
-**DoD:** a browser test compares bar widths with their values at 414 and 1280 px. A-24
-draws shares with the same bars and needs this first. (Label: `frontend`)

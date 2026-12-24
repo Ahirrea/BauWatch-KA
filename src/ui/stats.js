@@ -2,9 +2,10 @@
 //
 // All of Karlsruhe, not the filtered list (E1) — the filters sit in the Liste
 // tab and cannot be seen from here. Everything is derived at render time from
-// the snapshot the page already loaded (E7 of A-10, kept): no new data, no
-// request, nothing stored, and no visitor counted (A-15, tension 1). The
-// counting itself lives in src/lib/stats.js, where npm test sees it (E5).
+// the snapshot the page already loaded (E7 of A-10, kept); only what became of
+// finished sites comes from a file of its own, data/cases.json (A-24). Nothing
+// is stored, and no visitor is counted (A-15, tension 1). The counting itself
+// lives in src/lib/stats.js, where npm test sees it (E5).
 //
 // Forms (E3): text first — every value is printed, so there is no tooltip
 // layer (E4). One neutral series colour (--bar) for every chart except the
@@ -14,11 +15,14 @@ import { AMPEL_LABEL, VM_LABEL } from '../lib/i18n.js';
 import { formatRange } from '../lib/format.js';
 import {
   ENDET_BALD_TAGE,
+  MIN_CASES,
+  berlinDate,
   countBy,
   durationDays,
+  endDateReliability,
   endetInnerhalb,
+  finishedDurations,
   longest,
-  median,
   normalizeLabel,
   restdauerBands,
   summarize,
@@ -30,12 +34,16 @@ import { STAND_LOCALE, str } from './text.js';
 import { renderHistory } from './history.js';
 import { districtNames } from './districts.js';
 
+const CASES_URL = 'data/cases.json';
+
 let gezeichnet = false; // rendered once → re-render on new data / language
+let cases = null; // null = not loaded · 'error' · { entries, offline }
+let loadingCases = null; // the pending fetch, so the tab never fetches twice at once
 
 const zahl = (n, digits = 0) =>
   n.toLocaleString(STAND_LOCALE[state.lang], { maximumFractionDigits: digits, minimumFractionDigits: 0 });
 
-// "Typische Bauzeit" is a median (E8): days below 60, months (one decimal) up
+// Durations, the tile's median included (E8): days below 60, months (one decimal) up
 // to two years, years (one decimal) beyond.
 function dauerText(days) {
   if (days >= 730) return str('statsYears', { n: zahl(days / 365, 1) });
@@ -43,17 +51,22 @@ function dauerText(days) {
   return str('statsDays', { n: zahl(days) });
 }
 
-// Bars scale to the largest value, with a visible minimum, so a small count
-// next to a large one stays a short bar instead of vanishing.
-function barsHtml(entries) {
+const percent = (share) => share.toLocaleString(STAND_LOCALE[state.lang], { style: 'percent' });
+const dayText = (d) =>
+  new Date(`${d}T12:00:00Z`).toLocaleDateString(STAND_LOCALE[state.lang], { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'UTC' });
+
+// Bars scale to the largest value — shares, all of them below 1, to the whole —
+// with a visible minimum, so a small count next to a large one stays a short bar
+// instead of vanishing.
+function barsHtml(entries, format = zahl) {
   const max = Math.max(1, ...entries.map(([, n]) => n));
   return `<div class="stats-bars">${entries
     .map(
       ([label, n]) => `
         <span class="stats-bar-label">${escapeHtml(label)}</span>
         <span class="stats-bar-track">
-          <span class="stats-bar" style="width:${Math.max(1.5, (n / max) * 100).toFixed(1)}%"></span>
-          <span class="stats-bar-value">${zahl(n)}</span>
+          <span class="stats-bar" style="--share:${Math.max(0.015, n / max).toFixed(3)}"></span>
+          <span class="stats-bar-value">${escapeHtml(format(n))}</span>
         </span>`
     )
     .join('')}</div>`;
@@ -74,6 +87,75 @@ function bandLabel(upTo, i, bands) {
   // Bands past a month read in months (31–91 → 1–3, 92–365 → 3–12).
   if (upTo > 31) return str('statsBandMonths', { from: Math.round(from / 30.44) || 1, to: Math.round(upTo / 30.44) });
   return str('statsBandDays', { from, to: upTo });
+}
+
+const bandRows = (bands) => bands.map((b, i, all) => [bandLabel(b.upTo, i, all), b.count]);
+
+// --- What became of finished sites (A-24) -------------------------------------
+
+function endDateHtml(entries, today, source) {
+  const r = endDateReliability(entries, today);
+  if (r.total < MIN_CASES) return `<p class="stats-note">${escapeHtml(str('statsCasesFew'))}</p>`;
+  const kept = percent(r.kept / r.total);
+  const text = str('statsEndText', { total: zahl(r.total), kept, later: percent(r.later / r.total), earlier: percent(r.earlier / r.total) });
+  const later = r.medianLater === null ? '' : ` ${str('statsEndLater', { n: zahl(Math.round(r.medianLater)) })}`;
+  const labels = [str('statsEndWeek'), str('statsEndMonth'), str('statsEndLong')];
+  const rows = r.bands.map((b, i) => [labels[i], b.kept / b.total, b.total]).filter(([, , total]) => total >= MIN_CASES);
+  const bars = rows.length
+    ? `<p class="stats-note">${escapeHtml(str('statsEndBars'))}</p>${barsHtml(rows, percent)}`
+    : '';
+  return `<p class="stats-text">${escapeHtml(text).replace(kept, `<strong>${kept}</strong>`)}${escapeHtml(later)}</p>
+    ${bars}
+    <p class="stats-note">${escapeHtml(str('statsEndNote', { from: dayText(r.since) }) + source)}</p>`;
+}
+
+function finishedHtml(done, source) {
+  if (done.total < MIN_CASES) return `<p class="stats-note">${escapeHtml(str('statsCasesFew'))}</p>`;
+  const days = str('statsDoneDays', { n: zahl(Math.round(done.median)) });
+  return `<p class="stats-text">${escapeHtml(str('statsDoneText', { days })).replace(days, `<strong>${days}</strong>`)}</p>
+    ${barsHtml(bandRows(done.bands))}
+    <p class="stats-note">${escapeHtml(str('statsDoneNote', { total: zahl(done.total), from: dayText(done.since) }) + source)}</p>`;
+}
+
+/** Fills the tile and the two sections; the rest of the tab stays untouched. */
+function paintCases() {
+  const tile = el('stats-kpi-done');
+  if (!tile) return;
+  let typical = '–';
+  let end;
+  let finished;
+  if (cases === null || cases === 'error') {
+    if (cases === null) typical = '…';
+    end = finished = `<p class="stats-note">${escapeHtml(cases === null ? str('statsCasesLoading') : str('statsCasesError'))}</p>`;
+  } else {
+    const today = berlinDate(new Date());
+    const source = cases.offline ? ` ${str('statsCasesOffline')}` : '';
+    const done = finishedDurations(cases.entries, today);
+    // Never the median of the open sites instead: long ones are
+    // over-represented there, 4.8 months against 20 days (A-24/E3).
+    if (done.total >= MIN_CASES) typical = dauerText(done.median);
+    end = endDateHtml(cases.entries, today, source);
+    finished = finishedHtml(done, source);
+  }
+  tile.textContent = typical;
+  el('stats-end').innerHTML = `<h3>${escapeHtml(str('statsEnd'))}</h3>${end}`;
+  el('stats-done').innerHTML = `<h3>${escapeHtml(str('statsDone'))}</h3>${finished}`;
+}
+
+async function loadCases() {
+  try {
+    const res = await fetch(CASES_URL, { cache: 'no-cache' });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const entries = await res.json();
+    if (!Array.isArray(entries)) throw new Error('not an array');
+    cases = { entries, offline: res.headers.get('X-Bauwatch-Cache') === 'hit' };
+  } catch {
+    // A failed refresh keeps the figures already on screen.
+    if (cases === null) cases = 'error';
+  } finally {
+    loadingCases = null;
+  }
+  paintCases();
 }
 
 function render() {
@@ -98,7 +180,6 @@ function render() {
   const k = summarize(features);
   const dauern = features.map((f) => durationDays(f.properties));
   const ohneDaten = dauern.filter((d) => d === null).length;
-  const typisch = median(dauern);
   const bald = features.filter((f) => endetInnerhalb(f.properties, ENDET_BALD_TAGE, now)).length;
   const ampel = AMPEL_LABEL[state.lang];
   const kurz = { voll: str('filterVoll'), teil: str('filterTeil'), gering: str('filterGering') };
@@ -107,7 +188,7 @@ function render() {
   const kpis = `<div class="stats-kpis">
     <div class="stats-kpi"><span class="stats-kpi-value">${zahl(k.total)}</span><span class="stats-kpi-label">${escapeHtml(str('statsKpiTotal'))}</span></div>
     <div class="stats-kpi"><span class="stats-kpi-value">${zahl(k.voll)}</span><span class="stats-kpi-label">${escapeHtml(str('statsKpiVoll'))}</span></div>
-    <div class="stats-kpi"><span class="stats-kpi-value">${typisch === null ? '–' : escapeHtml(dauerText(typisch))}</span><span class="stats-kpi-label">${escapeHtml(str('statsKpiMedian'))}</span></div>
+    <div class="stats-kpi"><span class="stats-kpi-value" id="stats-kpi-done"></span><span class="stats-kpi-label">${escapeHtml(str('statsKpiMedian'))}</span></div>
     <div class="stats-kpi"><span class="stats-kpi-value">${zahl(bald)}</span><span class="stats-kpi-label">${escapeHtml(str('statsKpiBald', { n: ENDET_BALD_TAGE }))}</span></div>
   </div>`;
 
@@ -152,6 +233,8 @@ function render() {
     ${kpis}
     ${section(str('filterAmpelLabel'), stack)}
     <section class="stats-section stats-history" id="stats-history"></section>
+    <section class="stats-section" id="stats-end"></section>
+    <section class="stats-section" id="stats-done"></section>
     ${section(str('statsArt'), barsHtml(art))}
     ${section(str('statsVerursacher'), barsHtml(wer))}
     ${section(
@@ -162,7 +245,7 @@ function render() {
     ${section(str('statsBetroffen'), barsHtml(vm), str('statsBetroffenNote'))}
     ${section(
       str('statsRestdauer'),
-      barsHtml(rd.bands.map((b, i, all) => [bandLabel(b.upTo, i, all), b.count])) +
+      barsHtml(bandRows(rd.bands)) +
         (rdNote ? `<p class="stats-note">${escapeHtml(rdNote)}</p>` : '')
     )}
     ${section(
@@ -181,6 +264,11 @@ function render() {
   // A-16: the history takes the slot A-15/E2 reserved after the Sperrgrad
   // split. It keeps its own data and state across these re-renders.
   renderHistory(el('stats-history'));
+  // A-24: fetched on the first opening; a failed fetch is retried on the next
+  // render, as in history.js.
+  if (cases === 'error') cases = null;
+  paintCases();
+  if (cases === null) loadingCases ??= loadCases();
   gezeichnet = true;
 }
 
@@ -189,7 +277,10 @@ export function showStats() {
   render();
 }
 
-/** New data or a new language: redraw, but only once the tab has been drawn. */
-export function refreshStats() {
-  if (gezeichnet) render();
+/** New data or a new language: redraw, but only once the tab has been drawn.
+ *  With a new snapshot the archive has moved on too. */
+export function refreshStats({ newData = false } = {}) {
+  if (!gezeichnet) return;
+  render();
+  if (newData && !state.loadError) loadingCases ??= loadCases();
 }

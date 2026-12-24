@@ -11,7 +11,7 @@ import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { extname, join, normalize, sep } from 'node:path';
 import { ROOT } from '../client-modules.mjs';
-import { CHANGELOG, HISTORY, PLACES, ROUTE, SNAPSHOT } from './fixtures.mjs';
+import { CASES, CHANGELOG, HISTORY, PLACES, ROUTE, SNAPSHOT } from './fixtures.mjs';
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -74,6 +74,7 @@ export const FIXTURE_FILES = {
   'data/baustellen.geojson': SNAPSHOT,
   'data/changelog.json': CHANGELOG,
   'data/history.json': HISTORY,
+  'data/cases.json': CASES,
 };
 
 /** Playwright from node_modules (CI), or the one a cloud session has globally. */

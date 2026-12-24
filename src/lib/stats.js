@@ -269,3 +269,125 @@ export function changeOver(rows, key, days) {
     days: rows.length - 1 - i,
   };
 }
+
+// --- The archive per case (A-24) ------------------------------------------------
+// data/cases.json (ADR-010) holds facts: one entry per uninterrupted presence of
+// a case. Everything that depends on today's date is derived here. The archive
+// knows the official end of a case, not the end of the work.
+
+/** Days a case has to be quiet (A-24/E5): a return within them continues the
+ *  run, and only after them is a case judged. */
+export const RUHE_TAGE = 14;
+
+/** Below this many cases a figure is not shown (A-24/E9). */
+export const MIN_CASES = 30;
+
+/** Upper bounds (days) of the planned duration, the rows of the reliability
+ *  chart; null = longer (A-24/E9). */
+export const PLAN_BANDS = [7, 30, null];
+
+const isDay = (v) => typeof v === 'string' && DATE_RE.test(v);
+const daysApart = (from, to) => dayNumber(to) - dayNumber(from);
+
+// The first and the last day both count, as in durationDays() (#87, A-24/E11).
+const spanDays = (von, end) => daysApart(von, end) + 1;
+
+/**
+ * Per case its runs, in order, and its earliest start. A case with an
+ * unusable date is left out as a whole: without one of its entries it would
+ * look finished when it is not.
+ */
+function runsPerCase(entries) {
+  const cases = new Map();
+  for (const e of Array.isArray(entries) ? entries : []) {
+    if (!e?.id) continue;
+    if (!cases.has(e.id)) cases.set(e.id, []);
+    cases.get(e.id).push(e);
+  }
+  const usable = (e) => [e.seen, e.von, e.bis0, e.bis].every(isDay) && (e.gone === null || isDay(e.gone));
+  const out = [];
+  for (const list of cases.values()) {
+    if (!list.every(usable)) continue;
+    list.sort((a, b) => a.seen.localeCompare(b.seen) || (a.gone ?? '9').localeCompare(b.gone ?? '9'));
+    const runs = [];
+    for (const e of list) {
+      const last = runs.at(-1);
+      if (last && (!last.gone || daysApart(last.gone, e.seen) < RUHE_TAGE)) {
+        last.bis = e.bis;
+        last.gone = e.gone;
+      } else {
+        runs.push({ ...e });
+      }
+    }
+    // The city sometimes corrects a start backwards when a case returns.
+    const von = list.reduce((min, e) => (e.von < min ? e.von : min), list[0].von);
+    out.push({ runs, von });
+  }
+  return out;
+}
+
+// The day before the case vanished, but never later than its last `bis`: the
+// city removes a case the day after, and a data run that starts late must not
+// turn that into an extension (A-24/E8).
+const runEnd = ({ bis, gone }) => (gone && gone <= bis ? fromDayNumber(dayNumber(gone) - 1) : bis);
+
+/**
+ * How often the first announced end date held (A-24/E6). Counts cases that
+ * appeared after the archive's first day — an older one's first announcement is
+ * unknown — and whose announced end is at least RUHE_TAGE past.
+ * @param {object[]} entries data/cases.json
+ * @param {string} today "YYYY-MM-DD"
+ * @returns {{total: number, kept: number, later: number, earlier: number,
+ *   medianLater: ?number, since: ?string, bands: Array<{upTo: ?number, total: number, kept: number}>}}
+ */
+export function endDateReliability(entries, today) {
+  const cases = runsPerCase(entries);
+  const start = archiveStart(entries);
+  const bands = PLAN_BANDS.map((upTo) => ({ upTo, total: 0, kept: 0 }));
+  const out = { total: 0, kept: 0, later: 0, earlier: 0, medianLater: null, since: null, bands };
+  const delays = [];
+  for (const { runs: [first] } of cases) {
+    if (first.seen === start || daysApart(first.bis0, today) < RUHE_TAGE) continue;
+    const off = daysApart(first.bis0, runEnd(first));
+    const planned = spanDays(first.von, first.bis0);
+    const band = bands.find((b) => b.upTo === null || planned <= b.upTo);
+    out.total++;
+    band.total++;
+    if (off === 0) {
+      out.kept++;
+      band.kept++;
+    } else if (off > 0) {
+      out.later++;
+      delays.push(off);
+    } else {
+      out.earlier++;
+    }
+    if (!out.since || first.seen < out.since) out.since = first.seen;
+  }
+  out.medianLater = median(delays);
+  return out;
+}
+
+/**
+ * How long finished cases took (A-24/E7): from the earliest start to the end of
+ * the last run, pauses included. Finished = gone for at least RUHE_TAGE.
+ * @returns {{total: number, median: ?number, since: ?string, bands: Array<{upTo: ?number, count: number}>}}
+ */
+export function finishedDurations(entries, today) {
+  const bands = RESTDAUER_BANDS.map((upTo) => ({ upTo, count: 0 }));
+  const durations = [];
+  for (const { runs, von } of runsPerCase(entries)) {
+    const last = runs.at(-1);
+    if (!last.gone || daysApart(last.gone, today) < RUHE_TAGE) continue;
+    const days = spanDays(von, runEnd(last));
+    durations.push(days);
+    bands.find((b) => b.upTo === null || days <= b.upTo).count++;
+  }
+  return { total: durations.length, median: median(durations), since: archiveStart(entries), bands };
+}
+
+/** The archive's first day, or null. */
+function archiveStart(entries) {
+  const days = (Array.isArray(entries) ? entries : []).map((e) => e?.seen).filter(isDay);
+  return days.length ? days.reduce((min, d) => (d < min ? d : min)) : null;
+}

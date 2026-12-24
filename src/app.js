@@ -222,7 +222,7 @@ async function ladeSnapshot({ refresh }) {
     state.loadError = false;
     render();
     if (popupKey && state.selectedId === popupKey) openPopup(popupKey);
-    refreshStats();
+    refreshStats({ newData: true });
     // The "Neu" tab links only sites in the snapshot (A-19/E4); if it was
     // rendered before the data arrived, its links appear now.
     renderChangelogBody();

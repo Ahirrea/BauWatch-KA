@@ -22,7 +22,7 @@
 // echtes Push", siehe A-2): kein `push`-, kein
 // `notificationclick`-, kein `sync`-/`periodicsync`-Handler.
 
-const CACHE_SHELL = 'bauwatch-shell-v46';
+const CACHE_SHELL = 'bauwatch-shell-v47';
 const CACHE_DATA = 'bauwatch-data-v1';
 
 // App-Shell. `'./'` ist der Navigations-Einstieg (liefert index.html aus) und
@@ -104,7 +104,9 @@ const CHANGELOG_PATH = new URL(CHANGELOG_URL).pathname;
 // data/history.json (A-16, ADR-006) — the third data path, same rule: the
 // daily series is data, not shell, so network-first and not prefetched.
 const HISTORY_PATH = new URL('data/history.json', self.location).pathname;
-const DATA_PATHS = new Set([DATA_PATH, CHANGELOG_PATH, HISTORY_PATH]);
+// data/cases.json (A-24, ADR-010) — the fourth: the archive per case.
+const CASES_PATH = new URL('data/cases.json', self.location).pathname;
+const DATA_PATHS = new Set([DATA_PATH, CHANGELOG_PATH, HISTORY_PATH, CASES_PATH]);
 const SHELL_PATHS = new Set(SHELL.map((p) => new URL(p, self.location).pathname));
 
 // --- Lebenszyklus ----------------------------------------------------------
