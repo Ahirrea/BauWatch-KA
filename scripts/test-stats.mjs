@@ -177,7 +177,8 @@ check(
 }
 check('normalizeLabel: whitespace and spaced hyphen', normalizeLabel('Land  Baden - Württemberg') === 'Land Baden-Württemberg');
 check('normalizeLabel: an ordinary hyphen stays', normalizeLabel('Geh- und Radweg') === 'Geh- und Radweg');
-check('durationDays: von → bis in days', durationDays({ von: '2026-08-01', bis: '2026-08-31' }) === 30);
+check('durationDays: counts the first and the last day (#87)', durationDays({ von: '2026-08-01', bis: '2026-08-31' }) === 31);
+check('durationDays: start and end on the same day is one day', durationDays({ von: '2026-08-01', bis: '2026-08-01' }) === 1);
 check('durationDays: missing date → null', durationDays({ von: '2026-08-01', bis: null }) === null);
 check('durationDays: end before start → null', durationDays({ von: '2026-08-31', bis: '2026-08-01' }) === null);
 check('median: odd count', median([3, 1, 2]) === 2);

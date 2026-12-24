@@ -2,6 +2,7 @@
 // Ausführen: node scripts/test-quality.mjs (Exit 0 = ok, 1 = Fehler)
 
 import { analyzeQuality, summarizeQuality, renderQualityMarkdown } from './quality-report.mjs';
+import { berlinDate } from '../src/lib/stats.js';
 import { check, finish } from './check.mjs';
 
 const rec = (o) => ({
@@ -66,13 +67,12 @@ check('… und wird trotzdem gezählt', mitZukunft.dateIssues.startetSpaeter.len
 // Der heutige Normalfall: keiner beginnt später, der Block sagt „keine".
 check('sauberer Datensatz -> niemand beginnt später', ohneZukunft.dateIssues.startetSpaeter.length === 0);
 
-// #71: a site starting or ending today, built from the runner's LOCAL date
-// (toISOString() would shift the day east of UTC). new Date('yyyy-mm-dd') is
-// UTC midnight, so east of UTC a start today looked like "beginnt erst später"
-// and west of UTC an end today like "abgelaufen". CI runs in Europe/Berlin.
+// #71: a site starting or ending today. new Date('yyyy-mm-dd') is UTC midnight,
+// so east of UTC a start today looked like "beginnt erst später" and west of UTC
+// an end today like "abgelaufen". CI runs in Europe/Berlin. "Today" is the day in
+// Karlsruhe (#87).
 const jetzt = new Date();
-const pad = (n) => String(n).padStart(2, '0');
-const heute = `${jetzt.getFullYear()}-${pad(jetzt.getMonth() + 1)}-${pad(jetzt.getDate())}`;
+const heute = berlinDate(jetzt);
 const heuteRep = analyzeQuality(
   [rec({ vorgang: 'VH1', von: heute, bis: '2099-12-31' }), rec({ vorgang: 'VH2', von: '2020-01-01', bis: heute })],
   stats,
@@ -80,6 +80,22 @@ const heuteRep = analyzeQuality(
 );
 check(`Beginn heute (${heute}) -> nicht „beginnt erst später"`, heuteRep.dateIssues.startetSpaeter.length === 0);
 check(`Ende heute (${heute}) -> nicht „abgelaufen"`, heuteRep.dateIssues.abgelaufen.length === 0);
+
+// #87: the Action runs in UTC. At 23:30 UTC in winter it is already tomorrow in
+// Karlsruhe, and that is when the city adds the sites starting that day.
+const runnerZone = process.env.TZ;
+for (const zone of ['UTC', 'America/New_York', 'Asia/Tokyo']) {
+  process.env.TZ = zone;
+  const spaet = analyzeQuality(
+    [rec({ von: '2026-12-24', bis: '2027-01-10' }), rec({ von: '2026-12-01', bis: '2026-12-23' })],
+    stats,
+    new Date('2026-12-23T23:30:00Z')
+  );
+  check(`runner in ${zone}: a start on the new Karlsruhe day is not "beginnt erst später"`, spaet.dateIssues.startetSpaeter.length === 0);
+  check(`runner in ${zone}: an end on the past Karlsruhe day is "abgelaufen"`, spaet.dateIssues.abgelaufen.length === 1);
+}
+if (runnerZone === undefined) delete process.env.TZ;
+else process.env.TZ = runnerZone;
 
 check('Sperrung-Werte aggregiert', r.sperrungWerte.some((w) => w.wert === 'mit Verkehrsbehinderung'));
 check('summarizeQuality liefert Text', typeof summarizeQuality(r) === 'string' && summarizeQuality(r).length > 0);

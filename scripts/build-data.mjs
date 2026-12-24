@@ -28,6 +28,7 @@ import { utm32ToWgs84, transformGeometry } from '../src/lib/transform.js';
 import { classifyArt, classifySperrgrad, classifyVerkehrsmittel } from '../src/lib/classify.js';
 import { stripHtml, parseDate } from '../src/lib/format.js';
 import { cleanChangelogEntry, hasFeedContent } from '../src/lib/changelog.js';
+import { berlinDate } from '../src/lib/stats.js';
 import {
   diffFeatures,
   hasChanges,
@@ -214,7 +215,14 @@ function buildArea(geometries) {
   return { type: 'GeometryCollection', geometries: list };
 }
 
+// A timestamp that names its own zone, such as "2026-07-19T22:00:00Z".
+const ZONED_TIMESTAMP = /T.*(Z|[+-]\d{2}:?\d{2})$/i;
+
 function toIso(value) {
+  // The WFS sends both dates as UTC instants of Karlsruhe days: a start is
+  // local midnight (…T22:00:00Z, in winter …T23:00:00Z), an end 23:59:59
+  // local. Read on a UTC runner, every start fell on the day before (#87).
+  if (ZONED_TIMESTAMP.test(String(value ?? '').trim())) return berlinDate(value);
   const d = parseDate(value);
   if (!d) return null;
   // Serialize from LOCAL components: parseDate() yields local midnight, and

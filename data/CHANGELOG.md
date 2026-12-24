@@ -153,7 +153,7 @@ Automatisch von der Daten-Action gepflegt. Neueste Änderung zuerst.
 - ➖ ~~Schlossbergstraße zw. Steinkreuzstraße und Schwimmbad~~
 - ➖ ~~Pfarrer-Blink-Straße zw. Untermühlstraße und Alte Karlsruher Straße~~
 - ✏️ Weiherfeld Gebietsausbau — Ende: 2027-10-30 → 2027-08-31
-- ✏️ Geh- und Radwegverbingung zw. Weiherfeldstraße und Schwarzwaldstraße — Beginn: 2026-12-10 → 2026-12-13
+- ✏️ Geh- und Radwegverbingung zw. Weiherfeldstraße und Schwarzwaldstraße — Beginn: 2026-12-11 → 2026-12-14
 
 ## 14.12.2026, 07:16 — 8 neu, 1 entfernt (gesamt 156)
 
@@ -303,7 +303,7 @@ Automatisch von der Daten-Action gepflegt. Neueste Änderung zuerst.
 - ➖ ~~Tullastraße zw. Schückstraße und Striederstraße~~
 - ➖ ~~Striederstraße zw. Tullastraße und Gustav-Specht-Straße~~
 - ✏️ Emmy-Noether-Straße zw. Ada-Lovelace-Straße und Wilhem-Schickard-Straße — Ende: 2026-12-02 → 2026-12-11
-- ✏️ Parkstraße 30-68, Karl-Wilhelm-Straße 11-23 und 24-30 — Beginn: 2026-11-29 → 2026-12-02; Ende: 2027-03-30 → 2027-02-27
+- ✏️ Parkstraße 30-68, Karl-Wilhelm-Straße 11-23 und 24-30 — Beginn: 2026-11-30 → 2026-12-03; Ende: 2027-03-30 → 2027-02-27
 - ✏️ Hermann-Billing-Straße zw. Ettlinger Straße u. Beiertheimer Allee (Zufahrt Landratsamt) — Ende: 2026-12-09 → 2026-12-24
 - ✏️ Rheinhafenstraße Kreuzungsbereich Kirschstraße — sonstige Angaben aktualisiert
 - ✏️ Stephanienstraße zw. Karlstraße u. Leopoldstraße — Ende: 2027-01-10 → 2026-12-18
@@ -573,7 +573,7 @@ Automatisch von der Daten-Action gepflegt. Neueste Änderung zuerst.
 - ➕ **Südendstraße zw. Brauerstraße und Boeckhstraße**
 - ➕ **Brücke über die Alb**
 - ✏️ Goethestraße zw. Uhlandstraße und Yorckstraße — Ende: 2026-11-20 → 2027-01-16
-- ✏️ Seminarstraße zwischen Bismarckstraße und Moltkestraße — Beginn: 2026-11-16 → 2026-11-17; Ende: 2026-12-23 → 2027-02-26; Info geändert
+- ✏️ Seminarstraße zwischen Bismarckstraße und Moltkestraße — Beginn: 2026-11-17 → 2026-11-18; Ende: 2026-12-23 → 2027-02-26; Info geändert
 - ✏️ Haid-und-Neu-Straße zw. Hirtenweg und Karlsruher Straße — Ende: 2026-11-20 → 2026-11-27; Info geändert
 - ✏️ Haid- u.-Neu-Straße zw. Hirtenweg und Am Sportpark — Ende: 2026-11-20 → 2026-11-27
 
@@ -598,7 +598,7 @@ Automatisch von der Daten-Action gepflegt. Neueste Änderung zuerst.
 - ✏️ Siemensallee zw. B36/ Neureuter Straße und Laubenweg — Info geändert
 - ✏️ Augartenstraße Höhe Nr. 21 — Ende: 2026-12-31 → 2027-09-30
 - ✏️ Koellestraße 10-26 und 13-27a — Ende: 2026-12-31 → 2027-02-28
-- ✏️ Seminarstraße zwischen Bismarckstraße und Moltkestraße — Beginn: 2026-10-25 → 2026-11-16
+- ✏️ Seminarstraße zwischen Bismarckstraße und Moltkestraße — Beginn: 2026-10-26 → 2026-11-17
 - ✏️ Moltkestraße zw. Wörthstraße u. Seminarstraße — Ende: 2027-03-24 → 2029-08-31; Bezeichnung geändert; Info geändert
 - ✏️ Koyweg zw. Hinterwiesenweg und Elfmorgenbruch — Ende: 2026-12-18 → 2026-11-25
 - ✏️ Gleisübergänge Hinterwiesenweg zw. Kleingärtnerweg und Jagdstraße — Ende: 2026-12-18 → 2026-11-25
@@ -742,7 +742,7 @@ Automatisch von der Daten-Action gepflegt. Neueste Änderung zuerst.
 - ➕ **Jagdstraße von Rintheimer Hauptstr. bis Hinterwiesenweg**
 - ➕ **Drosselsangweg 1 bis Rintheimer Hauptstraße**
 - ✏️ Siemensallee zw. B36/ Neureuter Straße und Laubenweg — Ende: 2026-11-13 → 2026-11-10
-- ✏️ Turmbergstraße zw. Posseltstraße und Wolfweg — Beginn: 2026-11-01 → 2026-11-08; Ende: 2026-11-19 → 2026-11-30
+- ✏️ Turmbergstraße zw. Posseltstraße und Wolfweg — Beginn: 2026-11-02 → 2026-11-09; Ende: 2026-11-19 → 2026-11-30
 
 ## 10.11.2026, 13:25 — 2 neu, 1 geändert (gesamt 182)
 
@@ -763,8 +763,8 @@ Automatisch von der Daten-Action gepflegt. Neueste Änderung zuerst.
 - ➕ **Werderstraße zw. Marienstraße und Rüppurrer Straße**
 - ➖ ~~Werrenstraße Kreuzungsbereich Gänsbergstraße~~
 - ✏️ Yorckstraße zw. Sophienstraße und Yorckplatz — Ende: 2026-11-09 → 2026-11-10
-- ✏️ Weberstraße zw. Haydnplatz und Maximilianstraße — Beginn: 2026-11-04 → 2026-11-08; Ende: 2027-01-11 → 2026-12-22
-- ✏️ Maximilianstraße zw. Stabelstraße und Weberstraße — Beginn: 2026-11-05 → 2026-11-08; Ende: 2027-01-11 → 2026-12-22
+- ✏️ Weberstraße zw. Haydnplatz und Maximilianstraße — Beginn: 2026-11-05 → 2026-11-09; Ende: 2027-01-11 → 2026-12-22
+- ✏️ Maximilianstraße zw. Stabelstraße und Weberstraße — Beginn: 2026-11-06 → 2026-11-09; Ende: 2027-01-11 → 2026-12-22
 
 ## 09.11.2026, 06:51 — 14 neu, 4 entfernt (gesamt 179)
 
@@ -1041,7 +1041,7 @@ Automatisch von der Daten-Action gepflegt. Neueste Änderung zuerst.
 
 - ➕ **Glogauer Straße zw. Königsberger Straße und Im Eichbäumle**
 - ➖ ~~Böhmerwaldstraße zw. Mecklenburger Straße und Ludwigsburger Straße / Thüringer Straße zw. Egerlandstraße und Esslinger Srraße~~
-- ✏️ Herrmann-Billing-Straße zw. Ettlinger Straße und Ritterstraße — Beginn: 2026-10-18 → 2026-10-21; Ende: 2026-12-24 → 2027-02-20
+- ✏️ Herrmann-Billing-Straße zw. Ettlinger Straße und Ritterstraße — Beginn: 2026-10-19 → 2026-10-22; Ende: 2026-12-24 → 2027-02-20
 - ✏️ Gartenstraße zw. Weinbrennerplatz und Steinhäuserstraße — sonstige Angaben aktualisiert
 - ✏️ Kaiserstraße zw. Adlerstraße und Kronenstraße — Bezeichnung geändert; Info geändert
 - ✏️ Tullastraße Gleisüberfahrt Höhe Schückstraße — Ende: 2026-10-30 → 2026-12-18
@@ -1092,14 +1092,14 @@ Automatisch von der Daten-Action gepflegt. Neueste Änderung zuerst.
 - ➖ ~~Ritterstraße zw. Kriegsstraße und Hermann-Billing-Straße~~
 - ➖ ~~Nürnberger Straße zw. Rechts der Alb und Sperberweg~~
 - ➖ ~~Kronenstraße, Kaiserstraße, Kronenplatz~~
-- ✏️ Herrmann-Billing-Straße zw. Ettlinger Straße und Ritterstraße — Beginn: 2026-09-13 → 2026-10-18; Ende: 2026-12-31 → 2026-12-24; Info geändert
+- ✏️ Herrmann-Billing-Straße zw. Ettlinger Straße und Ritterstraße — Beginn: 2026-09-14 → 2026-10-19; Ende: 2026-12-31 → 2026-12-24; Info geändert
 - ✏️ Kaiserstraße zw. Kronenstraße und Adlerstraße — Ende: 2026-11-06 → 2026-11-30
 
 ## 26.10.2026, 16:04 — 2 neu, 2 geändert (gesamt 185)
 
 - ➕ **Danziger Straße, Falkenweg, Dammerstocker Straße, Saarbrücker Straße, Ettlinger Allee**
 - ➕ **Nikolausstraße zw. Lützowstraße und Allmendstraße**
-- ✏️ Knielinger Allee zw. Fachhochschule und Erzbergerstraße — Beginn: 2026-10-19 → 2026-10-25; Ende: 2026-10-28 → 2026-10-27
+- ✏️ Knielinger Allee zw. Fachhochschule und Erzbergerstraße — Beginn: 2026-10-20 → 2026-10-26; Ende: 2026-10-28 → 2026-10-27
 - ✏️ Finterstraße zwischen Baumeiserstraße und Ettlinger Straße — Sperrgrad: gering → voll
 
 ## 26.10.2026, 05:21 — 13 neu, 4 entfernt (gesamt 183)
@@ -1219,7 +1219,7 @@ Automatisch von der Daten-Action gepflegt. Neueste Änderung zuerst.
 - ➖ ~~Bannwaldallee zw. Griesbachstraße und Zufahrt Südtangente~~
 - ➖ ~~Knielinger Allee zw. Fachhochschule und Erzbergerstraße~~
 - ✏️ Lärchenweg zw. Fichtenweg und Donauschwabenstraße — Ende: 2026-10-30 → 2026-12-31
-- ✏️ Kaiserstraße zw. Kronenstraße und Adlerstraße — Beginn: 2026-09-30 → 2026-10-19; Ende: 2027-02-26 → 2026-11-06
+- ✏️ Kaiserstraße zw. Kronenstraße und Adlerstraße — Beginn: 2026-10-01 → 2026-10-20; Ende: 2027-02-26 → 2026-11-06
 
 ## 20.10.2026, 06:28 — 3 neu, 3 entfernt (gesamt 182)
 
@@ -1372,7 +1372,7 @@ Automatisch von der Daten-Action gepflegt. Neueste Änderung zuerst.
 
 - ✏️ Essenweinstraße, Sternbergstraße,  Gerwigstraße, Veilchenstraße, Haizingerstraße — Sperrgrad: gering → teil; Info geändert
 - ✏️ Breslauer Straße Wohnwege 64 A - I und 66 A -L — sonstige Angaben aktualisiert
-- ✏️ Uhlandstraße zw. Goethestraße und Sophienstraße — Beginn: 2026-09-13 → 2026-10-11; Ende: 2026-11-06 → 2026-10-29; Bezeichnung geändert
+- ✏️ Uhlandstraße zw. Goethestraße und Sophienstraße — Beginn: 2026-09-14 → 2026-10-12; Ende: 2026-11-06 → 2026-10-29; Bezeichnung geändert
 - ✏️ Sophienstraße Kreuzung Reinhold-Frank-Straße — sonstige Angaben aktualisiert
 - ✏️ Rußweg zw. Langenbruchweg und Mastweidenweg — Ende: 2026-10-30 → 2026-12-22
 - ✏️ Essostraße — sonstige Angaben aktualisiert
@@ -1647,7 +1647,7 @@ Automatisch von der Daten-Action gepflegt. Neueste Änderung zuerst.
 - ✏️ Kaiserstraße zw. Kronenstraße und adlerstraße — Ende: 2026-11-13 → 2026-10-30
 - ✏️ Fritz-Haber-Weg — sonstige Angaben aktualisiert
 - ✏️ Seminarstraße zw. Stephanienstraße und Bismarckstraße — Ende: 2026-10-02 → 2026-10-04
-- ✏️ Killisfeldstraße, Gudrunstraße, Oberwaldstraße, Dietrichstraße — Beginn: 2026-09-30 → 2026-10-01
+- ✏️ Killisfeldstraße, Gudrunstraße, Oberwaldstraße, Dietrichstraße — Beginn: 2026-10-01 → 2026-10-02
 
 ## 02.10.2026, 07:15 — 3 neu, 5 entfernt, 2 geändert (gesamt 178)
 
@@ -2160,8 +2160,8 @@ Automatisch von der Daten-Action gepflegt. Neueste Änderung zuerst.
 - ➕ **Frühlingstraße, Lohfeldstraße**
 - ➕ **Haid- u. neu-Straße zw. Hirtenweg und Am Sportpark**
 - ➖ ~~Hermann-Billing-Straße zw. Ettlinger Straße u. Beiertheimer Allee (Zufahrt Landratsamt)~~
-- ✏️ Kriegsstraße zw. Leopoldstraße u. Lessingstraße, Reinhold-Frank-Straße zwischen Kriegstraße u. Viktoriastraße — Beginn: 2026-08-20 → 2026-08-23
-- ✏️ Böhmerwaldstraße zw. Mecklenburger Straße und Ludwigsburger Straße / Thüringer Straße zw. Egerlandstraße und Esslinger Srraße — Beginn: 2026-09-01 → 2026-09-09; Ende: 2026-09-19 → 2026-10-30
+- ✏️ Kriegsstraße zw. Leopoldstraße u. Lessingstraße, Reinhold-Frank-Straße zwischen Kriegstraße u. Viktoriastraße — Beginn: 2026-08-21 → 2026-08-24
+- ✏️ Böhmerwaldstraße zw. Mecklenburger Straße und Ludwigsburger Straße / Thüringer Straße zw. Egerlandstraße und Esslinger Srraße — Beginn: 2026-09-02 → 2026-09-10; Ende: 2026-09-19 → 2026-10-30
 
 ## 10.09.2026, 06:16 — 9 entfernt, 1 geändert (gesamt 176)
 
@@ -2243,7 +2243,7 @@ Automatisch von der Daten-Action gepflegt. Neueste Änderung zuerst.
 - ✏️ Goethestraße zw. Uhlandstraße und Yorckstraße — sonstige Angaben aktualisiert
 - ✏️ Siemensallee zw. B36/ Neureuter Straße und Laubenweg — sonstige Angaben aktualisiert
 - ✏️ Fritz-Haber-Weg — sonstige Angaben aktualisiert
-- ✏️ Pforzheimer Straße - Waldshuter Straße - Turmbergbad - Campingplatz Durlach - Bundestraßenkreuz B3 / B10 — Beginn: 2026-08-07 → 2026-09-07; Ende: 2026-09-18 → 2026-09-17; Info geändert
+- ✏️ Pforzheimer Straße - Waldshuter Straße - Turmbergbad - Campingplatz Durlach - Bundestraßenkreuz B3 / B10 — Beginn: 2026-08-08 → 2026-09-08; Ende: 2026-09-18 → 2026-09-17; Info geändert
 - ✏️ Essostraße — sonstige Angaben aktualisiert
 - ✏️ Wattkopfstraße zw. Bernsteinstraße und Hellbergstraße und Bernsteinstraße zw. Wattkopfstraße und Kreuzelbergstraße — sonstige Angaben aktualisiert
 - ✏️ Gartenstraße zw. Brauerstraße und Einmündung Jollystraße — sonstige Angaben aktualisiert
@@ -2379,7 +2379,7 @@ Automatisch von der Daten-Action gepflegt. Neueste Änderung zuerst.
 
 - ➕ **Yorckstraße zw. Wichernstraße u. Yorckplatz**
 - ✏️ B 3 Grötzinger Straße zw. Badener Straße u. Bergbahnstraße — sonstige Angaben aktualisiert
-- ✏️ Bahnübergang Verlängerung Elbinger Straße — Beginn: 2026-08-30 → 2026-09-01
+- ✏️ Bahnübergang Verlängerung Elbinger Straße — Beginn: 2026-08-31 → 2026-09-02
 
 ## 02.09.2026, 14:42 — 1 neu, 3 geändert (gesamt 182)
 
@@ -2457,7 +2457,7 @@ Automatisch von der Daten-Action gepflegt. Neueste Änderung zuerst.
 - ✏️ Danziger Straße, Falkenweg, Dammerstocker Straße, Saarbrücker Straße, Ettlinger Allee — sonstige Angaben aktualisiert
 - ✏️ Wendtstraße zw. Kaiserallee und Ludwig-Marum-Straße — sonstige Angaben aktualisiert
 - ✏️ Ellmendinger Straße im Einmündungsbereich zur Lissenstraße — Ende: 2027-04-18 → 2026-10-09
-- ✏️ Ostmarkstraße zwischen Westmarkstraße und Kärntner Straße — Beginn: 2026-08-27 → 2026-08-30
+- ✏️ Ostmarkstraße zwischen Westmarkstraße und Kärntner Straße — Beginn: 2026-08-28 → 2026-08-31
 - ✏️ Vorholzstraße zw. Karlstraße und Hirschstraße — sonstige Angaben aktualisiert
 - ✏️ Ritterstraße zw. Am Schlossplatz und Bankhof — Info geändert
 - ✏️ Haid-und-Neu-Straße zw. Hirtenweg und Karlsruher Straße — Ende: 2026-10-18 → 2026-10-25
@@ -2552,7 +2552,7 @@ Automatisch von der Daten-Action gepflegt. Neueste Änderung zuerst.
 - ✏️ Kaiserstraße zw. Kreuzstraße und Kronenstraße — sonstige Angaben aktualisiert
 - ✏️ Siemensallee zw. B36/ Neureuter Straße und Laubenweg — sonstige Angaben aktualisiert
 - ✏️ K9659 Höhe DM — sonstige Angaben aktualisiert
-- ✏️ Stuttgarter Straße zw. Luisenstraße und Sybelstraße — Beginn: 2026-08-26 → 2026-08-23; Ende: 2026-09-05 → 2026-09-04
+- ✏️ Stuttgarter Straße zw. Luisenstraße und Sybelstraße — Beginn: 2026-08-27 → 2026-08-24; Ende: 2026-09-05 → 2026-09-04
 - ✏️ Ettlinger Allee zw. Zufahrt PSK (Höhe Nürnberger Straße) u. Ausfahrt PSK Anliegerfahrbahn Richtung Schwarzwaldkreuz — sonstige Angaben aktualisiert
 
 ## 28.08.2026, 00:09 — 2 neu, 1 entfernt, 7 geändert (gesamt 188)
@@ -2565,7 +2565,7 @@ Automatisch von der Daten-Action gepflegt. Neueste Änderung zuerst.
 - ✏️ Siemensallee zw. B36/ Neureuter Straße und Laubenweg — sonstige Angaben aktualisiert
 - ✏️ Kaiserstraße zw. Kreuzstraße und Kronenstraße — sonstige Angaben aktualisiert
 - ✏️ Sophienstraße Kreuzung Reinhold-Frank-Straße — sonstige Angaben aktualisiert
-- ✏️ Stuttgarter Straße zw. Luisenstraße und Sybelstraße — Beginn: 2026-08-23 → 2026-08-26; Ende: 2026-09-09 → 2026-09-05
+- ✏️ Stuttgarter Straße zw. Luisenstraße und Sybelstraße — Beginn: 2026-08-24 → 2026-08-27; Ende: 2026-09-09 → 2026-09-05
 - ✏️ Ettlinger Allee zw. Zufahrt PSK (Höhe Nürnberger Straße) u. Ausfahrt PSK Anliegerfahrbahn Richtung Schwarzwaldkreuz — sonstige Angaben aktualisiert
 
 ## 27.08.2026, 10:50 — 6 geändert (gesamt 187)
@@ -2621,7 +2621,7 @@ Automatisch von der Daten-Action gepflegt. Neueste Änderung zuerst.
 
 ## 25.08.2026, 18:45 — 1 geändert (gesamt 186)
 
-- ✏️ Ludwig-Erhard-Allee 3 — Beginn: 2026-08-16 → 2026-08-24
+- ✏️ Ludwig-Erhard-Allee 3 — Beginn: 2026-08-17 → 2026-08-25
 
 ## 25.08.2026, 14:59 — 1 entfernt, 4 geändert (gesamt 186)
 
@@ -2638,7 +2638,7 @@ Automatisch von der Daten-Action gepflegt. Neueste Änderung zuerst.
 - ➖ ~~Uhlandstraße zw. Gorthestraße und Sophienstraße~~
 - ✏️ Wendtstraße zw. Kaiserallee und Ludwig-Marum-Straße — sonstige Angaben aktualisiert
 - ✏️ Gerwigstraße zw. Käppelestraße und Ostring — sonstige Angaben aktualisiert
-- ✏️ Kaiserallee zw. Yorckstraße u. Uhlandstraße — Beginn: 2026-08-16 → 2026-08-24
+- ✏️ Kaiserallee zw. Yorckstraße u. Uhlandstraße — Beginn: 2026-08-17 → 2026-08-25
 
 ## 25.08.2026, 03:41 — 5 neu, 3 entfernt, 5 geändert (gesamt 186)
 
@@ -2669,7 +2669,7 @@ Automatisch von der Daten-Action gepflegt. Neueste Änderung zuerst.
 - ➖ ~~Wickinger Straße zww. VBK Betriebshof und Honsellstraße~~
 - ➖ ~~Glogauer Straße zw. Beuthener Straße und Kösliner Straße~~
 - ✏️ Wendtstraße zw. Kaiserallee und Ludwig-Marum-Straße — sonstige Angaben aktualisiert
-- ✏️ Ruschgraben, Karlsruher Str., Hagdornstr. — Beginn: 2026-06-03 → 2026-08-23; Ende: 2026-09-07 → 2026-09-30; Info geändert
+- ✏️ Ruschgraben, Karlsruher Str., Hagdornstr. — Beginn: 2026-06-04 → 2026-08-24; Ende: 2026-09-07 → 2026-09-30; Info geändert
 - ✏️ Reinhold-Frank-Straße zw. Viktoriastraße und Kriegstraße — sonstige Angaben aktualisiert
 - ✏️ Vorholzstraße zw. Karlstraße und Hirschstraße — sonstige Angaben aktualisiert
 - ✏️ Fritz-Haber-Weg — Ende: 2026-08-28 → 2026-09-30
@@ -3011,7 +3011,7 @@ Automatisch von der Daten-Action gepflegt. Neueste Änderung zuerst.
 - ✏️ Sophienstraße Kreuzung Reinhold-Frank-Straße — sonstige Angaben aktualisiert
 - ✏️ K9659 Höhe DM — sonstige Angaben aktualisiert
 - ✏️ Babbergerstraße, Waidweg, Hermann-Schneider-Allee — sonstige Angaben aktualisiert
-- ✏️ Rheinhafenstraße zw. B36/Eckenerstraße und Hopfenstraße — Beginn: 2026-08-09 → 2026-08-12; Ende: 2026-09-05 → 2026-08-28; Bezeichnung geändert; Info geändert
+- ✏️ Rheinhafenstraße zw. B36/Eckenerstraße und Hopfenstraße — Beginn: 2026-08-10 → 2026-08-13; Ende: 2026-09-05 → 2026-08-28; Bezeichnung geändert; Info geändert
 
 ## 13.08.2026, 07:44 — 3 geändert (gesamt 178)
 
@@ -3037,7 +3037,7 @@ Automatisch von der Daten-Action gepflegt. Neueste Änderung zuerst.
 - ✏️ Sophienstraße Kreuzung Reinhold-Frank-Straße — sonstige Angaben aktualisiert
 - ✏️ Rheinhafenstraße zw. Daxlanderstraße und Südliche Uferstraße — sonstige Angaben aktualisiert
 - ✏️ B 3 Grötzinger Straße zw. Bergbahnstraße u. Rittnertstraße — Ende: 2026-08-14 → 2026-08-17
-- ✏️ Bergbahnstraße zw. B 3 Grötzinger Straße und Am Steinbruch — Beginn: 2026-08-09 → 2026-08-10
+- ✏️ Bergbahnstraße zw. B 3 Grötzinger Straße und Am Steinbruch — Beginn: 2026-08-10 → 2026-08-11
 - ✏️ Gymnasiumstraße zw. Rittnertstraße und Turmbergstraße — sonstige Angaben aktualisiert
 
 ## 12.08.2026, 11:18 — 1 neu, 1 geändert (gesamt 183)
@@ -3058,7 +3058,7 @@ Automatisch von der Daten-Action gepflegt. Neueste Änderung zuerst.
 ## 11.08.2026, 15:20 — 3 geändert (gesamt 177)
 
 - ✏️ Breslauer Straße Wohnwege 64 A - I und 66 A -L — sonstige Angaben aktualisiert
-- ✏️ Rintheimer Querallee und Büchiger Allee — Sperrgrad: gering → teil; Beginn: 2026-08-09 → 2026-08-04; Ende: 2026-12-18 → 2026-10-25; Info geändert
+- ✏️ Rintheimer Querallee und Büchiger Allee — Sperrgrad: gering → teil; Beginn: 2026-08-10 → 2026-08-05; Ende: 2026-12-18 → 2026-10-25; Info geändert
 - ✏️ Rheinhafenstraße zw. Daxlanderstraße und Südliche Uferstraße — sonstige Angaben aktualisiert
 
 ## 11.08.2026, 11:06 — 1 geändert (gesamt 177)
@@ -3372,7 +3372,7 @@ Automatisch von der Daten-Action gepflegt. Neueste Änderung zuerst.
 - ✏️ Litzenhardtstraße zw. Neue-Anlage-Straße und Martinstraße — Ende: 2026-08-03 → 2026-08-05
 - ✏️ B 3 Grötzinger Straße zw. Bergbahnstraße u. Rittnertstraße — Ende: 2026-08-10 → 2026-08-07
 - ✏️ Fritz-Haber-Weg — sonstige Angaben aktualisiert
-- ✏️ Essenweinstraße zw. Sternbergstraße und Humboldtstraße — Beginn: 2026-07-13 → 2026-07-30; Ende: 2026-10-16 → 2026-09-11
+- ✏️ Essenweinstraße zw. Sternbergstraße und Humboldtstraße — Beginn: 2026-07-14 → 2026-07-31; Ende: 2026-10-16 → 2026-09-11
 
 ## 31.07.2026, 05:37 — 8 neu, 11 entfernt, 2 geändert (gesamt 196)
 

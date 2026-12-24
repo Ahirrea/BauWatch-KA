@@ -71,6 +71,7 @@ City WFS ─(Action: scripts/build-data.mjs, every 4 h)→ data/baustellen.geojs
 
 - **Deduplicate on `vorgangsnummer`, not on `id`.** Every case comes as a point and a shape with different `id`s.
 - **Real WFS field names** (don't guess): `vorgangsnummer`, `vorgangszeitraum_von`/`_bis`, `lage`, `art`, `verursacher`, `zusatzinfo`, `sperrung`, `gemeinde`. **`sperrung` is authoritative** for the traffic-light status; free text must not override it.
+- **The WFS dates are UTC instants of Karlsruhe days** (`…T22:00:00Z` is the *next* day). Take the day through `berlinDate()`, never from the runner's time zone. Snapshots in the Git history from before #87 hold a `von` one day early.
 - **`geometry` is always the `Point`**; all shapes of a case go into `properties.area`. About 20 % of shapes are lines, and none is an axis-aligned rectangle: rotate fake shapes.
 - `transformGeometry()` transforms unconditionally; check `looksLikeUtm32` first, as `buildArea()` does.
 - **Coordinate order:** GeoJSON is `[lon, lat]`, Leaflet expects `[lat, lng]`.

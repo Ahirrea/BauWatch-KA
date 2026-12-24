@@ -170,6 +170,37 @@ const datum = buildFeature(
 check('toIso: dd.mm.yyyy behält den Kalendertag (zeitzonenfest)', datum.properties.von === '2026-08-07');
 check('toIso: ISO-Datum behält den Kalendertag', datum.properties.bis === '2026-08-20');
 
+// The raw format of the WFS (read on 2026-12-24, #87): both dates are UTC instants
+// of Karlsruhe days, a start at 00:00:00 and an end at 23:59:59 local time. The
+// day must come out the same on a runner in any zone, so the zone is switched
+// here: CI runs in Europe/Berlin, where the old code was right by accident.
+const runnerZone = process.env.TZ;
+for (const zone of ['UTC', 'Europe/Berlin', 'America/New_York', 'Asia/Tokyo']) {
+  process.env.TZ = zone;
+  for (const [what, rawVon, rawBis, von, bis] of [
+    ['summer', '2026-07-19T22:00:00Z', '2026-07-20T21:59:59Z', '2026-07-20', '2026-07-20'],
+    ['winter', '2026-12-23T23:00:00Z', '2027-01-10T22:59:59Z', '2026-12-24', '2027-01-10'],
+    ['start in summer, end in winter', '2026-09-27T22:00:00Z', '2027-01-21T22:59:59Z', '2026-09-28', '2027-01-21'],
+    ['day the clocks go back', '2026-10-24T22:00:00Z', '2026-10-25T22:59:59Z', '2026-10-25', '2026-10-25'],
+    ['day the clocks go forward', '2027-03-27T23:00:00Z', '2027-03-28T21:59:59Z', '2027-03-28', '2027-03-28'],
+  ]) {
+    const p = buildFeature(props({ vorgangszeitraum_von: rawVon, vorgangszeitraum_bis: rawBis }), PUNKT, []).properties;
+    check(`raw WFS dates, runner in ${zone}, ${what}`, p.von === von && p.bis === bis, `${p.von} – ${p.bis}`);
+  }
+}
+if (runnerZone === undefined) delete process.env.TZ;
+else process.env.TZ = runnerZone;
+
+// The committed snapshot must hold corrected starts too. Work starts on Mondays:
+// in all 365 snapshots up to 2026-12-24 the uncorrected starts fell on a Sunday
+// more than twice as often as on a Monday. A snapshot from before #87 that slips
+// back in (a rebase, a restored file) fails here instead of flooding "Neu".
+{
+  const { features } = JSON.parse(readFileSync(new URL('../data/baustellen.geojson', import.meta.url), 'utf8'));
+  const startsOn = (day) => features.filter((f) => new Date(f.properties.von).getUTCDay() === day).length;
+  check('committed snapshot: more sites start on a Monday than on a Sunday', startsOn(1) > startsOn(0), `${startsOn(1)} Mo, ${startsOn(0)} So`);
+}
+
 // --- buildArea() im Detail --------------------------------------------------
 
 check('buildArea: Punkt ergibt keine Fläche', buildArea([PUNKT]) === null);

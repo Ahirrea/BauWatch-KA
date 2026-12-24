@@ -1579,6 +1579,55 @@ Both fields name it in `aria-describedby`. `--text-muted` on `--surface`:
 "Karl-Friedrich-Str. 10" find theirs. Setting points on the map instead of
 typing is a requirement of its own (A-23).
 
+### ✅ #87 Start dates appear to be one day early
+Status: done (found while measuring for A-24, 2026-12-23)
+
+Of the 651 cases that appeared between 2026-07-21 and 2026-12-23, none showed up
+on its `von` or before, and 560 exactly one day after it. 409 of all 837 cases
+"start" on a Sunday. `bis` looks right: 141 cases end on the last day of a month,
+and cases vanish the day after.
+
+**Likely cause, not proven:** the WFS sends local midnight as a UTC timestamp
+(`…T22:00:00Z`), and `toIso()` in `scripts/build-data.mjs` takes the calendar day
+on a UTC runner. The WFS is blocked in cloud sessions, so the raw values need an
+inspection step in an Action run (`docs/notes/data-pipeline.md`).
+**DoD:** the raw format of both dates is recorded in the note; `von` is the day the
+city means, on a runner in any time zone, with a test on the raw format; `bis` is
+unchanged. The first run after the fix changes nearly every case: it must not
+flood the "Neu" tab and the feed. (Label: `data`)
+
+**Done 2026-12-24.** The cause is proven on the raw values of all 120 open cases,
+read straight from the WFS. Both dates are `xsd:dateTime`, sent as UTC instants of
+Karlsruhe days: a start is 00:00:00 local (`…T22:00:00Z`, in winter `…T23:00:00Z`),
+an end 23:59:59 local (`…T21:59:59Z` or `…T22:59:59Z`). Read on a UTC runner, a
+start falls on the day before and an end stays on its day. That explains both
+halves of the finding.
+
+- **Build:** `toIso()` takes the calendar day in Karlsruhe (`berlinDate()`) from
+  every timestamp that names its zone. The quality report compares with today in
+  Karlsruhe, or a site starting today would count as "beginnt erst später" late in
+  the evening.
+- **Duration:** `durationDays()` now counts the first and the last day. The missing
+  day in `von` had hidden that it did not. "Am längsten" and the median tile keep
+  their numbers; only the printed start dates move.
+- **Committed files, same commit:** every `von` in `data/baustellen.geojson` and both
+  dates of every "Beginn: … → …" in `data/changelog.json` and `data/CHANGELOG.md` are
+  one day later, and `feeds/alle.xml` is generated again. `stand` and the feed's ids
+  stay. `data/history.json` and `data/QUALITY.md` hold no start date.
+- **Checked:** the fixed build, run with `TZ=UTC` against the live WFS, reports "Keine
+  Änderung" for all 120 cases, so the first Action run logs nothing. The raw format is
+  tested in four runner time zones, across both clock changes. A test on the
+  committed snapshot fails if uncorrected starts come back.
+- **Before landing:** if the data Action has committed in the meantime, take `main`'s
+  data files and apply the same shift to them again.
+
+**For A-24:** `data/cases.json` was not on `main` yet, so there was nothing to correct
+in it. It has to build on the corrected `von`:
+- Its backfill reads old snapshots from the Git history. Those keep the wrong start
+  for good, so it adds one day to every `von` from a commit before this one. `stand`
+  cannot tell them apart, because this commit keeps it.
+- Its day-counting helper needs the `+ 1` of A-24/E11, as `durationDays()` has it now.
+
 ---
 
 ## Implementing elaborated requirements

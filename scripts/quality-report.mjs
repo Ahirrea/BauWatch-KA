@@ -16,6 +16,7 @@
 // Eingabe: normalisierte Records (von build-data.mjs erzeugt) + Zähler-Statistik.
 
 import { parseDate } from '../src/lib/format.js';
+import { berlinDate } from '../src/lib/stats.js';
 
 const KA_BBOX = { lonMin: 8.2, lonMax: 8.6, latMin: 48.9, latMax: 49.1 };
 const MAX_EXAMPLES = 10;
@@ -31,7 +32,9 @@ function label(r) {
  * @param {Date} [now]
  */
 export function analyzeQuality(records, stats, now = new Date()) {
-  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  // Today in Karlsruhe, not on the runner: late in the evening UTC is a day
+  // behind, and a site starting today would count as "beginnt erst später" (#87).
+  const today = parseDate(berlinDate(now));
 
   const missing = {
     von: [],

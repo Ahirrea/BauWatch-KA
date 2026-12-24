@@ -126,7 +126,8 @@ export function normalizeLabel(label) {
 
 /**
  * Total duration of a case in days (von → bis), or null without both dates
- * or with an end before the start.
+ * or with an end before the start. The first and the last day both count: a
+ * site that starts and ends on the same day lasts one day (#87).
  * @param {{von?: string|null, bis?: string|null}} props
  */
 export function durationDays(props) {
@@ -134,7 +135,7 @@ export function durationDays(props) {
   const bis = parseDate(props?.bis);
   if (!von || !bis) return null;
   const days = daysBetween(von, bis);
-  return days >= 0 ? days : null;
+  return days >= 0 ? days + 1 : null;
 }
 
 /** Median of a list of numbers (mean of the middle two for an even count). */
