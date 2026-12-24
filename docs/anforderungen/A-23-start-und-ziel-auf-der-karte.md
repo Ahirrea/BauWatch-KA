@@ -337,8 +337,10 @@ of modules in `src/ui/`, and "the build assigns `district`" gets "of a site".
 - [x] `datenschutz.html` changed in the same commit as the code.
 - [x] `SHELL` complete, `CACHE_SHELL` bumped, docs updated.
 - [x] `npm test`, `npm run test:browser` and `npm run lint` green.
-- [ ] Tried by hand on a real phone: hitting the spot, the zoom after the first
-  tap, no keyboard popping up on the way back.
+- [x] Tried by hand on a real phone: hitting the spot, the zoom after the first
+  tap, no keyboard popping up on the way back. *Tested by the idea's originator
+  on her own phone on 2026-12-24: it works. Which system was not recorded, nor
+  the single points.*
 
 ## Implementation notes (2026-12-23)
 
@@ -356,9 +358,10 @@ caught. Contrast on the card: text 17.40:1 light and 13.96:1 dark, second line
 7.05 and 7.00, message 5.92 and 5.62; the pin against the tile background 7.95
 and 8.32 (background colour assumed, #f2efe9 and #23211d).
 
-**Not checked:** the real routing service and the real tiles, which a cloud
-session does not reach (stand-ins in the tests, a drawn map in the screenshots),
-and a real phone.
+**Tested on a real phone on 2026-12-24** by the idea's originator, on the live
+page, where map and routing service are the real ones: it works. That is one
+successful run, not more. A cloud session reaches neither service: the tests
+use stand-ins, the screenshots a drawn map.
 
 ## Implementation steps
 
