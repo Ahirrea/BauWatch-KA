@@ -2,6 +2,15 @@
 
 Automatisch von der Daten-Action gepflegt. Neueste Änderung zuerst.
 
+## 25.12.2026, 01:13 — 6 entfernt (gesamt 114)
+
+- ➖ ~~Hermann-Billing-Straße zw. Ettlinger Straße u. Beiertheimer Allee (Zufahrt Landratsamt)~~
+- ➖ ~~Freydorfstraße zw. Moltke- u. Grenadierstraße~~
+- ➖ ~~Hermann-Billing-Straße zw. Badenwerkstraße u.Ritterstraße~~
+- ➖ ~~Werthmannstraße zw. Klosterweg und Pastor-Felke-Straße~~
+- ➖ ~~Pastor-Felke-Straße zw. Werthmannstraße und Sebastian-Kneipp-Straße~~
+- ➖ ~~Bergbahnstraße zw. Turmbergstraße und Kastellstraße~~
+
 ## 24.12.2026, 01:19 — 2 neu, 6 entfernt (gesamt 120)
 
 - ➕ **Marie-Alexandra-Straße zw. Karlstraße und Karolinenstraße**
