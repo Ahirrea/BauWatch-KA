@@ -387,7 +387,9 @@ Checked beyond the suites: a simulated build with a stand-in for the city's serv
 it is), and seeded breaks in end-date cap, refresh, minimum number, rows and service
 worker, each caught by a test.
 
-**Not checked:** a real Action run with the new file, and a real phone.
+**Checked after landing:** the first Action run with a data change (2026-12-25) closed
+the entries of six vanished cases and logged no false change of a start date. The
+idea's originator looked at the tab on a real phone (2026-12-26): fine.
 
 ## Open question for the city
 
