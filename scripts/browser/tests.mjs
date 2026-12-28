@@ -1296,6 +1296,35 @@ for (const lang of ['de', 'en']) {
   });
 }
 
+// settled() waits for the page to follow a new size (#89), so it would forgive
+// a page that follows late. This one counts frames, not time.
+test('pick: turning the phone, the credits are on the card with the next picture (A-23/E5)', PHONE, async ({ page, site }) => {
+  await openMap(page, site);
+  await page.click('#route-btn');
+  await page.click('#route-start-map');
+  await settled(page);
+  const upright = PHONE.viewport;
+  for (const size of [{ width: upright.height, height: upright.width }, upright]) {
+    await page.evaluate((width) => {
+      window.__turned = new Promise((resolve) => {
+        const heard = () => {
+          if (window.innerWidth !== width) return;
+          window.removeEventListener('resize', heard);
+          // The second frame callback comes after the first picture.
+          requestAnimationFrame(() => requestAnimationFrame(() => {
+            const box = (id) => document.getElementById(id).getBoundingClientRect();
+            resolve({ credits: box('map-credits').bottom, card: box('pick-card').top });
+          }));
+        };
+        window.addEventListener('resize', heard);
+      });
+    }, size.width);
+    await page.setViewportSize(size);
+    const { credits, card } = await page.evaluate(() => window.__turned);
+    assert.ok(Math.abs(credits - card) <= 1, `${size.width} × ${size.height}: credits end at ${credits}, card starts at ${card}`);
+  }
+});
+
 test('pick: Tab reaches the map, its zoom, the credits and the card only (A-23)', {}, async ({ page, site }) => {
   await openMap(page, site);
   await page.click('#route-btn');

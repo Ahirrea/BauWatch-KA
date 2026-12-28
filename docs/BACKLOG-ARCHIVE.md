@@ -1646,6 +1646,43 @@ draws shares with the same bars and needs this first. (Label: `frontend`)
 because "100 %" is wider than a count. Test: "a bar is as long as its number
 says" compares bars and values at 414 and 1280 px.
 
+### ✅ #89 A browser test measures before the page has heard of the new size
+Status: done (a red CI run on 2026-12-24, on a commit that was green elsewhere)
+
+"pick (en): the card stands alone and leaves room on every layout" (A-23/E5) failed
+once in CI at 320 × 640, on commit `d7de81b`: the credits ended at 506 px, the card
+started at 480.5 px. The same commit passed on `main` and locally. 506 is 640 − 134,
+the card's height on desktop: `--pick-height` was still the one from before the resize.
+**DoD:** `settled()` waits until the page has followed a new window size; no retry, no
+wider tolerance. The test still fails when `--pick-height` is never updated, and waits
+when the page's handlers are late. Other tests that change the size are checked for the
+same gap. (Label: `setup`)
+
+**Done 2026-12-28.** Only the test was early, the page is right:
+
+- **Measured:** after `setViewportSize()` a script can read the new layout before the
+  page's `resize` event has run (seen locally, a gap of about 8 ms). In every picture
+  the browser painted, the credits already sat on the card. So turning a phone while
+  choosing a point shows nothing wrong.
+- **Reproduced:** with the page's three signals (`resize`, `ResizeObserver`,
+  `matchMedia`) delayed by 300 ms, the old `settled()` gives the CI's 506 px. That the
+  CI machine was late in the same way is a conclusion from the numbers, not observed.
+- **Fix:** `settled()` waits for two frames and, after a new window size, until the five
+  values of `measure()` fit their elements, for at most 3 s. Then the test goes on, and
+  its own assertion names the fault.
+- **Same gap:** "buttons (de/en): free on every layout" (A-21/E6), the only other test
+  that changes the size. It failed under the same delay and is covered by the same fix.
+- **New test:** "pick: turning the phone, the credits are on the card with the next
+  picture" counts frames, not time. `settled()` now forgives a page that follows late;
+  this test does not.
+- **Checked:** the four layout tests 20 of 20 without delay, 12 of 12 at 300 ms, 4 of 4
+  at 1000 ms, and all 70 at 300 ms. With `--pick-height` frozen, the layout tests of A-23
+  fail; with the app itself 300 ms late, the new test fails.
+
+Seen on the way, not changed: with the desktop panel collapsed, `--quick-bottom` is 2 px
+too small until something measures again, which puts the update banner 2 px closer to the
+buttons.
+
 ---
 
 ## Implementing elaborated requirements

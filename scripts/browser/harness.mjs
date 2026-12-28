@@ -206,15 +206,36 @@ export async function openMap(page, site) {
 
 // --- Reading the page ------------------------------------------------------------
 
+// What measure() in src/ui/panel.js hands to the CSS, and the box it comes from.
+const MEASURED = [
+  ['--sheet-collapsed', 'panel-head', 'height'],
+  ['--searchbar-bottom', 'searchbar', 'bottom'],
+  ['--quick-width', 'quick', 'width'],
+  ['--quick-bottom', 'quick', 'bottom'],
+  ['--pick-height', 'pick-card', 'height'],
+];
+// Long enough for a busy machine. After that the test goes on and its own
+// assertion says what is wrong; a timeout in here would not.
+const MEASURE_LIMIT_MS = 3000;
+
 /**
  * Waits until map, sheet and popup have come to rest. It asks for running
  * animations instead of comparing positions alone: on a busy machine an
  * animation that has not taken its first step looks exactly like rest.
+ *
+ * The same goes for a new window size (#89): the layout has it at once, the
+ * page hears of it with its next frame. Until then the old measurements stand
+ * still too. So two frames must have passed, and after a new size the
+ * measurements must fit; without one, nothing here forgives a wrong one.
  */
 export async function settled(page) {
-  await page.evaluate(() => (window.__still = { at: '', looks: 0 }));
+  await page.evaluate(() => {
+    const still = (window.__still = { at: '', looks: 0, frames: 0, since: performance.now(), size: window.__still?.size });
+    requestAnimationFrame(() => requestAnimationFrame(() => (still.frames = 2)));
+  });
   await page.waitForFunction(
-    () => {
+    ({ measured, limit }) => {
+      const still = window.__still;
       const map = window.__map;
       const c = map.getCenter();
       const popups = [...document.querySelectorAll('.leaflet-popup')].map((p) => p.getBoundingClientRect().top);
@@ -222,10 +243,20 @@ export async function settled(page) {
       const at = [c.lat, c.lng, map.getZoom(), document.getElementById('panel').offsetHeight, ...popups].join();
       // Leaflet has no public flag for these two; the vendored copy is pinned.
       const moving = map._animatingZoom || map._panAnim?._inProgress || document.getAnimations().length > 0;
-      window.__still = { at, looks: at === window.__still.at && !moving ? window.__still.looks + 1 : 0 };
-      return window.__still.looks >= 2;
+      const tokens = document.documentElement.style;
+      const fits = measured.every(
+        ([token, id, side]) =>
+          parseFloat(tokens.getPropertyValue(token)) === Math.ceil(document.getElementById(id).getBoundingClientRect()[side])
+      );
+      const size = `${window.innerWidth} × ${window.innerHeight}`;
+      const heard = still.frames === 2 && (size === still.size || fits || performance.now() - still.since > limit);
+      still.looks = at === still.at && !moving && heard ? still.looks + 1 : 0;
+      still.at = at;
+      if (still.looks < 2) return false;
+      still.size = size;
+      return true;
     },
-    null,
+    { measured: MEASURED, limit: MEASURE_LIMIT_MS },
     { polling: 60 }
   );
 }
