@@ -7,7 +7,7 @@
 see the full closures that may stop me, also when the city does not mention my
 mode of transport, so that "nothing on your way" can be trusted.
 
-**Refined on:** 2026-12-30 (draft: E1, E2 and E3 wait for the idea's originator)
+**Refined on:** 2026-12-30 (E1, E2 and E3 decided the same day)
 **Constrained by:** [A-1](./A-1-mein-arbeitsweg.md)/E3, E4, E10, E14 ·
 [A-12](./A-12-filterzeile-restdauer-kennzahlen.md)/E3 ·
 [A-15](./A-15-statistik.md)/E2 · [#28](../BACKLOG-ARCHIVE.md) (feed shows less
@@ -131,18 +131,24 @@ many of the rest are passable is unknown.
 
 ## Decisions (with rationale)
 
+*E1 to E3 were decided on 2026-12-30. The originator's answer reached this
+refinement through the coordinating session, word for word: "Ja, Empfehlungen
+für A-26 übernehmen und fertig verfeinern". The three were put there in words;
+the drafted pictures of E2 were sent in this session. The answer covers the
+refinement only. Implementation needs a green light of its own.*
+
 **E1: A full closure counts for zu Fuß, Rad and Auto, unless the city's text
-names walking or cycling as free.** *Recommended; open.* It holds for the filter
+names walking or cycling as free.** *Decided.* It holds for the filter
 in the list and for the commute alike, because both use one predicate. A missed
 closure means a detour on the way to work; a needless one costs a glance.
 
-**E2: Where the city says nothing, the app says so.** *Recommended; open.* The
+**E2: Where the city says nothing, the app says so.** *Decided.* The
 card carries "Rad: keine Angabe" with a dashed outline while "Rad" is chosen and
 the site is there only through E1. The popup always has the sentence "Ob zu Fuß
 oder mit dem Rad ein Durchkommen ist, gibt die Stadt nicht an."
 
 **E3: "Geh- und Radweg" counts for walking too, and "frei" is read as free.**
-*Recommended; open.* Corrects the reading errors listed above. "zu Fuß" then
+*Decided.* Corrects the reading errors listed above. "zu Fuß" then
 finds 62 sites instead of 16: 42 through the text, 20 through E1.
 
 **E4: ÖPNV stays with the text.** The data does not say whether a line runs
@@ -156,7 +162,8 @@ Most narrow the carriageway and can be passed. One tap on "Alle" shows them.
 district (A-17). `verkehrsmittel` keeps its four values with E3's corrections,
 "Auto" is set for every full closure, and a new optional property names the modes
 the text calls free. The rule of E1 is one pure function in `src/lib/`, used by
-filter and statistics.
+filter and statistics. *Discarded:* reading the text in the browser. It would
+need no new property, but the same phrases would be read in two places.
 
 **E7: "Betroffen" in the statistics counts by the same rule.** Otherwise the
 tab says 37 for "Rad" and the filter shows 58. The note gains one sentence that
@@ -175,7 +182,24 @@ finds the right sites.
 | A-12/E3 | untouched; the numbers follow the predicate |
 | A-15/E2, item 5 | counts by E1's rule, longer note |
 | #45 ("Bus" in street names) | stays, its tests too |
-| A-25 | no conflict: its chip "Rad ×" and "Vollsperrungen zuerst" fit. Both touch the card's badge row, so whoever lands second adapts it. Its note "Found on the way" is answered here |
+| A-25 | no conflict, see below |
+
+### What A-25 has to heed
+
+The coordinating session recommends building A-26 before A-25; the originator
+has not decided that. If A-26 lands first:
+
+- **Badge row (A-25/E7):** kind of work, pills, then "Rad: keine Angabe", and the
+  distance stays at the right edge. The label may wrap, the distance may not.
+- **Card height (A-25/E3):** its figures were measured without the label.
+  Measure them again with "Rad" chosen.
+- **Order (A-25/E2):** full closures come first, so with "Rad" or "zu Fuß" chosen
+  the list starts with cards that carry the label. That is intended.
+- **Chip and preset (A-25/E4):** the chip "Rad ×" stays right; E8 keeps the preset.
+- **Its section "Found on the way":** answered here, a pointer is enough.
+- **Its measured shares** of "zu Fuß", "Rad" and "Auto" are out of date.
+
+If A-25 lands first, the same list applies to A-26.
 
 ## Scope / Non-scope
 
@@ -188,6 +212,11 @@ finds the right sites.
 
 ### Reading the text (build)
 
+- `classifyVerkehrsmittel()` reads title, kind of work and additional text, and
+  gets the Sperrgrad. The raw `sperrung` is no longer part of that text: its four
+  values name no mode, and the snapshot does not hold it.
+- The new property is `modesFree`, an array of `fuss` and `rad` in that order. It
+  is left out when empty.
 - Clauses are split at comma, semicolon and full stop, after joining "Geh-, und".
 - Walking: today's words plus "Geh- und Rad…", "Fuß- u. Rad…". Cycling: today's
   words plus "Radverkehr", "Rad- und Fuß…", "Rad und Geh…".
@@ -195,6 +224,19 @@ finds the right sites.
   affected. "nur X frei" also makes the other one of the two affected.
 - A mode named as affected in any clause is not free.
 - "für alle Verkehrsteilnehmer" makes zu Fuß, Rad and Auto affected.
+- "Auto" is set for every full closure, and as today where nothing else matches.
+- ÖPNV is read as today (#45).
+
+### The rule (browser)
+
+`src/lib/modes.js`, pure, with two functions:
+
+- `affectsMode(props, mode)`: the mode is named; or the site is a full closure,
+  the mode is not `oepnv`, and it is not in `modesFree`.
+- `modeUnstated(props, mode)`: `affectsMode()` holds only through the second part.
+
+`matchesVerkehrsmittel()`, "Betroffen", card and popup use these two and nothing
+else.
 
 ### States of one mode at a site
 
@@ -207,23 +249,65 @@ finds the right sites.
 
 "Auto" never gets "keine Angabe".
 
+### Texts
+
+| Place | German | English |
+|---|---|---|
+| Card, "Rad" chosen | Rad: keine Angabe | Bike: not stated |
+| Card, "zu Fuß" chosen | zu Fuß: keine Angabe | On foot: not stated |
+| Popup, both unstated | Ob zu Fuß oder mit dem Rad ein Durchkommen ist, gibt die Stadt nicht an. | The city does not say whether you can get through on foot or by bike. |
+| Popup, only cycling | Ob mit dem Rad ein Durchkommen ist, gibt die Stadt nicht an. | The city does not say whether you can get through by bike. |
+| Popup, only walking | Ob zu Fuß ein Durchkommen ist, gibt die Stadt nicht an. | The city does not say whether you can get through on foot. |
+| Statistics, added to the note | Vollsperrungen zählen für zu Fuß, Rad und Auto, außer die Stadt nennt zu Fuß oder Rad als frei. | Full closures count for walking, cycling and driving, unless the city says walking or cycling is possible. |
+
+Each is a key of its own, called as `str('…')` with a literal. The popup
+sentence stands below "Verkehr:", in upright text, not in italics as drafted.
+
+### The label on the card
+
+- A pill like the others, with a dashed instead of a solid outline, after the
+  pills of the modes. It appears for "Rad" and "zu Fuß" only.
+- **It never stands on a card without that filter.** Twenty red cards with two
+  labels each would say nothing.
+- **Space, measured with the draft on 21 cards (E3's "nur Fußweg frei"
+  leaves 20):** no overflow from
+  320 px up in both languages. One more line on 17 cards at 320 px, on 15 at
+  360 px (German) and 16 (English), on 7 at 414 px and 8 at 1280 px in German,
+  none there in English.
+
 ### Data and release
 
 - **The first run must not log 34 changed cases.** The committed snapshot is
-  recomputed in the same commit by a script run by hand, as
-  `annotate-districts.mjs` does, and a test fails while it lags behind.
+  recomputed in the same commit by a script run by hand
+  (`scripts/annotate-modes.mjs`), as `annotate-districts.mjs` does. `stand` stays,
+  because the city's data did not change. A test fails while a site differs from
+  what the build would compute, so the script runs again right before landing.
+- **After that the run behaves as always:** it logs only what the city changed.
+- **No new file**, so the `git add` list in `update-data.yml` stays.
 - **"Neu" and the feed stay quiet in any case:** the mode is not a watched
   field, and a trial diff of old against new gives 34 changed cases and an empty
-  feed entry (#28).
+  feed entry (#28). Without the recomputed snapshot, the 34 would only stand in
+  `data/CHANGELOG.md` as "sonstige Angaben aktualisiert".
 - `history.json` and `cases.json` hold no modes and do not change.
 - **An older cached snapshot** without the new property: full closures then show
   for every mode, including the few that are free. That errs on the safe side.
 - The new module goes into `SHELL`; `CACHE_SHELL` is bumped.
 
+### Privacy and licence
+
+Untouched. No new host, request or storage key, so `datenschutz.html` and
+`impressum.html` stay as they are. The attribution stays word for word. The
+sentence in the popup speaks about the city's data and is not put in quotation
+marks as if the city had written it.
+
 ### Accessibility
 
-The label is text, not colour or outline alone. Contrast of the dashed outline
-and the text is calculated in both schemes. It is part of the card button's name.
+- The label is text, not outline alone, and part of the card button's name.
+- **Contrast is a requirement: at least 4.5:1 for the text and 3:1 for the dashed
+  outline, in both schemes.** Both take `--text-muted`, not `--chip-border`, on the
+  card. Calculated: 7.05:1 light and 7.00:1 dark, on a hovered card 6.57:1 and
+  5.90:1. No new colour token.
+- Forced colours: the outline is a real border.
 
 ### Edge cases
 
@@ -234,12 +318,27 @@ and the text is calculated in both schemes. It is part of the card button's name
 
 ### Test plan
 
-- **`npm test`:** each phrase from the archive with its expected reading; the
-  four states; the snapshot equals what the build would compute.
-- **`npm run test:browser`:** "Rad" shows a full closure without a word on
-  bicycles, in the list and on the commute, with the label; a free one does not
-  appear; statistics and filter agree; DE and EN.
-- Run the predicate over all committed snapshots once more before landing.
+- **`npm test`:**
+  - `test-classify.mjs`: every phrase from the archive that names walking or
+    cycling, with its expected reading; the #45 street names; "Auto" on a full
+    closure for track work.
+  - a new `test-modes.mjs`: each row of the states table for each mode, and a site
+    without `modesFree`; it also compares the committed snapshot with what the
+    build would compute.
+  - a diff that touches modes only gives an empty feed entry.
+  - DE/EN parity and `SHELL` run as before.
+- **`npm run test:browser`**, phone and desktop:
+  - "Rad" shows a full closure without a word on bicycles, with the label, and
+    not one that the text calls free; the same for "zu Fuß";
+  - the commute by bicycle lists it and the head line counts it as a full closure;
+  - no label with "Alle", "Auto" and "ÖPNV";
+  - the popup has the right one of the three sentences, or none;
+  - "Betroffen" and the filter give the same number for each mode;
+  - DE and EN, nothing scrolls sideways at 320 px.
+- **Once by hand before landing:** the rule over all committed snapshots; for
+  every day "Rad" and "zu Fuß" keep every full closure except those the text
+  calls free, and no filter keeps all sites.
+- Each new test is proven by breaking the code it guards.
 
 ### Docs/backlog impact
 
@@ -254,17 +353,28 @@ An answer would replace E2's "keine Angabe". Until then the app does not guess.
 
 ## Definition of Done
 
-- [ ] On the example way, the head line names the four full closures.
+- [ ] On the example way, with the snapshot of 2026-12-25 and the straight-line
+  corridor, the head line says 5 sites, 4 of them full closures (today: 1, none).
+- [ ] With that snapshot the filter gives zu Fuß 62, Rad 58, Auto 77, ÖPNV 5
+  (today 16, 35, 71, 5). One site less for "zu Fuß" or "Rad" needs a reason.
 - [ ] Filter, commute, Sperrgrad numbers and "Betroffen" agree for every mode.
+- [ ] The four full closures of the archive with walking and cycling free appear
+  under neither "zu Fuß" nor "Rad"; Zähringerstraße ("nur Fußweg frei") appears
+  under "Rad" and not under "zu Fuß".
 - [ ] Nothing in the app claims that a closure is closed to bicycles, or
   passable, unless the city's text does.
-- [ ] The first data run after the merge logs no case as changed because of this.
+- [ ] The traffic light of every site is unchanged.
+- [ ] The first data run after the merge logs no case as changed because of this;
+  "Neu" and the feed show nothing of it.
+- [ ] Contrast of the label as specified, calculated in both schemes.
 - [ ] `npm test`, `npm run test:browser`, `npm run lint` green; new tests proven
-  by breaking the code; `CACHE_SHELL` bumped; screenshots sent.
+  by breaking the code; `SHELL` complete, `CACHE_SHELL` bumped; docs updated;
+  screenshots sent.
 
 ## Implementation steps
 
-1. Corrected reading with its tests; the rule in `src/lib/`.
-2. Script that recomputes the snapshot; its test.
+1. Corrected reading with its tests; `src/lib/modes.js` with its test.
+2. `scripts/annotate-modes.mjs` and the recomputed snapshot; its test.
 3. Filter, statistics, card, popup; strings in DE and EN.
 4. Browser tests, docs, `SHELL`, `CACHE_SHELL`, screenshots.
+5. Right before landing: `git fetch origin main`, run the script again.
