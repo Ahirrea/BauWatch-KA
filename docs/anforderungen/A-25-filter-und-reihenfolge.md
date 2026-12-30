@@ -8,8 +8,8 @@ construction sites that matter most first, and the filters to stay out of the
 way until I need them, so that one look at the panel answers "does it affect
 me?".
 
-**Refined on:** 2026-12-28 (draft: E1, E2 and E3 wait for the idea's
-originator), adapted to A-26 on 2026-12-30
+**Refined on:** 2026-12-28, adapted to A-26 on 2026-12-30 (E1, E2 and E3
+decided the same day)
 **Constrained by:** [A-11](./A-11-auswahl-ohne-zoom.md) (selection never moves
 the camera) · [A-12](./A-12-filterzeile-restdauer-kennzahlen.md)/E3, E4 (facet
 counts, "Alle") · [A-14](./A-14-vollbild-karte.md)/E2, E5 (sheet, filters) ·
@@ -150,20 +150,26 @@ in the place that is being cleared.
 
 ## Decisions (with rationale)
 
+*E1 to E3 were decided on 2026-12-30. The originator's answer reached this
+refinement through the coordinating session, word for word: "Empfehlungen für
+A-25 übernehmen". The three were put there in words; the pictures of the variants
+were sent in this session, and whether they were looked at is not known. The
+answer covers the refinement only. Implementation needs a green light of its own
+and comes after A-26.*
+
 **E1 — Sperrgrad stays in sight, the other three groups move behind a "Filter"
-button (variant A).** *Recommended; open.* It keeps the question everyone has
+button (variant A).** *Decided.* It keeps the question everyone has
 ("closed or not?") at one tap. The other three are the rarer questions since
 A-21 and A-22 answer "where" for most visitors.
 
 **E2 — One fixed order: full closures first, then partial closures, then minor
 obstructions; within each the latest start first. One sentence says so.**
-*Recommended; open.* What is new and closed is what people do not know yet.
+*Decided.* What is new and closed is what people do not know yet.
 Title and case number break ties, so the same snapshot always gives the same
 list. Around a place the order stays the distance, on the commute the travel
 order.
 
-**E3 — The card gets shorter: the builder moves out of it.** *Recommended;
-open.* It stays in the popup and in the statistics. The card is 18 px shorter
+**E3 — The card gets shorter: the builder moves out of it.** *Decided.* It stays in the popup and in the statistics. The card is 18 px shorter
 on average at 414 px (140 → 122), which pays back a part of E1's cost. With E1
 and E3 together the half-open sheet shows 1 entry instead of 0 at 375 × 667 and
 2 instead of 1 at 414 × 896; the side panel shows 3 instead of 1 at both desktop
@@ -274,8 +280,27 @@ Vollsperrungen zuerst, neueste oben                 wraps where it has to
 | Commute shown | as above | "Rad ×" from the preset | "In der Reihenfolge deines Wegs" |
 | Result empty | as above | stay | none |
 
-English: "Filters", "Full closures first, newest on top", "Newest first",
-"Nearest first", "In the order of your route".
+The number counts the three hidden groups only, because Sperrgrad is in sight.
+The reset in the head covers all four, as today (A-18/E2).
+
+### Texts
+
+| Place | German | English |
+|---|---|---|
+| Button | Filter | Filters |
+| Button, name for screen readers with filters on | Filter, {n} aktiv | Filters, {n} active |
+| Group of chips, name | Aktive Filter | Active filters |
+| Chip, remaining time | Endet in 7 Tagen / Endet in 30 Tagen | Ends within 7 days / Ends within 30 days |
+| Chip, mode | the button's word ("Rad") | the button's word ("Bike") |
+| Chip, district | the district's name | the district's name |
+| Chip, name for screen readers | Filter „{name}“ entfernen | Remove filter “{name}” |
+| Order, default | Vollsperrungen zuerst, neueste oben | Full closures first, newest on top |
+| Order, a Sperrgrad chosen | Neueste zuerst | Newest first |
+| Order, around a place | Nächste zuerst | Nearest first |
+| Order, commute | In der Reihenfolge deines Wegs | In the order of your route |
+
+Each new text is a key of its own, called as `str('…')` with a literal. Words
+that exist as keys already (modes, "Filter" as the group's name) are reused.
 
 ### Order
 
@@ -304,7 +329,7 @@ English: "Filters", "Full closures first, newest on top", "Newest first",
 
 - **Button:** a real button with `aria-expanded` and `aria-controls`; its name
   includes the number ("Filter, 2 aktiv").
-- **Chips:** a group named "Aktive Filter"; each a button named "Filter Rad
+- **Chips:** a group named "Aktive Filter"; each a button named "Filter „Rad“
   entfernen". After use, focus goes to the next chip, else to the Filter
   button, never to `<body>`.
 - **Result:** `#list-status` stays the one live region and announces the count.
@@ -373,7 +398,14 @@ these are the sites where a look at the map is worth it.
 - [ ] No filter control below 44 px, no sideways scrolling from 320 px up.
 - [ ] The list follows E2's order, the sentence names it, and the map draws as
   before.
-- [ ] A hidden active filter is visible and goes with one tap.
+- [ ] With "Rad" chosen (A-26's label on the cards) at 1366 × 768 two entries are
+  fully visible, at 414 × 896 one.
+- [ ] A hidden active filter is visible as a chip and goes with one tap; the
+  commute shows its preset this way.
+- [ ] The Sperrgrad numbers are in sight in every state of the list tab and keep
+  counting as A-12/E3 says.
+- [ ] The builder is in the popup and not on the card; the distance reads "0,1 km"
+  in German and "0.1 km" in English.
 - [ ] Keyboard, focus and screen-reader names as specified, DE and EN, light and
   dark.
 - [ ] `npm test`, `npm run test:browser` and `npm run lint` green; new tests
