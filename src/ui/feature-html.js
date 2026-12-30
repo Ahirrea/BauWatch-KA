@@ -3,6 +3,7 @@
 
 import { restdauer, formatRange } from '../lib/format.js';
 import { AMPEL_LABEL, VM_LABEL } from '../lib/i18n.js';
+import { modeUnstated } from '../lib/modes.js';
 import { state } from './state.js';
 import { escapeHtml } from './dom.js';
 import { str } from './text.js';
@@ -15,6 +16,23 @@ const artLabel = (p) => (p.artKnown === false ? '' : p.art || '');
 
 const dotClass = (ampel) => (ampel === 'voll' ? 'red' : ampel === 'teil' ? 'amber' : 'green');
 
+// A full closure without a word on walking or cycling (A-26/E2). The popup says
+// so always; the card only for the mode that is chosen, or every red card
+// would carry two labels that say nothing.
+function unstatedText(p) {
+  const fuss = modeUnstated(p, 'fuss');
+  const rad = modeUnstated(p, 'rad');
+  if (fuss && rad) return str('popupUnstatedBoth');
+  if (fuss) return str('popupUnstatedFuss');
+  return rad ? str('popupUnstatedRad') : '';
+}
+
+function unstatedLabel(p) {
+  const mode = state.filters.verkehrsmittel;
+  if (!modeUnstated(p, mode)) return '';
+  return mode === 'rad' ? str('cardUnstatedRad') : str('cardUnstatedFuss');
+}
+
 export function popupHtml(f) {
   const p = f.properties;
   const lang = state.lang;
@@ -26,6 +44,7 @@ export function popupHtml(f) {
     .map((k) => vmLabel[k])
     .join(', ');
   const art = artLabel(p);
+  const unstated = unstatedText(p);
   return `
     <div class="popup-title">
       <span class="dot dot-${dotClass(p.ampel)}"></span>
@@ -36,6 +55,7 @@ export function popupHtml(f) {
     ${p.info ? `<div>${escapeHtml(p.info)}</div>` : ''}
     <div><strong>${escapeHtml(rest.text)}</strong> · ${escapeHtml(formatRange(p.von, p.bis, lang))}</div>
     <div>${escapeHtml(str('popupVerkehr'))} ${escapeHtml(vms || '–')}</div>
+    ${unstated ? `<div class="popup-unstated">${escapeHtml(unstated)}</div>` : ''}
     ${p.verursacher ? `<div>${escapeHtml(str('popupVerursacher'))} ${escapeHtml(p.verursacher)}</div>` : ''}
   `;
 }
@@ -58,6 +78,8 @@ export function listItemHtml(f) {
   // the kind of work there cost nearly every second card one more line (#83).
   const art = artLabel(p);
   const artHtml = art ? `<span class="item-art">${escapeHtml(art)}</span>` : '';
+  const unstated = unstatedLabel(p);
+  const unstatedHtml = unstated ? `<span class="badge badge-unstated">${escapeHtml(unstated)}</span>` : '';
   return `
     <button type="button" class="list-item-btn">
       <span class="item-title">
@@ -68,7 +90,7 @@ export function listItemHtml(f) {
         <span class="item-restdauer ${rest.expired ? 'expired' : ''}">${escapeHtml(rest.text)}</span>
         ${[ampelLabel[p.ampel], p.district, p.verursacher].filter(Boolean).map((s) => `· ${escapeHtml(s)}`).join(' ')}
       </span>
-      <span class="item-badges">${dist}${artHtml}${vms}</span>
+      <span class="item-badges">${dist}${artHtml}${vms}${unstatedHtml}</span>
     </button>
   `;
 }

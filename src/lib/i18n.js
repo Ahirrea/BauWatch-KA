@@ -63,7 +63,8 @@ export const STRINGS = {
     statsArt: 'Was wird gebaut?',
     statsVerursacher: 'Wer baut?',
     statsBetroffen: 'Betroffen',
-    statsBetroffenNote: 'Eine Baustelle kann mehrere Verkehrsmittel betreffen.',
+    statsBetroffenNote:
+      'Eine Baustelle kann mehrere Verkehrsmittel betreffen. Vollsperrungen zählen für zu Fuß, Rad und Auto, außer die Stadt nennt zu Fuß oder Rad als frei.',
     statsRestdauer: 'Wie lange noch?',
     statsBandUpTo: 'bis {n} Tage',
     statsBandDays: '{from}–{to} Tage',
@@ -263,6 +264,11 @@ export const STRINGS = {
     disclaimer: 'Ohne Gewähr. Verbindlich ist ausschließlich die Beschilderung vor Ort.',
 
     popupVerkehr: 'Verkehr:',
+    popupUnstatedBoth: 'Ob zu Fuß oder mit dem Rad ein Durchkommen ist, gibt die Stadt nicht an.',
+    popupUnstatedRad: 'Ob mit dem Rad ein Durchkommen ist, gibt die Stadt nicht an.',
+    popupUnstatedFuss: 'Ob zu Fuß ein Durchkommen ist, gibt die Stadt nicht an.',
+    cardUnstatedRad: 'Rad: keine Angabe',
+    cardUnstatedFuss: 'zu Fuß: keine Angabe',
     popupVerursacher: 'Verursacher:',
 
     whatsNewWindowNote: 'Änderungen der letzten 30 Tage.',
@@ -326,7 +332,8 @@ export const STRINGS = {
     statsArt: 'What is being built?',
     statsVerursacher: 'Who is building?',
     statsBetroffen: 'Affected',
-    statsBetroffenNote: 'One site can affect several modes of transport.',
+    statsBetroffenNote:
+      'One site can affect several modes of transport. Full closures count for walking, cycling and driving, unless the city says walking or cycling is possible.',
     statsRestdauer: 'How much longer?',
     statsBandUpTo: 'up to {n} days',
     statsBandDays: '{from}–{to} days',
@@ -508,6 +515,11 @@ export const STRINGS = {
     disclaimer: 'No guarantee of accuracy. Only the on-site signage is legally binding.',
 
     popupVerkehr: 'Traffic:',
+    popupUnstatedBoth: 'The city does not say whether you can get through on foot or by bike.',
+    popupUnstatedRad: 'The city does not say whether you can get through by bike.',
+    popupUnstatedFuss: 'The city does not say whether you can get through on foot.',
+    cardUnstatedRad: 'Bike: not stated',
+    cardUnstatedFuss: 'On foot: not stated',
     popupVerursacher: 'Caused by:',
 
     whatsNewWindowNote: 'Changes from the last 30 days.',

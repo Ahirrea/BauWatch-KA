@@ -35,7 +35,7 @@ break it without having opened the note: one or two sentences, no history.
 
 Run by hand, never by `npm test` or the Action (details in [data-pipeline.md](docs/notes/data-pipeline.md)):
 
-- `node scripts/backfill-history.mjs`, `node scripts/backfill-cases.mjs` (both need a full clone) and `node scripts/annotate-districts.mjs` — rerun **right before landing** a branch that touches history, cases or districts; `npm test` fails while they lag behind the snapshot.
+- `node scripts/backfill-history.mjs`, `node scripts/backfill-cases.mjs` (both need a full clone), `node scripts/annotate-districts.mjs` and `node scripts/annotate-modes.mjs` — rerun **right before landing** a branch that touches history, cases, districts or modes of transport; `npm test` fails while they lag behind the snapshot.
 - `node scripts/feed.mjs` — only after hand-editing `data/changelog.json`.
 - `node scripts/fetch-districts.mjs` — cannot run here (egress); only through a dispatched Action run.
 - `node scripts/render-icons.mjs` — after a change to `icons/icon.svg`.
@@ -50,7 +50,7 @@ City WFS ─(Action: scripts/build-data.mjs, every 4 h)→ data/baustellen.geojs
                                               index.html + src/app.js → map + list
 ```
 
-**The shared library `src/lib/` is the core of it.** `transform.js`, `classify.js`, `format.js` and `boundary.js` (point in district: the build assigns, the browser judges a device position, A-22, and names a tapped point, A-23) are **pure, DOM-free, dependency-free ES modules** and are imported by **both** sides: the Node build script and the browser client. This property is a hard constraint — no `document`/`window`, no npm import in `src/lib/`, or either the build or the client breaks. `src/lib/i18n.js` (A-5, client-only) holds the same property but is imported only by the client (`src/ui/`) — nothing on the build side needs UI strings. The same goes for `src/lib/stats.js` (A-10, A-12, A-15, A-24), `src/lib/refresh.js` (#50) and `src/lib/route.js` (A-1: corridor geometry, the stored commute's schema, and `haversineKm`, which `src/ui/geo.js` re-exports) and `src/lib/geocode.js` (#84: which Nominatim answer counts): pure and tested, used only by the browser. The routing `fetch` lives in `src/ui/route.js`, never in `src/lib/`. The UI modules in `src/ui/` are the opposite: DOM by design, and therefore never in `src/lib/`.
+**The shared library `src/lib/` is the core of it.** `transform.js`, `classify.js`, `format.js` and `boundary.js` (point in district: the build assigns, the browser judges a device position, A-22, and names a tapped point, A-23) are **pure, DOM-free, dependency-free ES modules** and are imported by **both** sides: the Node build script and the browser client. This property is a hard constraint — no `document`/`window`, no npm import in `src/lib/`, or either the build or the client breaks. `src/lib/i18n.js` (A-5, client-only) holds the same property but is imported only by the client (`src/ui/`) — nothing on the build side needs UI strings. The same goes for `src/lib/stats.js` (A-10, A-12, A-15, A-24), `src/lib/refresh.js` (#50) and `src/lib/route.js` (A-1: corridor geometry, the stored commute's schema, and `haversineKm`, which `src/ui/geo.js` re-exports) and `src/lib/geocode.js` (#84: which Nominatim answer counts) and `src/lib/modes.js` (A-26: whom a site affects): pure and tested, used only by the browser. The routing `fetch` lives in `src/ui/route.js`, never in `src/lib/`. The UI modules in `src/ui/` are the opposite: DOM by design, and therefore never in `src/lib/`.
 
 **Data pipeline (`scripts/build-data.mjs`):** fetch WFS (several version variants with fallback) → filter to `gemeinde="Karlsruhe"` → **deduplicate by `vorgangsnummer`** → transform coordinates EPSG:25832→WGS84 → clean up/classify fields → write lean GeoJSON. Helper modules: `diff-data.mjs` (change comparison), `quality-report.mjs` (data quality).
 
@@ -88,6 +88,7 @@ City WFS ─(Action: scripts/build-data.mjs, every 4 h)→ data/baustellen.geojs
 - **`src/lib/` stays free of DOM, network and npm imports.**
 - **Selecting a site in the list or on the map never moves the camera** (A-11); only the popup's `autoPan` may shift it. Views that do move it go through `setViewInVisibleArea()` / `fitInVisibleArea()`, never a plain `setView()` / `fitBounds()`: panel and sheet cover part of the map. Never open a popup right after an animated fit.
 - **The Sperrgrad numbers count `filteredBase()`, never the finished list** (A-12/E3). Radius search, district and route replace each other.
+- **Whether a site affects a mode of transport is asked through `affectsMode()`** (A-26), never read from `verkehrsmittel`: that only holds what the city names.
 - **`render()` rebuilds rows, markers and areas.** Clear pointer state there, and put nothing inside `#list-status`: it is overwritten every time.
 - **Hover is bound only under `(hover: hover)`, keyboard focus always.** Style areas per child layer and geometry type; a line gets no fill.
 - **The sheet animates `height`, never `transform`**: the search bar inside it is `position: fixed`. Sheet drags are heard on `window`.

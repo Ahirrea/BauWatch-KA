@@ -137,6 +137,10 @@ für A-26 übernehmen und fertig verfeinern". The three were put there in words;
 the drafted pictures of E2 were sent in this session. The answer covers the
 refinement only. Implementation needs a green light of its own.*
 
+*That green light, and the order A-26 before A-25, came the same day: "Drei mal
+ja", again through the coordinating session, to its three questions (bring the
+requirement to `main`, implement it, build it before A-25).*
+
 **E1: A full closure counts for zu Fuß, Rad and Auto, unless the city's text
 names walking or cycling as free.** *Decided.* It holds for the filter
 in the list and for the commute alike, because both use one predicate. A missed
@@ -186,8 +190,7 @@ finds the right sites.
 
 ### What A-25 has to heed
 
-The coordinating session recommends building A-26 before A-25; the originator
-has not decided that. If A-26 lands first:
+A-26 is built before A-25 (decided on 2026-12-30). So A-25 has to heed:
 
 - **Badge row (A-25/E7):** kind of work, pills, then "Rad: keine Angabe", and the
   distance stays at the right edge. The label may wrap, the distance may not.
@@ -198,8 +201,6 @@ has not decided that. If A-26 lands first:
 - **Chip and preset (A-25/E4):** the chip "Rad ×" stays right; E8 keeps the preset.
 - **Its section "Found on the way":** answered here, a pointer is enough.
 - **Its measured shares** of "zu Fuß", "Rad" and "Auto" are out of date.
-
-If A-25 lands first, the same list applies to A-26.
 
 ## Scope / Non-scope
 
@@ -345,6 +346,26 @@ marks as if the city had written it.
 `README.md` ("Limit of the method"), `docs/notes/data-pipeline.md`,
 `docs/notes/map-and-panel.md`, one line in `CLAUDE.md` for the script.
 
+## Implemented (2026-12-30)
+
+As specified; no decision had to be revised. Worth knowing:
+
+- **Files:** `siteModes()` in `src/lib/classify.js` (build), `src/lib/modes.js`
+  (browser), `scripts/annotate-modes.mjs`, `scripts/test-modes.mjs`. The phrases
+  of the archive and the 114 sites of 2026-12-25 are fixed in `scripts/fixtures/`,
+  so the numbers in the Definition of Done stay testable when the data moves on.
+- **The recomputed snapshot differs in 34 of 114 sites**, only in the two mode
+  properties. A dry run of the new build against the city's WFS then said "Keine
+  Änderung" and left `data/` and `feeds/` byte-identical.
+- **All 367 snapshots:** every full closure that "Rad" or "zu Fuß" leaves out is
+  one the text calls free, and no filter keeps all sites. "Rad" keeps 43 to 53 %
+  of a day's sites, "zu Fuß" 45 to 59 %.
+- **One older browser test changed its expectation:** the A-18 test filters for
+  "Rad" and "Voll" and now also finds F-005, a full closure without a word on
+  bicycles.
+- **Not checked:** real routes. The routing service cannot be reached from the
+  session this was built in, so the example way is a straight line.
+
 ## Open question to the city
 
 Does "mit Vollsperrung" mean closed to motor traffic only, or to everyone, when
@@ -353,21 +374,21 @@ An answer would replace E2's "keine Angabe". Until then the app does not guess.
 
 ## Definition of Done
 
-- [ ] On the example way, with the snapshot of 2026-12-25 and the straight-line
+- [x] On the example way, with the snapshot of 2026-12-25 and the straight-line
   corridor, the head line says 5 sites, 4 of them full closures (today: 1, none).
-- [ ] With that snapshot the filter gives zu Fuß 62, Rad 58, Auto 77, ÖPNV 5
+- [x] With that snapshot the filter gives zu Fuß 62, Rad 58, Auto 77, ÖPNV 5
   (today 16, 35, 71, 5). One site less for "zu Fuß" or "Rad" needs a reason.
-- [ ] Filter, commute, Sperrgrad numbers and "Betroffen" agree for every mode.
-- [ ] The four full closures of the archive with walking and cycling free appear
+- [x] Filter, commute, Sperrgrad numbers and "Betroffen" agree for every mode.
+- [x] The four full closures of the archive with walking and cycling free appear
   under neither "zu Fuß" nor "Rad"; Zähringerstraße ("nur Fußweg frei") appears
   under "Rad" and not under "zu Fuß".
-- [ ] Nothing in the app claims that a closure is closed to bicycles, or
+- [x] Nothing in the app claims that a closure is closed to bicycles, or
   passable, unless the city's text does.
-- [ ] The traffic light of every site is unchanged.
+- [x] The traffic light of every site is unchanged.
 - [ ] The first data run after the merge logs no case as changed because of this;
   "Neu" and the feed show nothing of it.
-- [ ] Contrast of the label as specified, calculated in both schemes.
-- [ ] `npm test`, `npm run test:browser`, `npm run lint` green; new tests proven
+- [x] Contrast of the label as specified, calculated in both schemes.
+- [x] `npm test`, `npm run test:browser`, `npm run lint` green; new tests proven
   by breaking the code; `SHELL` complete, `CACHE_SHELL` bumped; docs updated;
   screenshots sent.
 

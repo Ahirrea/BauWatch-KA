@@ -1,7 +1,8 @@
 // Testscript für classify.js — art-Klartext, Sperrgrad-Ampel, Verkehrsmittel.
 // Ausführen: node scripts/test-classify.mjs (Exit 0 = ok, 1 = Fehler)
 
-import { classifyArt, classifySperrgrad, classifyVerkehrsmittel } from '../src/lib/classify.js';
+import { readFileSync } from 'node:fs';
+import { classifyArt, classifySperrgrad, classifyVerkehrsmittel, siteModes } from '../src/lib/classify.js';
 import { check, finish } from './check.mjs';
 
 // --- classifyArt: reale Kategorien werden als Klartext übernommen ---
@@ -44,5 +45,47 @@ for (const t of ['Busenbacher Str. 13', 'Silcherstraße, Rabenweg, Buschwiesenwe
 }
 check('Fahrbahn -> auto', classifyVerkehrsmittel('Fahrbahn verengt').auto === true);
 check('kein Hinweis -> Auto-Fallback', classifyVerkehrsmittel('Bauliche Sondernutzung').auto === true);
+
+// --- Walking and cycling, as the city writes about them (A-26/E3) ---
+{
+  const phrases = JSON.parse(readFileSync(new URL('./fixtures/mode-phrases.json', import.meta.url), 'utf8'));
+  const EXPECTED = {
+    both: ['fuss,rad', ''],
+    foot: ['fuss', ''],
+    bike: ['rad', ''],
+    bothFree: ['', 'fuss,rad'],
+    bikeFree: ['', 'rad'],
+    onlyFootFree: ['rad', 'fuss'],
+  };
+  for (const [group, expected] of Object.entries(EXPECTED)) {
+    const wrong = phrases[group].filter((p) => {
+      const r = classifyVerkehrsmittel(p);
+      const named = ['fuss', 'rad'].filter((m) => r[m]).join();
+      return named !== expected[0] || r.free.join() !== expected[1];
+    });
+    check(`all ${phrases[group].length} phrases of "${group}" are read right`, phrases[group].length > 0 && wrong.length === 0, wrong.join(' | '));
+  }
+}
+for (const [text, fuss, rad, free] of [
+  // One phrase, in spite of the comma and the full stop inside it.
+  ['Fuß- u. Radverkehr Ständehausstraße gesperrt', true, true, ''],
+  ['Fuß- u. Radverkehr frei', false, false, 'fuss,rad'],
+  // "frei" belongs to its own clause only.
+  ['Geh- und Radweg gesperrt, Zufahrt Tankstelle frei', true, true, ''],
+  ['Radverkehr frei, Gehweg gesperrt', true, false, 'rad'],
+  // Affected in one clause, free in another: affected.
+  ['Radweg gesperrt, Radverkehr in Gegenrichtung frei', false, true, ''],
+  // Words that only look like it.
+  ['Konrad-Adenauer-Ring, Gehrnstraße, Wanderbaustellen', false, false, ''],
+]) {
+  const r = classifyVerkehrsmittel(text);
+  check(`"${text}"`, r.fuss === fuss && r.rad === rad && r.free.join() === free, JSON.stringify(r));
+}
+check('"alle Verkehrsteilnehmer" gesperrt -> auch Auto', classifyVerkehrsmittel('Gleisüberfahrt für alle Verkehrsteilnehmer gesperrt').auto === true);
+// Track work names only ÖPNV, but a closed street is closed for cars.
+check('Gleisbau, Teilsperrung -> kein Auto', siteModes({ art: 'Gleisbau', titel: 'Testweg', ampel: 'teil' }).verkehrsmittel.auto === false);
+check('Gleisbau, Vollsperrung -> Auto', siteModes({ art: 'Gleisbau', titel: 'Testweg', ampel: 'voll' }).verkehrsmittel.auto === true);
+check('nothing free -> no modesFree property', !('modesFree' in siteModes({ art: 'Gleisbau', titel: 'Testweg', info: null, ampel: 'voll' })));
+check('modesFree names what is free', siteModes({ titel: 'Zirkel', info: 'Fuß- und Radverkehr frei', ampel: 'voll' }).modesFree?.join() === 'fuss,rad');
 
 finish('Alle Classify-Tests bestanden.');

@@ -289,9 +289,13 @@ the change flows into the processed data.
 These work keyword-based over the combined plain text (`classifySperrgrad`,
 `classifyVerkehrsmittel` in `classify.js`), because the raw dataset doesn't
 guarantee cleanly separated fields for this. The patterns can be extended
-there. Limit of the method: negations in free text ("Radweg frei" = "bike
-lane clear") are not recognized — the original text always stays visible in
-the popup, though.
+there. For walking and cycling, "frei", "offen" and "auf Provisorium" are read
+as free ("Fuß- und Radverkehr frei"). A full closure counts for walking, cycling
+and driving unless the text names one as free
+([A-26](docs/anforderungen/A-26-vollsperrung-und-verkehrsmittel.md)). Limit of
+the method: for most full closures the city says nothing about walking or
+cycling. The app then says so instead of guessing, and the original text always
+stays visible in the popup.
 
 ## License
 

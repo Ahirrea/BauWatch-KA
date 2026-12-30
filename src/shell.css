@@ -630,6 +630,12 @@ html:has(body.app) {
   border-color: var(--accent);
   color: var(--accent);
 }
+/* "Rad: keine Angabe" (A-26/E2): the text says it, the dashed outline only
+   sets it apart from the modes the city names. --chip-border is too faint. */
+.badge-unstated {
+  border: 1px dashed var(--text-muted);
+  background: none;
+}
 .item-restdauer {
   font-weight: 600;
 }

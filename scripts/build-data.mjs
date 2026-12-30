@@ -25,7 +25,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 import { utm32ToWgs84, transformGeometry } from '../src/lib/transform.js';
-import { classifyArt, classifySperrgrad, classifyVerkehrsmittel } from '../src/lib/classify.js';
+import { classifyArt, classifySperrgrad, siteModes } from '../src/lib/classify.js';
 import { stripHtml, parseDate } from '../src/lib/format.js';
 import { cleanChangelogEntry, hasFeedContent } from '../src/lib/changelog.js';
 import { berlinDate } from '../src/lib/stats.js';
@@ -355,7 +355,6 @@ function buildFeature(props, geometry, areaGeometries, districts = null) {
   // nur wenn es fehlt, aus dem kombinierten Klartext ableiten.
   const combined = `${sperrung} ${art.label} ${titel} ${info}`;
   const ampel = classifySperrgrad(sperrung || combined);
-  const vm = classifyVerkehrsmittel(combined);
 
   const point = representativePoint(geometry);
   if (!point) return null;
@@ -378,7 +377,8 @@ function buildFeature(props, geometry, areaGeometries, districts = null) {
       verursacher,
       ampel: ampel.level,
       ampelLabel: ampel.label,
-      verkehrsmittel: { fuss: vm.fuss, rad: vm.rad, auto: vm.auto, oepnv: vm.oepnv },
+      // `verkehrsmittel`, and `modesFree` where the text calls one free (A-26).
+      ...siteModes({ art: art.label, titel, info, ampel: ampel.level }),
       // Spatial extent of the case, when the WFS delivered one (A-7). English
       // name on purpose, unlike the German properties above — new identifiers
       // are named in English since 2026-07-27 (E7 in A-7). Additive: `geometry`

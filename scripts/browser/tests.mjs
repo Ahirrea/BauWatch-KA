@@ -10,7 +10,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT } from '../client-modules.mjs';
 import { haversineKm } from '../../src/lib/route.js';
-import { CASES, ON_ROUTE_BY_BIKE, PLACES, SNAPSHOT, XSS_TITLE, site as siteOf } from './fixtures.mjs';
+import { CASES, CLOSURE_SNAPSHOT, ON_ROUTE_BY_BIKE, PLACES, SNAPSHOT, XSS_TITLE, site as siteOf } from './fixtures.mjs';
 import {
   PHONE,
   camera,
@@ -394,7 +394,8 @@ test('filters: remaining duration, and one reset for all groups (A-18)', {}, asy
   assert.equal((await listedIds(page)).length, 8);
   await segment(page, 'verkehrsmittel', 'rad').click();
   await segment(page, 'ampel', 'voll').click();
-  assert.deepEqual(await listedIds(page), ['F-001']);
+  // F-005 is closed without a word on bicycles, so it counts (A-26).
+  assert.deepEqual(await listedIds(page), ['F-001', 'F-005']);
 
   await reset.focus();
   await page.keyboard.press('Enter');
@@ -429,6 +430,134 @@ test('filters: a district delivers its number, is outlined and fitted (A-17)', {
   assert.equal(await outline.count(), 0);
   assert.deepEqual(await listedIds(page), ALL_IDS);
 });
+
+// --- Full closures and modes of transport (A-26) --------------------------------------
+
+const closures = { files: { 'data/baustellen.geojson': CLOSURE_SNAPSHOT } };
+const unstatedLabels = (page) =>
+  page.$$eval('#liste li', (rows) =>
+    Object.fromEntries(
+      rows
+        .map((li) => [li.dataset.key.replace(/^id:/, ''), li.querySelector('.badge-unstated')?.textContent])
+        .filter(([, label]) => label)
+    )
+  );
+
+for (const [device, options] of [['desktop', closures], ['phone', { ...closures, ...PHONE }]]) {
+  test(`modes (${device}): a full closure counts unless the city calls the mode free, and says what is unknown (A-26)`, options, async ({ page, site }) => {
+    await openMap(page, site);
+    assert.deepEqual(await unstatedLabels(page), {}, 'a label without a chosen mode');
+    await segment(page, 'verkehrsmittel', 'rad').click();
+    assert.deepEqual(await listedIds(page), ['F-001', 'F-004', 'F-005', 'F-006', 'F-007', 'F-009', 'F-011', 'F-012']);
+    assert.deepEqual(await unstatedLabels(page), { 'F-001': 'Rad: keine Angabe', 'F-005': 'Rad: keine Angabe', 'F-007': 'Rad: keine Angabe' });
+    assert.equal(await markerCount(page), 8);
+    assert.deepEqual(await closureCounts(page), { voll: '5', teil: '2', gering: '1' });
+    await segment(page, 'verkehrsmittel', 'fuss').click();
+    assert.deepEqual(await listedIds(page), ['F-001', 'F-005', 'F-007', 'F-011']);
+    assert.deepEqual(await unstatedLabels(page), {
+      'F-001': 'zu Fuß: keine Angabe',
+      'F-005': 'zu Fuß: keine Angabe',
+      'F-011': 'zu Fuß: keine Angabe',
+    });
+    // Cars are stopped, and for ÖPNV the text alone decides.
+    await segment(page, 'verkehrsmittel', 'auto').click();
+    assert.deepEqual(await unstatedLabels(page), {});
+    await segment(page, 'verkehrsmittel', 'oepnv').click();
+    assert.deepEqual(await listedIds(page), ['F-005', 'F-008']);
+    assert.deepEqual(await unstatedLabels(page), {});
+  });
+}
+
+test('modes: the popup says what the city leaves out, in both languages (A-26/E2)', closures, async ({ page, site }) => {
+  await openMap(page, site);
+  const says = async (id) => {
+    await row(page, id).click();
+    const mine = popup(page).filter({ hasText: siteOf(id).titel });
+    await mine.waitFor();
+    await settled(page);
+    return mine.locator('.popup-unstated').allTextContents();
+  };
+  assert.deepEqual(await says('F-005'), ['Ob zu Fuß oder mit dem Rad ein Durchkommen ist, gibt die Stadt nicht an.']);
+  assert.deepEqual(await says('F-007'), ['Ob mit dem Rad ein Durchkommen ist, gibt die Stadt nicht an.']);
+  assert.deepEqual(await says('F-011'), ['Ob zu Fuß ein Durchkommen ist, gibt die Stadt nicht an.']);
+  for (const id of ['F-003', 'F-012', 'F-006']) assert.deepEqual(await says(id), [], `${id} has nothing unknown`);
+  await page.click('#menu-btn');
+  await page.click('[data-lang="en"]');
+  await page.keyboard.press('Escape');
+  assert.deepEqual(await says('F-005'), ['The city does not say whether you can get through on foot or by bike.']);
+  await segment(page, 'verkehrsmittel', 'rad').click();
+  assert.deepEqual(await unstatedLabels(page), { 'F-001': 'Bike: not stated', 'F-005': 'Bike: not stated', 'F-007': 'Bike: not stated' });
+});
+
+for (const [device, options] of [['desktop', closures], ['phone', { ...closures, ...PHONE }]]) {
+  test(`modes (${device}): the commute by bicycle shows a closure without a word on bicycles (A-26)`, options, async ({ page, site }) => {
+    await openMap(page, site);
+    await setUpRoute(page);
+    // F-003 is closed too, but free for bicycles.
+    assert.deepEqual(await listedIds(page), ON_ROUTE_BY_BIKE.filter((id) => id !== 'F-003'));
+    assert.equal(await text(page, '#route-summary'), 'Auf deinem Weg: 2 Baustellen, davon 1 Vollsperrung');
+    assert.deepEqual(await unstatedLabels(page), { 'F-001': 'Rad: keine Angabe' });
+  });
+}
+
+test('modes: "Betroffen" and the filter give the same numbers (A-26/E7)', closures, async ({ page, site }) => {
+  await openMap(page, site);
+  const filtered = {};
+  for (const mode of ['fuss', 'rad', 'auto', 'oepnv']) {
+    await segment(page, 'verkehrsmittel', mode).click();
+    filtered[await text(page, '.filter-group[data-filter="verkehrsmittel"] button.is-active')] = (await listedIds(page)).length;
+  }
+  await page.click('#tab-statistik');
+  const section = page.locator('.stats-section').filter({ hasText: 'Betroffen' });
+  const labels = await section.locator('.stats-bar-label').allTextContents();
+  const values = await section.locator('.stats-bar-value').allTextContents();
+  const bars = Object.fromEntries(labels.map((label, i) => [label.trim(), Number(values[i])]));
+  assert.deepEqual(bars, filtered);
+});
+
+test('modes: the label is legible in both schemes (A-26/E2)', { ...closures, ...PHONE }, async ({ page, site }) => {
+  await openMap(page, site);
+  await segment(page, 'verkehrsmittel', 'rad').evaluate((b) => b.click());
+  for (const scheme of ['light', 'dark']) {
+    await page.emulateMedia({ colorScheme: scheme });
+    const ratios = await page.locator('.badge-unstated').first().evaluate((label) => {
+      const rgb = (c) => c.match(/[\d.]+/g).map(Number);
+      const lum = (c) => {
+        const [r, g, b] = rgb(c).map((v) => (v / 255 <= 0.03928 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4));
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      };
+      const contrast = (a, b) => (Math.max(lum(a), lum(b)) + 0.05) / (Math.min(lum(a), lum(b)) + 0.05);
+      const style = getComputedStyle(label);
+      const card = label.closest('li');
+      const grounds = [getComputedStyle(card).backgroundColor];
+      card.classList.add('is-hovered');
+      grounds.push(getComputedStyle(card).backgroundColor);
+      card.classList.remove('is-hovered');
+      return {
+        text: Math.min(...grounds.map((g) => contrast(style.color, g))),
+        outline: style.borderTopStyle === 'dashed' ? Math.min(...grounds.map((g) => contrast(style.borderTopColor, g))) : 0,
+      };
+    });
+    assert.ok(ratios.text >= 4.5, `${scheme}: text ${ratios.text}`);
+    assert.ok(ratios.outline >= 3, `${scheme}: outline ${ratios.outline}`);
+  }
+});
+
+for (const lang of ['de', 'en']) {
+  test(`modes (${lang}): the label widens no card at 320 px (A-26/E2)`, { ...closures, ...PHONE, viewport: { width: 320, height: 568 } }, async ({ page, site }) => {
+    await page.addInitScript((l) => localStorage.setItem('bauwatch.sprache', l), lang);
+    await openMap(page, site);
+    for (const mode of ['rad', 'fuss']) {
+      await segment(page, 'verkehrsmittel', mode).evaluate((b) => b.click());
+      await page.locator('.badge-unstated').first().waitFor();
+      const out = await page.$$eval('#liste li *', (all) => {
+        const right = document.getElementById('liste').getBoundingClientRect().right;
+        return all.filter((e) => e.getBoundingClientRect().right > right + 0.5).map((e) => e.className || e.tagName);
+      });
+      assert.deepEqual(out, []);
+    }
+  });
+}
 
 // --- Selection --------------------------------------------------------------------
 

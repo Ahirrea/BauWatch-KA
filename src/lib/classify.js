@@ -10,7 +10,7 @@
 //
 // Da der amtliche Datensatz keine sauber getrennten Felder für Sperrgrad und
 // Verkehrsmittel garantiert, arbeiten (2) und (3) schlüsselwortbasiert über den
-// kombinierten Klartext (art-Label + zusatzinfo). Das ist robust gegenüber
+// kombinierten Klartext (art-Label + lage + zusatzinfo). Das ist robust gegenüber
 // wechselnden Feldnamen und lässt sich leicht erweitern. Die art-Codes selbst
 // werden als Klartext übernommen; unbekannte Codes bekommen einen
 // generischen, aber ehrlichen Fallback (siehe Backlog #15).
@@ -84,46 +84,74 @@ export function classifySperrgrad(text) {
   return AMPEL.GERING;
 }
 
-// ---------------------------------------------------------------------------
 // 3. Betroffene Verkehrsmittel
 // ---------------------------------------------------------------------------
-const MODES = [
-  { key: 'fuss', label: 'zu Fuß', re: /gehweg|fußweg|fussweg|fußgänger|fussgänger|bürgersteig|gehbahn/i },
-  { key: 'rad', label: 'Rad', re: /radweg|radfahr|fahrradweg|schutzstreifen|radstreifen/i },
-  // Bewusst OHNE "straße/strasse": das steckt in fast jedem Straßennamen und
-  // wäre kein echtes Signal. Straßenbaustellen ohne Detailhinweis fängt der
-  // Auto-Fallback unten ab.
-  { key: 'auto', label: 'Auto', re: /fahrbahn|fahrspur|fahrstreifen|\bkfz\b|\bpkw\b|durchfahrt|einbahn|parkplatz|parken/i },
-  // "bus" only as a word end (Linienbus, Bus-Umleitung) or before a bus word
-  // (Busse, Buslinie, Bushaltestelle …). The text includes the title, i.e.
-  // street names, and a bare "bus" matched "Busenbacher Str." and
-  // "Buschwiesenweg": both sites were ÖPNV-only and hidden from "Auto" (#45).
-  {
-    key: 'oepnv',
-    label: 'ÖPNV',
-    re: /bus(?=\b|se|linie|halt|spur|verkehr|bahnhof|umleitung|ersatz|fahr|bucht|steig)|straßenbahn|strassenbahn|tram|haltestelle|linie \d|öpnv|oepnv|gleis|bahnverkehr/i,
-  },
-];
+// Walking and cycling are read clause by clause (A-26/E3), because the city
+// writes both "Geh- und Radweg gesperrt" and "Fuß- und Radverkehr frei". The
+// phrases are formulaic: about 100 different ones in 838 cases.
+const FUSS_RE =
+  /gehweg|fu(?:ß|ss)weg|fu(?:ß|ss)gänger|bürgersteig|gehbahn|\b(?:geh|fu(?:ß|ss))-?\s*und\s*rad/i;
+const RAD_RE = /rad(?:weg|verkehr|fahr|streifen)|schutzstreifen|\brad-?\s*und\s*(?:geh|fu(?:ß|ss))/i;
+const ALLE_RE = /alle verkehrsteilnehmer/i;
+const FREI_RE = /\b(?:frei|offen|auf provisorium)\b/i;
+// Bewusst OHNE "straße/strasse": das steckt in fast jedem Straßennamen und
+// wäre kein echtes Signal. Straßenbaustellen ohne Detailhinweis fängt der
+// Auto-Fallback unten ab.
+const AUTO_RE = /fahrbahn|fahrspur|fahrstreifen|\bkfz\b|\bpkw\b|durchfahrt|einbahn|parkplatz|parken/i;
+// "bus" only as a word end (Linienbus, Bus-Umleitung) or before a bus word
+// (Busse, Buslinie, Bushaltestelle …). The text includes the title, i.e.
+// street names, and a bare "bus" matched "Busenbacher Str." and
+// "Buschwiesenweg": both sites were ÖPNV-only and hidden from "Auto" (#45).
+const OEPNV_RE =
+  /bus(?=\b|se|linie|halt|spur|verkehr|bahnhof|umleitung|ersatz|fahr|bucht|steig)|straßenbahn|strassenbahn|tram|haltestelle|linie \d|öpnv|oepnv|gleis|bahnverkehr/i;
+
+// "Geh-, und Radweg" and "Fuß- u. Radverkehr" are one phrase each and must not
+// be cut at their comma or full stop.
+const clausesOf = (text) =>
+  text
+    .replace(/\bu\.\s*/gi, 'und ')
+    .replace(/\b(geh|fuß|fuss|rad)-?\s*,\s*und\b/gi, '$1- und')
+    .split(/[,;]|\.(?:\s|$)/);
 
 /**
- * Ermittelt, welche Verkehrsmittel betroffen sind.
- * Fällt auf "Auto" zurück, wenn keine spezifischen Hinweise gefunden werden
- * (Straßenbaustellen betreffen im Zweifel den Kfz-Verkehr).
- * @param {string} text art-Label + zusatzinfo (bereits von HTML bereinigt)
- * @returns {{fuss: boolean, rad: boolean, auto: boolean, oepnv: boolean, labels: string[]}}
+ * Which modes of transport the city's text names, and which it calls free.
+ * "Auto" also stands for a site whose text names no mode, and for every full
+ * closure (A-26/E6): track work closes the street for cars too.
+ * What a full closure means for a mode the text does not name is not decided
+ * here but in modes.js (A-26/E1).
+ * @param {string} text kind of work, title and zusatzinfo, separated by commas
+ * @param {string} [ampel] the Sperrgrad level
+ * @returns {{fuss: boolean, rad: boolean, auto: boolean, oepnv: boolean, free: string[]}}
  */
-export function classifyVerkehrsmittel(text) {
+export function classifyVerkehrsmittel(text, ampel) {
   const t = String(text ?? '');
-  const result = { fuss: false, rad: false, auto: false, oepnv: false, labels: [] };
-  for (const m of MODES) {
-    if (m.re.test(t)) {
-      result[m.key] = true;
-      result.labels.push(m.label);
-    }
+  const named = { fuss: false, rad: false, auto: AUTO_RE.test(t), oepnv: OEPNV_RE.test(t) };
+  const free = { fuss: false, rad: false };
+  for (const clause of clausesOf(t)) {
+    const alle = ALLE_RE.test(clause);
+    const fuss = alle || FUSS_RE.test(clause);
+    const rad = alle || RAD_RE.test(clause);
+    const frei = FREI_RE.test(clause);
+    const to = frei ? free : named;
+    if (fuss) to.fuss = true;
+    if (rad) to.rad = true;
+    if (alle && !frei) named.auto = true;
+    // "nur Fußweg frei" says something about the bicycle as well.
+    if (frei && fuss !== rad && /\bnur\b/i.test(clause)) named[fuss ? 'rad' : 'fuss'] = true;
   }
-  if (result.labels.length === 0) {
-    result.auto = true;
-    result.labels.push('Auto');
-  }
-  return result;
+  if (ampel === AMPEL.VOLL.level || !Object.values(named).some(Boolean)) named.auto = true;
+  // Affected in one clause and free in another: affected.
+  return { ...named, free: ['fuss', 'rad'].filter((m) => free[m] && !named[m]) };
+}
+
+/**
+ * The two properties of a site that say whom it affects, from its other
+ * properties. The build and scripts/annotate-modes.mjs both use this, so the
+ * committed snapshot can be brought to exactly what the build computes.
+ * `modesFree` is left out when the text calls nothing free.
+ * @param {{art?: string, titel?: string, info?: ?string, ampel?: string}} props
+ */
+export function siteModes({ art, titel, info, ampel }) {
+  const { free, ...verkehrsmittel } = classifyVerkehrsmittel([art, titel, info].filter(Boolean).join(', '), ampel);
+  return { verkehrsmittel, ...(free.length ? { modesFree: free } : {}) };
 }

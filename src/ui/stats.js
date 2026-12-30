@@ -13,6 +13,7 @@
 
 import { AMPEL_LABEL, VM_LABEL } from '../lib/i18n.js';
 import { formatRange } from '../lib/format.js';
+import { affectsMode } from '../lib/modes.js';
 import {
   ENDET_BALD_TAGE,
   MIN_CASES,
@@ -216,8 +217,9 @@ function render() {
   const perDistrict = countBy(features, (f) => f.properties.district || str('statsDistrictUnknown'));
   const withSite = new Set(perDistrict.map(([name]) => name));
   const noSite = districtNames().filter((name) => !withSite.has(name));
+  // By the filter's own rule (A-26/E7): both must give the same number.
   const vm = Object.entries(VM_LABEL[state.lang])
-    .map(([key, label]) => [label, features.filter((f) => f.properties.verkehrsmittel?.[key] === true).length])
+    .map(([key, label]) => [label, features.filter((f) => affectsMode(f.properties, key)).length])
     .sort((a, b) => b[1] - a[1]);
   const rd = restdauerBands(features, now);
   const rdNote = [

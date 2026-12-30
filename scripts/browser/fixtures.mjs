@@ -91,6 +91,28 @@ export const SNAPSHOT = {
   })),
 };
 
+// The same sites with what the city usually leaves out (A-26). Full closures:
+// F-001 (on the test route) and F-005 say nothing on foot or bicycle, F-011
+// says nothing on walking only, F-007 nothing on cycling only. F-003 becomes one that calls both free, also on
+// the route, and F-012 one that lets only walkers through.
+const CLOSURES = {
+  'F-001': [['auto']],
+  'F-003': [['auto'], ['fuss', 'rad']],
+  'F-005': [['auto', 'oepnv']],
+  'F-007': [['fuss', 'auto']],
+  'F-011': [['rad', 'auto']],
+  'F-012': [['rad', 'auto'], ['fuss']],
+};
+export const CLOSURE_SNAPSHOT = structuredClone(SNAPSHOT);
+for (const { properties: p } of CLOSURE_SNAPSHOT.features) {
+  if (!CLOSURES[p.id]) continue;
+  const [named, modesFree] = CLOSURES[p.id];
+  p.ampel = 'voll';
+  p.ampelLabel = AMPEL_LABEL.voll;
+  for (const m of Object.keys(p.verkehrsmittel)) p.verkehrsmittel[m] = named.includes(m);
+  if (modesFree) p.modesFree = modesFree;
+}
+
 export const site = (id) => {
   const f = SNAPSHOT.features.find((x) => x.properties.id === id);
   const [lon, lat] = f.geometry.coordinates;

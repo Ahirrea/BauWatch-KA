@@ -1,6 +1,7 @@
 // filters.js — the three filter groups and the two filtered sets (A-12),
 // split out in A-14/E11.
 
+import { affectsMode } from '../lib/modes.js';
 import { countBy, endetInnerhalb, summarize } from '../lib/stats.js';
 import { state } from './state.js';
 import { RADIUS_KM, haversineKm, latLngOf } from './geo.js';
@@ -19,8 +20,9 @@ function matchesAmpel(props, val) {
   return val === 'alle' || props.ampel === val;
 }
 
+// Full closures count unless the city calls the mode free (A-26/E1).
 function matchesVerkehrsmittel(props, val) {
-  return val === 'alle' || props.verkehrsmittel?.[val] === true;
+  return val === 'alle' || affectsMode(props, val);
 }
 
 // A-17/E4: a site without `district` (null, or an older cached snapshot) is
