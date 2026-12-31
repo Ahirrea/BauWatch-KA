@@ -16,10 +16,12 @@ import {
   applyAmpel,
   filteredBase,
   renderFilterCounts,
+  renderFilterChips,
   renderFilterReset,
   resetFilters,
   setFilter,
   wireFilters,
+  wireFoldedFilters,
 } from './ui/filters.js';
 import {
   applyAreaTier,
@@ -43,6 +45,7 @@ import {
   initList,
   markSelected,
   renderList,
+  renderListOrder,
   renderStatus,
   scrollListItemIntoView,
   setRowHovered,
@@ -54,6 +57,7 @@ import { initPanel, isDesktop, setSheet, sheetState, syncHandleLabel, whenSheetS
 import { wireMenu } from './ui/menu.js';
 import { refreshStats, showStats } from './ui/stats.js';
 import { initServiceWorker } from './ui/pwa.js';
+import { byRelevance } from './lib/order.js';
 import { needsReload } from './lib/refresh.js';
 import { BUFFER_METERS, withinCorridor } from './lib/route.js';
 import {
@@ -134,7 +138,12 @@ function render() {
   // dadurch von sich aus synchron (A-7) — die Fläche ist kein eigener Zustand.
   renderAreas(list);
   renderMarkers(list);
-  renderList(list);
+  // Around a place the order is the distance, on the commute the travel order.
+  // Only the rows are sorted (A-25/E6): areas are drawn in the order of `list`,
+  // and the full closures' would end up below the others.
+  const placed = state.search || (state.routeShown && state.route);
+  renderList(placed ? list : byRelevance(list));
+  renderListOrder(list);
   renderStatus(list);
   renderFilterCounts(base);
   // The head line counts the same set as the Sperrgrad numbers (A-1/E11).
@@ -142,6 +151,7 @@ function render() {
   syncNearButton();
   renderDistrictOptions();
   renderFilterReset();
+  renderFilterChips();
   // Auswahl beibehalten, falls noch sichtbar
   if (state.selectedId && hasListItem(state.selectedId)) {
     markSelected(state.selectedId);
@@ -314,7 +324,7 @@ function showRoute({ fit = true } = {}) {
 // Choosing a district: outline it and fit it into the uncovered map (A-17/E6)
 // — the fourth view that moves the camera; "Alle Stadtteile" returns to the
 // initial view, as the search reset does.
-wireDistrictFilter((name) => {
+function applyDistrict(name) {
   const animate = !prefersReducedMotion();
   if (name === 'alle') {
     clearDistrictOutline();
@@ -329,6 +339,15 @@ wireDistrictFilter((name) => {
     if (bounds) fitInVisibleArea(bounds, { animate });
   }
   render();
+}
+wireDistrictFilter(applyDistrict);
+
+// A chip's × sets one folded filter back (A-25/E4). The district goes the same
+// way as "Alle Stadtteile" in its select, with outline and camera.
+wireFoldedFilters((dim) => {
+  setFilter(dim, 'alle');
+  if (dim === 'district') applyDistrict('alle');
+  else render();
 });
 
 // One reset for all four filter groups (A-18): what each group's "Alle" does,

@@ -32,11 +32,20 @@ const test = (name, options, run) => {
 };
 
 const readRepo = (path) => readFileSync(join(ROOT, path), 'utf8');
-const ALL_IDS = SNAPSHOT.features.map((f) => f.properties.id);
-const idsWhere = (pred) => SNAPSHOT.features.map((f) => f.properties).filter(pred).map((p) => p.id);
+// In the order of the list (A-25/E2). The fixtures all start on the same day,
+// so within a Sperrgrad it is the title that decides.
+const ALL_IDS = ['F-005', 'F-001', 'F-011', 'F-003', 'F-009', 'F-002', 'F-006', 'F-008', 'F-012', 'F-010', 'F-007', 'F-004'];
+const idsWhere = (pred) => ALL_IDS.filter((id) => pred(siteOf(id)));
 const sorted = (ids) => [...ids].sort();
 
 const segment = (page, group, value) => page.locator(`.filter-group[data-filter="${group}"] button[data-value="${value}"]`);
+/** Unfolds the filters behind the button (A-25); by script, for a collapsed sheet. */
+const openFilters = (page) =>
+  page.$eval('#filter-toggle', (b) => b.getAttribute('aria-expanded') === 'true' || b.click());
+const chooseDistrict = async (page, name) => {
+  await openFilters(page);
+  await page.selectOption('#filter-district', name);
+};
 const closureCounts = async (page) =>
   Object.fromEntries(
     await page.$$eval('.seg-count', (spans) => spans.map((s) => [s.dataset.count, s.textContent]))
@@ -378,6 +387,7 @@ test('filters: the Sperrgrad numbers stand still and each delivers its number (A
     assert.equal(await markerCount(page), Number(all[level]));
   }
   // The other groups do move them.
+  await openFilters(page);
   await segment(page, 'verkehrsmittel', 'oepnv').click();
   assert.deepEqual(await closureCounts(page), { voll: '1', teil: '1', gering: '0' });
   // A level at 0 keeps its button — it is the way back.
@@ -388,14 +398,15 @@ test('filters: remaining duration, and one reset for all groups (A-18)', {}, asy
   await openMap(page, site);
   const reset = page.locator('#filter-reset');
   assert.ok(!(await reset.isVisible()));
+  await openFilters(page);
   await segment(page, 'restdauer', '7').click();
-  assert.deepEqual(await listedIds(page), ['F-001', 'F-004', 'F-008', 'F-010']);
+  assert.deepEqual(await listedIds(page), ['F-001', 'F-008', 'F-010', 'F-004']);
   await segment(page, 'restdauer', '30').click();
   assert.equal((await listedIds(page)).length, 8);
   await segment(page, 'verkehrsmittel', 'rad').click();
   await segment(page, 'ampel', 'voll').click();
   // F-005 is closed without a word on bicycles, so it counts (A-26).
-  assert.deepEqual(await listedIds(page), ['F-001', 'F-005']);
+  assert.deepEqual(await listedIds(page), ['F-005', 'F-001']);
 
   await reset.focus();
   await page.keyboard.press('Enter');
@@ -415,7 +426,7 @@ test('filters: a district delivers its number, is outlined and fitted (A-17)', {
   // Districts without a site stay choosable.
   assert.ok((await page.locator('#filter-district option').count()) > 20);
 
-  await page.selectOption('#filter-district', district);
+  await chooseDistrict(page, district);
   await settled(page);
   assert.deepEqual(await listedIds(page), expected);
   const outline = page.locator('.leaflet-districts-pane path.m-district');
@@ -425,7 +436,7 @@ test('filters: a district delivers its number, is outlined and fitted (A-17)', {
   assert.ok(box.x >= free.left && box.x + box.width <= free.right + 2, 'the outline reaches under the panel');
   assert.ok(box.height > (free.bottom - free.top) / 4 || box.width > (free.right - free.left) / 4, 'the outline is not fitted');
 
-  await page.selectOption('#filter-district', 'alle');
+  await chooseDistrict(page, 'alle');
   await assertCentred(page, [49.0094, 8.4044], 'the Marktplatz');
   assert.equal(await outline.count(), 0);
   assert.deepEqual(await listedIds(page), ALL_IDS);
@@ -447,13 +458,14 @@ for (const [device, options] of [['desktop', closures], ['phone', { ...closures,
   test(`modes (${device}): a full closure counts unless the city calls the mode free, and says what is unknown (A-26)`, options, async ({ page, site }) => {
     await openMap(page, site);
     assert.deepEqual(await unstatedLabels(page), {}, 'a label without a chosen mode');
+    await openFilters(page);
     await segment(page, 'verkehrsmittel', 'rad').click();
-    assert.deepEqual(await listedIds(page), ['F-001', 'F-004', 'F-005', 'F-006', 'F-007', 'F-009', 'F-011', 'F-012']);
+    assert.deepEqual(await listedIds(page), ['F-005', 'F-001', 'F-007', 'F-011', 'F-012', 'F-009', 'F-006', 'F-004']);
     assert.deepEqual(await unstatedLabels(page), { 'F-001': 'Rad: keine Angabe', 'F-005': 'Rad: keine Angabe', 'F-007': 'Rad: keine Angabe' });
     assert.equal(await markerCount(page), 8);
     assert.deepEqual(await closureCounts(page), { voll: '5', teil: '2', gering: '1' });
     await segment(page, 'verkehrsmittel', 'fuss').click();
-    assert.deepEqual(await listedIds(page), ['F-001', 'F-005', 'F-007', 'F-011']);
+    assert.deepEqual(await listedIds(page), ['F-005', 'F-001', 'F-007', 'F-011']);
     assert.deepEqual(await unstatedLabels(page), {
       'F-001': 'zu Fuß: keine Angabe',
       'F-005': 'zu Fuß: keine Angabe',
@@ -485,6 +497,7 @@ test('modes: the popup says what the city leaves out, in both languages (A-26/E2
   await page.click('[data-lang="en"]');
   await page.keyboard.press('Escape');
   assert.deepEqual(await says('F-005'), ['The city does not say whether you can get through on foot or by bike.']);
+  await openFilters(page);
   await segment(page, 'verkehrsmittel', 'rad').click();
   assert.deepEqual(await unstatedLabels(page), { 'F-001': 'Bike: not stated', 'F-005': 'Bike: not stated', 'F-007': 'Bike: not stated' });
 });
@@ -503,6 +516,7 @@ for (const [device, options] of [['desktop', closures], ['phone', { ...closures,
 test('modes: "Betroffen" and the filter give the same numbers (A-26/E7)', closures, async ({ page, site }) => {
   await openMap(page, site);
   const filtered = {};
+  await openFilters(page);
   for (const mode of ['fuss', 'rad', 'auto', 'oepnv']) {
     await segment(page, 'verkehrsmittel', mode).click();
     filtered[await text(page, '.filter-group[data-filter="verkehrsmittel"] button.is-active')] = (await listedIds(page)).length;
@@ -558,6 +572,237 @@ for (const lang of ['de', 'en']) {
     }
   });
 }
+
+// --- The folded filters and the order of the list (A-25) ------------------------------
+
+// The start decides within a Sperrgrad, a missing one comes last, and the title
+// only breaks a tie. An order of its own, unlike the snapshot's or the title's.
+const ordered = structuredClone(SNAPSHOT);
+const STARTS = {
+  'F-001': '2026-03-02', 'F-005': '2025-01-10', 'F-011': '2026-03-01',
+  'F-012': '2026-05-01', 'F-002': '2026-02-01', 'F-009': '2026-02-01', 'F-003': '2024-06-01', 'F-006': '2023-06-01', 'F-008': '',
+  'F-004': '2026-06-01', 'F-007': '2026-01-01', 'F-010': '2020-01-01',
+};
+for (const { properties: p } of ordered.features) p.von = STARTS[p.id];
+const IN_ORDER = {
+  voll: ['F-001', 'F-011', 'F-005'],
+  teil: ['F-012', 'F-009', 'F-002', 'F-003', 'F-006', 'F-008'],
+  gering: ['F-004', 'F-007', 'F-010'],
+};
+const orderSentence = (page) => text(page, '#list-order');
+const chips = (page) => page.$$eval('.filter-chip', (all) => all.map((c) => c.textContent));
+const focusedOn = (page) => page.evaluate(() => document.activeElement.dataset.dim ?? document.activeElement.id);
+/** Lifts a phone's sheet, so that list and filters can be tapped. */
+const liftSheet = async (page, options) => {
+  if (!options.isMobile) return;
+  await page.tap('#sheet-handle');
+  await settled(page);
+};
+
+for (const [device, options] of [['desktop', {}], ['phone', PHONE]]) {
+  test(`order (${device}): full closures first, newest on top, and the sentence says so (A-25/E2)`, { ...options, files: { 'data/baustellen.geojson': ordered } }, async ({ page, site }) => {
+    await openMap(page, site);
+    assert.deepEqual(await listedIds(page), Object.values(IN_ORDER).flat());
+    assert.equal(await orderSentence(page), 'Vollsperrungen zuerst, neueste oben');
+    // Only the rows: drawn in this order, the red ones would lie below (A-25/E6).
+    const levels = (selector) => page.$$eval(selector, (all) => all.map((p) => p.getAttribute('class').match(/m-(voll|teil|gering)/)[1]));
+    const drawn = (list) => list.map((f) => f.properties.ampel);
+    assert.deepEqual(await levels('path.m-marker'), drawn(ordered.features));
+    // An area of two shapes is two paths.
+    const once = (list) => list.filter((level, i) => level !== list[i - 1]);
+    assert.deepEqual(once(await levels('path.m-poly, path.m-line')), once(drawn(ordered.features.filter((f) => f.properties.area))));
+
+    await liftSheet(page, options);
+    for (const [level, ids] of Object.entries(IN_ORDER)) {
+      await segment(page, 'ampel', level).click();
+      assert.deepEqual(await listedIds(page), ids);
+      assert.equal(await orderSentence(page), 'Neueste zuerst');
+    }
+    // Nothing listed, nothing ordered.
+    await openFilters(page);
+    await segment(page, 'verkehrsmittel', 'oepnv').click();
+    assert.deepEqual(await listedIds(page), []);
+    assert.equal(await orderSentence(page), '');
+    await segment(page, 'verkehrsmittel', 'alle').click();
+    await segment(page, 'ampel', 'alle').click();
+
+    await page.fill('#search-input', 'Marktplatz');
+    await page.press('#search-input', 'Enter');
+    await page.locator('#search-reset').waitFor();
+    assert.deepEqual(await listedIds(page), idsAround(MARKTPLATZ));
+    assert.equal(await orderSentence(page), 'Nächste zuerst');
+    await setUpRoute(page);
+    assert.deepEqual(await listedIds(page), ON_ROUTE_BY_BIKE);
+    assert.equal(await orderSentence(page), 'In der Reihenfolge deines Wegs');
+    await page.evaluate(() => document.querySelector('[data-lang="en"]').click());
+    assert.equal(await orderSentence(page), 'In the order of your route');
+  });
+
+  test(`filters (${device}): folded at the start, with a number and a chip for each that is on (A-25/E1, E4, E5)`, options, async ({ page, site }) => {
+    await openMap(page, site);
+    await liftSheet(page, options);
+    const toggle = page.locator('#filter-toggle');
+    const more = page.locator('#filter-more');
+    const folded = async () => {
+      assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
+      assert.ok(!(await more.isVisible()));
+    };
+    await folded();
+    assert.ok(await segment(page, 'ampel', 'voll').isVisible());
+    assert.ok(!(await page.locator('#filter-count').isVisible()));
+    // Folded means out of the tab order: from the button straight to the list.
+    await toggle.focus();
+    await page.keyboard.press('Tab');
+    assert.ok(await page.evaluate(() => document.activeElement.closest('#liste') !== null), 'Tab reaches a folded filter');
+
+    await toggle.focus();
+    await page.keyboard.press('Enter');
+    assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
+    await segment(page, 'restdauer', '30').click();
+    await segment(page, 'verkehrsmittel', 'auto').click();
+    await chooseDistrict(page, siteOf('F-005').district);
+    // Sperrgrad is in sight: it neither counts nor gets a chip.
+    await segment(page, 'ampel', 'voll').click();
+    assert.equal(await text(page, '#filter-count'), '3');
+    assert.equal(await toggle.getAttribute('aria-label'), 'Filter, 3 aktiv');
+    assert.deepEqual(await chips(page), [], 'a chip next to the filter it stands for');
+    await toggle.click();
+    await folded();
+    assert.deepEqual(await chips(page), ['Endet in 30 Tagen', 'Auto', siteOf('F-005').district]);
+    assert.equal(await page.locator('.filter-chip').nth(1).getAttribute('aria-label'), 'Filter „Auto“ entfernen');
+    await page.evaluate(() => document.querySelector('[data-lang="en"]').click());
+    assert.deepEqual(await chips(page), ['Ends within 30 days', 'Car', siteOf('F-005').district]);
+    assert.equal(await toggle.getAttribute('aria-label'), 'Filters, 3 active');
+    await page.click('#filter-reset');
+    assert.deepEqual(await chips(page), []);
+    assert.equal(await toggle.getAttribute('aria-label'), null);
+
+    // Nothing of it is remembered.
+    await toggle.click();
+    assert.deepEqual(Object.keys(await storage(page)), ['bauwatch.sprache']);
+    await openMap(page, site);
+    await folded();
+  });
+
+  test(`filters (${device}): a chip clears its own filter, and focus moves on (A-25/E4)`, options, async ({ page, site }) => {
+    await openMap(page, site);
+    await liftSheet(page, options);
+    await openFilters(page);
+    await segment(page, 'restdauer', '30').click();
+    await segment(page, 'verkehrsmittel', 'auto').click();
+    await chooseDistrict(page, siteOf('F-005').district);
+    await page.click('#filter-toggle');
+    await settled(page);
+    const chip = (dim) => page.locator(`.filter-chip[data-dim="${dim}"]`);
+
+    await chip('verkehrsmittel').focus();
+    await page.keyboard.press('Enter');
+    assert.deepEqual(await chips(page), ['Endet in 30 Tagen', siteOf('F-005').district]);
+    assert.equal(await focusedOn(page), 'district', 'the chip in its place');
+    assert.equal(await page.locator('path.m-district').count(), 1);
+
+    await page.keyboard.press('Enter');
+    await assertCentred(page, [49.0094, 8.4044], 'the Marktplatz');
+    assert.equal(await page.locator('path.m-district').count(), 0);
+    assert.equal(await page.inputValue('#filter-district'), 'alle');
+    assert.deepEqual(await chips(page), ['Endet in 30 Tagen']);
+    assert.equal((await listedIds(page)).length, 8);
+    assert.equal(await focusedOn(page), 'restdauer', 'the last chip left');
+
+    await page.keyboard.press('Enter');
+    assert.equal(await focusedOn(page), 'filter-toggle');
+    assert.deepEqual(await listedIds(page), ALL_IDS);
+    assert.equal(await markerCount(page), ALL_IDS.length);
+  });
+}
+
+test('filters: the mode the commute presets is a chip (A-25/E4)', {}, async ({ page, site }) => {
+  await openMap(page, site);
+  await setUpRoute(page);
+  assert.deepEqual(await chips(page), ['Rad']);
+  await page.click('.filter-chip');
+  assert.deepEqual(await chips(page), []);
+  assert.equal(await segment(page, 'verkehrsmittel', 'alle').getAttribute('aria-pressed'), 'true');
+  const all = await listedIds(page);
+  assert.ok(all.length > ON_ROUTE_BY_BIKE.length && all.includes('F-002'), 'the commute with every mode');
+  assert.ok(await page.locator('#route-row').isVisible());
+});
+
+for (const lang of ['de', 'en']) {
+  test(`filters (${lang}): full touch targets and no sideways scrolling from 320 px up (A-25)`, { ...PHONE, files: committed }, async ({ page, site }) => {
+    await page.addInitScript((l) => localStorage.setItem('bauwatch.sprache', l), lang);
+    await openMap(page, site);
+    await liftSheet(page, PHONE);
+    // The longest state: three chips, the longest name among them.
+    await openFilters(page);
+    await segment(page, 'restdauer', '30').click();
+    await segment(page, 'verkehrsmittel', 'oepnv').click();
+    const longest = await page.$$eval('#filter-district option', (all) => all.map((o) => o.value).sort((a, b) => b.length - a.length)[0]);
+    await page.selectOption('#filter-district', longest);
+    // The highest number of each level so far.
+    const fill = () =>
+      page.$$eval('.seg-count', (all) => all.forEach((c, i) => (c.textContent = ['57', '139', '17'][i])));
+    for (const width of [320, 360, 380, 400, 414]) {
+      await page.setViewportSize({ width, height: 740 });
+      await settled(page);
+      for (const open of [true, false]) {
+        await page.$eval('#filter-toggle', (b, want) => (b.getAttribute('aria-expanded') === 'true') === want || b.click(), open);
+        await fill();
+        const look = await page.evaluate(() => {
+          const seen = [...document.querySelectorAll('.filters button, .filters select')].filter((e) => e.offsetParent);
+          const body = document.getElementById('panel-body');
+          const right = document.querySelector('.filters').getBoundingClientRect().right;
+          return {
+            count: seen.length,
+            small: seen.filter((e) => Math.min(e.offsetHeight, e.offsetWidth) < 44).map((e) => e.textContent),
+            out: [...document.querySelectorAll('.filters *')].filter((e) => e.getBoundingClientRect().right > right + 0.5).map((e) => e.className),
+            scrolls: body.scrollWidth > body.clientWidth,
+            rows: new Set([...document.querySelectorAll('[data-filter="ampel"] button')].map((b) => b.offsetTop)).size,
+          };
+        });
+        const at = `${width} px, ${open ? 'unfolded' : 'folded'}`;
+        assert.equal(look.count, open ? 14 : 8, at);
+        assert.deepEqual({ small: look.small, out: look.out, scrolls: look.scrolls }, { small: [], out: [], scrolls: false }, at);
+        assert.equal(look.rows, 1, `Sperrgrad breaks at ${at}`);
+      }
+    }
+  });
+}
+
+test('card: no builder, and the distance whole at the right edge (A-25/E3, E7, #85)', { ...closures, ...PHONE, viewport: { width: 320, height: 740 } }, async ({ page, site }) => {
+  await openMap(page, site);
+  assert.doesNotMatch(await text(page, '#liste'), /Testamt/);
+  assert.equal(await page.locator('.item-dist').count(), 0);
+  await page.fill('#search-input', 'Marktplatz');
+  await page.press('#search-input', 'Enter');
+  await page.locator('#search-reset').waitFor();
+  await liftSheet(page, PHONE);
+  await openFilters(page);
+  await segment(page, 'verkehrsmittel', 'rad').click();
+  for (const [lang, pattern, unstated] of [['de', /^\d,\d km$/, 'Rad: keine Angabe'], ['en', /^\d\.\d km$/, 'Bike: not stated']]) {
+    await page.evaluate((l) => document.querySelector(`[data-lang="${l}"]`).click(), lang);
+    for (const said of await page.locator('.item-dist').allTextContents()) assert.match(said, pattern);
+    assert.equal(await row(page, 'F-001').locator('.badge-unstated').textContent(), unstated);
+    const cards = await page.$$eval('#liste li', (all) =>
+      all.map((li) => {
+        const dist = li.querySelector('.item-dist');
+        const range = document.createRange();
+        range.selectNodeContents(dist);
+        const badges = li.querySelector('.item-badges').getBoundingClientRect();
+        return {
+          lines: range.getClientRects().length,
+          fromEdge: Math.round(badges.right - dist.getBoundingClientRect().right),
+          wide: li.scrollWidth > li.clientWidth,
+        };
+      })
+    );
+    assert.ok(cards.length > 1);
+    for (const card of cards) assert.deepEqual(card, { lines: 1, fromEdge: 0, wide: false });
+  }
+  await row(page, 'F-001').click();
+  await popup(page).waitFor();
+  assert.match(await popup(page).textContent(), /Testamt/);
+});
 
 // --- Selection --------------------------------------------------------------------
 
@@ -797,7 +1042,7 @@ test('near me: asked on a tap only, once per tap, and the last tap counts (A-22/
   await page.fill('#search-input', 'Marktplatz');
   await page.press('#search-input', 'Enter');
   await page.locator('#search-reset').waitFor();
-  await page.selectOption('#filter-district', siteOf('F-005').district);
+  await chooseDistrict(page, siteOf('F-005').district);
   await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
   await settled(page);
   assert.equal(await asked(page), 0);
@@ -850,7 +1095,7 @@ test('near me: a failure says why and changes nothing else (A-22/E4–E6)', {}, 
     [[48.9685, 8.3097], 'Dein Standort liegt außerhalb von Karlsruhe. Hier sind nur Baustellen im Stadtgebiet verzeichnet.'],
   ];
   let n = 0;
-  for (const prepare of [() => page.selectOption('#filter-district', district), () => setUpRoute(page)]) {
+  for (const prepare of [() => chooseDistrict(page, district), () => setUpRoute(page)]) {
     await prepare();
     await settled(page);
     const before = await look();
@@ -874,7 +1119,7 @@ test('near me: a late position never replaces a newer choice, nor a late address
   await openMap(page, site);
   const { district } = siteOf('F-005');
   await page.click('#near-btn');
-  await page.selectOption('#filter-district', district);
+  await chooseDistrict(page, district);
   await answerLocation(page, 0, MARKTPLATZ);
   assert.deepEqual(await listedIds(page), idsWhere((p) => p.district === district));
   assert.equal(await status(page), '');
@@ -895,6 +1140,7 @@ test('near me: a late position never replaces a newer choice, nor a late address
   assert.match(await status(page), /um „Zielweg/);
 
   // The route preset the filter to its mode of transport.
+  await openFilters(page);
   await segment(page, 'verkehrsmittel', 'alle').click();
   // The other way round, and the search is not left locked.
   let answer;
@@ -913,7 +1159,7 @@ test('near me: a late position never replaces a newer choice, nor a late address
 
   // And district, route and address replace a shown location.
   for (const choose of [
-    () => page.selectOption('#filter-district', district),
+    () => chooseDistrict(page, district),
     () => page.click('#route-btn'),
     async () => {
       outside.holdSearch = null;
@@ -1002,7 +1248,7 @@ test('search: not found, and a late answer never replaces a district (#51)', {},
   const answered = page.waitForResponse(/nominatim/);
   await page.press('#search-input', 'Enter');
   const { district } = siteOf('F-005');
-  await page.selectOption('#filter-district', district);
+  await chooseDistrict(page, district);
   answer();
   await (await answered).finished();
   await settled(page);
@@ -1102,7 +1348,7 @@ test('route: set up, kept on the device only, hidden and deleted (A-1)', {}, asy
   assert.equal(await page.locator('path.m-route').count(), 0);
   assert.deepEqual(await storage(page), saved);
   await page.click('#route-btn'); // brings it back without a dialog (A-21/E3)
-  await page.selectOption('#filter-district', siteOf('F-005').district);
+  await chooseDistrict(page, siteOf('F-005').district);
   assert.equal(await page.locator('path.m-route').count(), 0);
   assert.deepEqual(await storage(page), saved);
 

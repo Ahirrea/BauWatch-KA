@@ -26,6 +26,11 @@ export function formatKm(km) {
   return km.toLocaleString(STAND_LOCALE[state.lang]);
 }
 
+/** The distance on a card, always with one decimal: "0,1 km" (#85). */
+export function formatDistance(km) {
+  return `${km.toLocaleString(STAND_LOCALE[state.lang], { minimumFractionDigits: 1, maximumFractionDigits: 1 })} km`;
+}
+
 /** The current language's string for `key`, with `{name}` placeholders filled. */
 export function str(key, params) {
   return t(STRINGS[state.lang][key], params);

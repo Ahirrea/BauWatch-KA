@@ -9,7 +9,7 @@ way until I need them, so that one look at the panel answers "does it affect
 me?".
 
 **Refined on:** 2026-12-28, adapted to A-26 on 2026-12-30 (E1, E2 and E3
-decided the same day)
+decided the same day); implemented on 2026-12-31
 **Constrained by:** [A-11](./A-11-auswahl-ohne-zoom.md) (selection never moves
 the camera) · [A-12](./A-12-filterzeile-restdauer-kennzahlen.md)/E3, E4 (facet
 counts, "Alle") · [A-14](./A-14-vollbild-karte.md)/E2, E5 (sheet, filters) ·
@@ -52,15 +52,18 @@ The third recommendation of the review of 2026-12-23. The first two are live.
 | Gering | 4 % | 7 % | 80 % |
 | Endet in 7 Tagen | 0 % | 15 % | 33 % |
 | Endet in 30 Tagen | 0 % | 48 % | 56 % |
-| zu Fuß | 5 % | 9 % | 17 % |
-| Rad | 17 % | 22 % | 31 % |
-| Auto | 61 % | 66 % | 74 % |
-| ÖPNV | 3 % | 8 % | 16 % |
+| zu Fuß, before A-26 | 5 % | 9 % | 17 % |
+| Rad, before A-26 | 17 % | 22 % | 31 % |
+| Auto, before A-26 | 61 % | 66 % | 74 % |
+| ÖPNV, before A-26 | 3 % | 8 % | 16 % |
+| **zu Fuß, as built** | 31 % | 51 % | 59 % |
+| **Rad, as built** | 26 % | 47 % | 53 % |
+| **Auto, as built** | 68 % | 73 % | 80 % |
+| **ÖPNV, as built** | 3 % | 8 % | 15 % |
 
-*The rows zu Fuß, Rad and Auto describe the filter before A-26.* With A-26's rule
-the snapshot of 2026-12-25 gives 62, 58 and 77 of 114 sites (54 %, 51 %, 68 %)
-instead of 16, 35 and 71. The history has to be counted again with the built rule
-(implementation step 0). The conclusion below holds for that day as well.
+*The last four rows were counted on 2026-12-31 (step 0) over 370 snapshots with
+A-26's built rule.* The snapshot of 2026-12-25 gives 62, 58, 77 and 5 of 114
+sites. No choice keeps all or none of a day's sites, so the decisions stand.
 
 No choice ever kept everything, so there is no second dead filter like A-12's
 "Zeitraum". The lowest values for Voll, Teil and Endet in and the
@@ -156,6 +159,10 @@ A-25 übernehmen". The three were put there in words; the pictures of the varian
 were sent in this session, and whether they were looked at is not known. The
 answer covers the refinement only. Implementation needs a green light of its own
 and comes after A-26.*
+
+*That green light came on 2026-12-31, again through the coordinating session. It
+asked "Soll die Session 'Filter neu verteilen, Liste sinnvoll sortieren' A-25
+jetzt umsetzen?", and the originator answered, word for word: "JA".*
 
 **E1 — Sperrgrad stays in sight, the other three groups move behind a "Filter"
 button (variant A).** *Decided.* It keeps the question everyone has
@@ -262,9 +269,11 @@ Vollsperrungen zuerst, neueste oben                 wraps where it has to
 
 - The label "Sperrgrad" is visible on desktop. On a phone it is visually hidden
   and stays the group's name; it would cost a line.
-- Under 400 px the segment buttons get less side padding. Measured: one line
-  from 320 px up in both languages, also with 139 partial closures, the most
-  since the data was cleaned up.
+- Under 400 px the segment buttons get less side padding, and under 380 px also a
+  smaller gap and 13.6 px type *(revised 2026-12-31: with the padding alone the
+  row broke at 320 px, in English also at 360)*. Measured: one line from 320 px up
+  in both languages, with 57 full, 139 partial and 17 minor, the highest number of
+  each level since the data was cleaned up.
 - The sideways scrolling, its fade and `syncFade()` go.
 
 ### States
@@ -393,24 +402,51 @@ these are the sites where a look at the map is worth it.
 
 ## Definition of Done
 
-- [ ] At 1366 × 768 at least two entries are fully visible without a filter, at
+- [x] At 1366 × 768 at least two entries are fully visible without a filter, at
   414 × 896 in the half-open sheet two (today: one each).
-- [ ] No filter control below 44 px, no sideways scrolling from 320 px up.
-- [ ] The list follows E2's order, the sentence names it, and the map draws as
+- [x] No filter control below 44 px, no sideways scrolling from 320 px up.
+- [x] The list follows E2's order, the sentence names it, and the map draws as
   before.
-- [ ] With "Rad" chosen (A-26's label on the cards) at 1366 × 768 two entries are
+- [x] With "Rad" chosen (A-26's label on the cards) at 1366 × 768 two entries are
   fully visible, at 414 × 896 one.
-- [ ] A hidden active filter is visible as a chip and goes with one tap; the
+- [x] A hidden active filter is visible as a chip and goes with one tap; the
   commute shows its preset this way.
-- [ ] The Sperrgrad numbers are in sight in every state of the list tab and keep
+- [x] The Sperrgrad numbers are in sight in every state of the list tab and keep
   counting as A-12/E3 says.
-- [ ] The builder is in the popup and not on the card; the distance reads "0,1 km"
+- [x] The builder is in the popup and not on the card; the distance reads "0,1 km"
   in German and "0.1 km" in English.
-- [ ] Keyboard, focus and screen-reader names as specified, DE and EN, light and
+- [x] Keyboard, focus and screen-reader names as specified, DE and EN, light and
   dark.
-- [ ] `npm test`, `npm run test:browser` and `npm run lint` green; new tests
+- [x] `npm test`, `npm run test:browser` and `npm run lint` green; new tests
   proven by breaking the code.
-- [ ] `SHELL` complete, `CACHE_SHELL` bumped, docs updated, screenshots sent.
+- [x] `SHELL` complete, `CACHE_SHELL` bumped, docs updated, screenshots sent.
+
+## Implementation notes (2026-12-31)
+
+**The real page, snapshot of 2026-12-25, German, half-open sheet or side panel.**
+Before is `7e6fe79` (with A-26), after is this change:
+
+| Screen | List starts at | Average card | Fully visible | with "Rad" chosen |
+|---|---|---|---|---|
+| 360 × 740 | 68 → 121 px | 147 → 133 px | 1 → 1 | 1 → 0 |
+| 375 × 667 | 68 → 121 px | 145 → 129 px | 0 → 1 | 0 → 0 |
+| 414 × 896 | 68 → 121 px | 140 → 123 px | 1 → 2 | 1 → 1 |
+| 1280 × 800 | 294 → 143 px | 142 → 124 px | 1 → 3 | 1 → 2 |
+| 1366 × 768 | 294 → 143 px | 142 → 124 px | 1 → 3 | 1 → 2 |
+
+- **What it costs:** in the half-open sheet of a narrow phone (360 and 375 px) a
+  chosen mode leaves no entry fully visible, because the sentence moves to a line
+  of its own and the first card carries A-26's label. After an address search the
+  same happens at 375 px, where one entry was visible before. Letting the
+  sentence break next to the chip was tried: three cramped lines, and still no
+  whole entry.
+- **Contrast** of the distance on a hovered card (`--accent` on `--chip`): 8.51 in
+  light, 5.15 in dark.
+- **Older browser tests with a new expectation:** wherever the plain list is
+  compared, its order is now E2's (start, filters, modes, search, near me, route,
+  "Neu", offline). Tests that use a folded filter open the groups first. What each
+  test finds did not change.
+- **Not checked:** a real screen reader, and a real phone.
 
 ## Implementation steps
 

@@ -1558,6 +1558,20 @@ Karlsruhe leads to its street or square, and the label says so ("Marktplatz").
 Tests: real answers in `test-geocode.mjs`; the search and the route in the
 browser tests, where a namesake outside now comes first.
 
+### ✅ #85 The distance badge writes "0.1 km" in German
+Status: done (seen on the screenshots of A-22)
+
+The distance badge in `src/ui/feature-html.js` uses `toFixed(1)`, which always prints
+a decimal point. The status line writes "1,5 km" through `formatKm()` since
+#68.
+**DoD:** the badge reads "0,1 km" in German and "0.1 km" in English, always
+with one decimal, and a browser test covers both. (Label: `frontend`)
+
+**Done 2026-12-31**, with A-25/E7: `formatDistance()` in `src/ui/text.js` writes the
+distance in the page's language with one decimal, and it is no badge any more but
+text at the card's right edge. The browser test "card: no builder, and the distance
+whole at the right edge" covers both languages; it fails with `toFixed(1)`.
+
 ### ✅ #86 The commute form does not say how little there is to type
 Status: done (from the idea's originator's own phone, 2026-12-23)
 

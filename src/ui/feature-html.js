@@ -6,7 +6,7 @@ import { AMPEL_LABEL, VM_LABEL } from '../lib/i18n.js';
 import { modeUnstated } from '../lib/modes.js';
 import { state } from './state.js';
 import { escapeHtml } from './dom.js';
-import { str } from './text.js';
+import { formatDistance, str } from './text.js';
 
 // The kind of work in the city's own words, as the statistics tab prints it:
 // dataset text, German in both languages. '' for a missing or cryptic value —
@@ -60,16 +60,16 @@ export function popupHtml(f) {
   `;
 }
 
+// Without the builder (A-25/E3): it cost nearly every card a line, and the
+// popup has it.
 export function listItemHtml(f) {
   const p = f.properties;
   const lang = state.lang;
   const vmLabel = VM_LABEL[lang];
   const ampelLabel = AMPEL_LABEL[lang];
   const rest = restdauer(p.bis, undefined, lang);
-  const dist =
-    f._dist != null
-      ? `<span class="badge badge-dist">${f._dist.toFixed(1)} km</span>`
-      : '';
+  // At the right edge, one column to read down (A-25/E7).
+  const dist = f._dist != null ? `<span class="item-dist">${formatDistance(f._dist)}</span>` : '';
   const vms = Object.keys(vmLabel)
     .filter((k) => p.verkehrsmittel?.[k])
     .map((k) => `<span class="badge">${escapeHtml(vmLabel[k])}</span>`)
@@ -88,9 +88,9 @@ export function listItemHtml(f) {
       </span>
       <span class="item-meta">
         <span class="item-restdauer ${rest.expired ? 'expired' : ''}">${escapeHtml(rest.text)}</span>
-        ${[ampelLabel[p.ampel], p.district, p.verursacher].filter(Boolean).map((s) => `· ${escapeHtml(s)}`).join(' ')}
+        ${[ampelLabel[p.ampel], p.district].filter(Boolean).map((s) => `· ${escapeHtml(s)}`).join(' ')}
       </span>
-      <span class="item-badges">${dist}${artHtml}${vms}${unstatedHtml}</span>
+      <span class="item-badges">${artHtml}${vms}${unstatedHtml}${dist}</span>
     </button>
   `;
 }

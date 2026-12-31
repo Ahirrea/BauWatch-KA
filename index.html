@@ -176,9 +176,8 @@
 
         <div class="panel-body" id="panel-body">
           <section role="tabpanel" id="tp-liste" aria-labelledby="tab-liste">
-            <!-- A-12's three groups, semantics unchanged; Sperrgrad first since
-                 A-14/E5 (it carries the numbers). On a phone the groups share one
-                 horizontally scrolling row. -->
+            <!-- Sperrgrad carries the numbers and stays in sight; the other groups
+                 fold behind the button (A-25/E1). -->
             <div class="filters" role="group" aria-label="Filter" data-i18n-attr="aria-label:filtersAriaLabel">
               <!-- Die Zahl steht IM Knopf (A-12/E2), nicht in einem eigenen Streifen.
                    Der leere .seg-count füllt sich erst, wenn Daten da sind; eine 0
@@ -193,41 +192,56 @@
                 </div>
               </div>
 
-              <!-- Restdauer statt Zeitraum (A-12/E1). Die Stufen stehen zusätzlich als
-                   RESTDAUER_STUFEN in src/lib/stats.js; test-stats.mjs gleicht ab. -->
-              <div class="filter-group" role="group" aria-label="Endet in" data-filter="restdauer" data-i18n-attr="aria-label:filterRestdauerAriaLabel">
-                <span class="filter-label" data-i18n="filterRestdauerLabel">Endet in</span>
-                <div class="segments">
-                  <button type="button" data-value="alle" aria-pressed="true" class="is-active" data-i18n="filterAlle">Alle</button>
-                  <button type="button" data-value="7" aria-pressed="false" data-i18n="filterEndetIn7">7 Tagen</button>
-                  <button type="button" data-value="30" aria-pressed="false" data-i18n="filterEndetIn30">30 Tagen</button>
-                </div>
+              <div class="filter-bar">
+                <button type="button" class="filter-toggle" id="filter-toggle" aria-expanded="false" aria-controls="filter-more">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M7 12h10M10 17h4" /></svg>
+                  <span data-i18n="filtersAriaLabel">Filter</span>
+                  <span class="filter-count" id="filter-count" hidden></span>
+                </button>
+                <!-- One chip per folded filter that is on (A-25/E4), rebuilt by
+                     renderFilterChips() in src/ui/filters.js. -->
+                <div class="filter-chips" id="filter-chips" role="group" aria-label="Aktive Filter" data-i18n-attr="aria-label:filterChipsAriaLabel" hidden></div>
+                <!-- Says how the list is ordered (A-25/E2). -->
+                <p class="list-order" id="list-order"></p>
               </div>
 
-              <div class="filter-group" role="group" aria-label="Verkehrsmittel" data-filter="verkehrsmittel" data-i18n-attr="aria-label:filterVerkehrsmittelAriaLabel">
-                <span class="filter-label" data-i18n="filterVerkehrsmittelLabel">Verkehrsmittel</span>
-                <div class="segments">
-                  <button type="button" data-value="alle" aria-pressed="true" class="is-active" data-i18n="filterAlle">Alle</button>
-                  <button type="button" data-value="fuss" aria-pressed="false" data-i18n="filterFuss">zu Fuß</button>
-                  <button type="button" data-value="rad" aria-pressed="false" data-i18n="filterRad">Rad</button>
-                  <button type="button" data-value="auto" aria-pressed="false" data-i18n="filterAuto">Auto</button>
-                  <button type="button" data-value="oepnv" aria-pressed="false" data-i18n="filterOepnv">ÖPNV</button>
+              <div class="filter-more" id="filter-more" hidden>
+                <!-- Restdauer statt Zeitraum (A-12/E1). Die Stufen stehen zusätzlich als
+                     RESTDAUER_STUFEN in src/lib/stats.js; test-stats.mjs gleicht ab. -->
+                <div class="filter-group" role="group" aria-label="Endet in" data-filter="restdauer" data-i18n-attr="aria-label:filterRestdauerAriaLabel">
+                  <span class="filter-label" data-i18n="filterRestdauerLabel">Endet in</span>
+                  <div class="segments">
+                    <button type="button" data-value="alle" aria-pressed="true" class="is-active" data-i18n="filterAlle">Alle</button>
+                    <button type="button" data-value="7" aria-pressed="false" data-i18n="filterEndetIn7">7 Tagen</button>
+                    <button type="button" data-value="30" aria-pressed="false" data-i18n="filterEndetIn30">30 Tagen</button>
+                  </div>
                 </div>
-              </div>
 
-              <!-- Stadtteil (A-17/E4): 28 options do not fit as segments, a select
-                   does. Its numbers follow every filter but this one and the radius
-                   search, which a district replaces (E5). Options are built by
-                   src/ui/districts.js from data/districts.geojson. -->
-              <div class="filter-group filter-group-select" data-filter="district">
-                <label class="filter-label" for="filter-district" data-i18n="filterDistrictLabel">Stadtteil</label>
-                <select id="filter-district" class="filter-select">
-                  <option value="alle" data-i18n="filterDistrictAll">Alle Stadtteile</option>
-                </select>
+                <div class="filter-group" role="group" aria-label="Verkehrsmittel" data-filter="verkehrsmittel" data-i18n-attr="aria-label:filterVerkehrsmittelAriaLabel">
+                  <span class="filter-label" data-i18n="filterVerkehrsmittelLabel">Verkehrsmittel</span>
+                  <div class="segments">
+                    <button type="button" data-value="alle" aria-pressed="true" class="is-active" data-i18n="filterAlle">Alle</button>
+                    <button type="button" data-value="fuss" aria-pressed="false" data-i18n="filterFuss">zu Fuß</button>
+                    <button type="button" data-value="rad" aria-pressed="false" data-i18n="filterRad">Rad</button>
+                    <button type="button" data-value="auto" aria-pressed="false" data-i18n="filterAuto">Auto</button>
+                    <button type="button" data-value="oepnv" aria-pressed="false" data-i18n="filterOepnv">ÖPNV</button>
+                  </div>
+                </div>
+
+                <!-- Stadtteil (A-17/E4): 28 options do not fit as segments, a select
+                     does. Its numbers follow every filter but this one and the radius
+                     search, which a district replaces (E5). Options are built by
+                     src/ui/districts.js from data/districts.geojson. -->
+                <div class="filter-group filter-group-select" data-filter="district">
+                  <label class="filter-label" for="filter-district" data-i18n="filterDistrictLabel">Stadtteil</label>
+                  <select id="filter-district" class="filter-select">
+                    <option value="alle" data-i18n="filterDistrictAll">Alle Stadtteile</option>
+                  </select>
+                </div>
               </div>
             </div>
 
-            <ul id="liste" class="liste" tabindex="-1" aria-label="Baustellen-Liste" data-i18n-attr="aria-label:listAriaLabel"></ul>
+            <ul id="liste" class="liste" tabindex="-1" aria-describedby="list-order" aria-label="Baustellen-Liste" data-i18n-attr="aria-label:listAriaLabel"></ul>
           </section>
 
           <!-- Statistics (A-15): all of Karlsruhe, not the filtered list (E1);

@@ -12,7 +12,7 @@ time period?"**
 - 🗺️ Full-screen map (Leaflet + OpenStreetMap) with a synchronized list in a panel on top — a bottom sheet on phones, a side panel on desktop
 - 🚧 Construction-site areas drawn on the map, not just point markers
 - 🚦 Traffic light for the closure severity, plain text instead of administrative codes, remaining duration
-- 🔎 Address/radius search (1.5 km), filters by closure severity (with counts), remaining duration, mode of transport; one tap on "Filter zurücksetzen" puts them all back
+- 🔎 Address/radius search (1.5 km), filters by closure severity (with counts), remaining duration, mode of transport; full closures lead the list, newest first; one tap on "Filter zurücksetzen" puts them all back
 - 📍 "In meiner Nähe": the sites within 1.5 km of your device, on a tap only — the location is neither stored nor sent to any service (the map tiles loaded there show the rough area)
 - 🧭 "Mein Arbeitsweg": save your daily route (start → destination, on foot, by bike or by car) and see on every opening how many construction sites lie on it — stored only on your device
 - 🏘️ Districts: filter the sites by Stadtteil, see the chosen district outlined on the map, and the counts per district in the statistics

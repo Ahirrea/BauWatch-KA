@@ -437,12 +437,12 @@ html:has(body.app) {
   stroke-linejoin: round;
 }
 
-/* --- Filters (A-12 semantics; A-14/E5 arrangement) ---------------------------- */
+/* --- Filters (A-12 semantics; A-25 arrangement) -------------------------------- */
 .filters {
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
-  margin-bottom: 0.9rem;
+  gap: 0.5rem;
+  margin-bottom: 0.7rem;
 }
 .filter-group {
   display: flex;
@@ -484,10 +484,102 @@ html:has(body.app) {
   white-space: nowrap;
   cursor: pointer;
 }
+/* In the filters every control is a full touch target (A-25); the segments in
+   the menu keep their height. */
+.filters .segments {
+  display: flex;
+}
+.filters .segments button {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+}
+/* The button, a chip per folded filter that is on, and the order of the list
+   (A-25). `display: contents` lets the chips wrap in the bar's own lines. */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.6rem;
+}
+.filter-chips {
+  display: contents;
+}
+.filter-toggle,
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  max-width: 100%;
+  padding: 0 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.filter-toggle:hover,
+.filter-chip:hover {
+  background: var(--chip);
+}
+.filter-toggle[aria-expanded="true"],
+.filter-chip {
+  border-color: var(--accent);
+}
+.filter-chip {
+  color: var(--accent);
+}
+.filter-toggle svg,
+.filter-chip svg {
+  flex: none;
+  fill: none;
+  color: var(--accent);
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+.filter-toggle svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+.filter-chip svg {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+.filter-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 99px;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-size: 0.8rem;
+}
+.list-order {
+  flex: 1 1 8rem;
+  min-width: 0;
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.3;
+  color: var(--text-muted);
+}
+.filter-more {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--chip);
+}
 /* The district select (A-17/E4) looks like a segment: same height, border and
-   surface, so the filter row reads as one set of controls. */
+   surface, so the filters read as one set of controls. */
 .filter-select {
-  min-height: 2.25rem;
+  min-height: 2.75rem;
   max-width: 100%;
   padding: 0.35rem 0.6rem;
   border: 1px solid var(--border);
@@ -626,9 +718,14 @@ html:has(body.app) {
   color: var(--text-muted);
   background: var(--chip);
 }
-.badge-dist {
-  border-color: var(--accent);
+/* The distance never breaks and stays at the right edge, also on a second line
+   (A-25/E7). */
+.item-dist {
+  margin-left: auto;
   color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
 }
 /* "Rad: keine Angabe" (A-26/E2): the text says it, the dashed outline only
    sets it apart from the modes the city names. --chip-border is too faint. */
@@ -1529,35 +1626,13 @@ body.is-picking #map {
     touch-action: manipulation;
   }
 
-  /* One horizontally scrolling row for the three filter groups (A-14/E5):
-     38 px instead of a stacked 209–245 px, the difference between seeing a
-     list entry in the half sheet or none. A fade marks the hidden rest while
-     there is any (has-more, set in src/ui/filters.js). */
-  /* The vertical padding is room for the select's focus ring, 4 px outside
-     it: a scroller clips on both axes (overflow-x: auto turns overflow-y to
-     auto too), and with no top padding the ring lost its top edge (#39). The
-     negative top margin keeps the row where it was. */
-  .filters {
-    flex-direction: row;
-    gap: 1rem;
-    overflow-x: auto;
-    scrollbar-width: thin;
-    margin: -0.3rem -1rem 0.8rem;
-    padding: 0.3rem 1rem;
-    scroll-padding-inline: 1rem;
-  }
-  .filters.has-more {
-    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
-    mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
-  }
-  .filter-group {
-    flex: none;
-    flex-direction: row;
-    align-items: center;
-    gap: 0.45rem;
-  }
-  .segments {
-    flex-wrap: nowrap;
+  /* The label would cost a line; it stays the group's name (A-25). */
+  .filter-group[data-filter="ampel"] > .filter-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
 
   /* Leaflet's top controls clear the floating search bar. */
@@ -1676,11 +1751,23 @@ body.is-picking #map {
 /* Under 400 px the buttons need the whole width, the zoom control goes below
    them (A-21/E6). */
 @media (max-width: 399px) {
+  /* Sperrgrad with its numbers stays one line (A-25); the narrowest screens
+     need the block below as well. */
+  .filters > .filter-group .segments button {
+    padding-inline: 0.45rem;
+  }
   .map-bar {
     right: calc(0.5rem + env(safe-area-inset-right));
   }
   .leaflet-top {
     top: var(--quick-bottom, 7rem);
+  }
+}
+@media (max-width: 379px) {
+  .filters > .filter-group .segments button {
+    gap: 0.25rem;
+    padding-inline: 0.2rem;
+    font-size: 0.85rem;
   }
 }
 @media (max-width: 359px), (max-width: 739px) and (max-height: 499px) {

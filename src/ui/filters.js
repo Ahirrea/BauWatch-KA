@@ -1,9 +1,12 @@
-// filters.js — the three filter groups and the two filtered sets (A-12),
-// split out in A-14/E11.
+// filters.js — the filter groups, the two filtered sets (A-12) and the folded
+// groups with their chips (A-25). Split out in A-14/E11.
 
 import { affectsMode } from '../lib/modes.js';
 import { countBy, endetInnerhalb, summarize } from '../lib/stats.js';
+import { VM_LABEL } from '../lib/i18n.js';
 import { state } from './state.js';
+import { el, escapeHtml } from './dom.js';
+import { str } from './text.js';
 import { RADIUS_KM, haversineKm, latLngOf } from './geo.js';
 import { BUFFER_METERS, distanceAlongRouteKm, withinCorridor } from '../lib/route.js';
 
@@ -169,19 +172,74 @@ export function renderFilterReset() {
   if (btn) btn.hidden = !filtersActive();
 }
 
-// On a phone the three groups share one horizontally scrolling row (A-14/E5);
-// a fade at the right edge says there is more — only while there is.
-function syncFade(row) {
-  row.classList.toggle('has-more', row.scrollLeft + row.clientWidth < row.scrollWidth - 1);
+// --- The folded filters (A-25) ---------------------------------------------------
+
+// Everything but Sperrgrad, whose state is in sight.
+const FOLDED = ['restdauer', 'verkehrsmittel', 'district'];
+
+function chipText(dim) {
+  const value = state.filters[dim];
+  if (dim === 'verkehrsmittel') return VM_LABEL[state.lang][value];
+  if (dim === 'restdauer') return value === '7' ? str('filterChipEndsIn7') : str('filterChipEndsIn30');
+  return value;
+}
+
+let removeFilter = () => {};
+
+/**
+ * The number on the button and, while the groups are folded, one chip per
+ * filter behind it that is on (A-25/E4). Called from render(), so every way a
+ * filter changes ends here: a chip, the reset, the commute's preset, a jump
+ * from "Neu". A focused chip that is gone hands focus to its neighbour, else to
+ * the button, never to <body>.
+ */
+export function renderFilterChips() {
+  const toggle = el('filter-toggle');
+  const box = el('filter-chips');
+  const on = FOLDED.filter((dim) => state.filters[dim] !== 'alle');
+  const count = el('filter-count');
+  count.textContent = on.length;
+  count.hidden = on.length === 0;
+  if (on.length) toggle.setAttribute('aria-label', str('filterToggleActive', { n: on.length }));
+  else toggle.removeAttribute('aria-label');
+
+  const before = [...box.children];
+  const at = before.indexOf(document.activeElement);
+  const focused = before[at]?.dataset.dim;
+  const chips = toggle.getAttribute('aria-expanded') === 'true' ? [] : on;
+  box.hidden = chips.length === 0;
+  box.replaceChildren(
+    ...chips.map((dim) => {
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'filter-chip';
+      chip.dataset.dim = dim;
+      const name = chipText(dim);
+      chip.innerHTML = `<span>${escapeHtml(name)}</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18" /></svg>`;
+      chip.setAttribute('aria-label', str('filterChipRemove', { name }));
+      chip.addEventListener('click', () => removeFilter(dim));
+      return chip;
+    })
+  );
+  if (at < 0) return;
+  const next = [...box.children].find((c) => c.dataset.dim === focused) ?? box.children[Math.min(at, chips.length - 1)];
+  (next ?? toggle).focus({ preventScroll: true });
+}
+
+/** Wires the button; `onRemove(dim)` sets one filter back and renders. */
+export function wireFoldedFilters(onRemove) {
+  removeFilter = onRemove;
+  const toggle = el('filter-toggle');
+  toggle.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') !== 'true';
+    toggle.setAttribute('aria-expanded', String(open));
+    el('filter-more').hidden = !open;
+    renderFilterChips();
+  });
 }
 
 /** Wires the segmented buttons; `onChange` re-renders after every click. */
 export function wireFilters(onChange) {
-  const row = document.querySelector('.filters');
-  if (row) {
-    row.addEventListener('scroll', () => syncFade(row), { passive: true });
-    new ResizeObserver(() => syncFade(row)).observe(row);
-  }
   document.querySelectorAll('.filter-group').forEach((group) => {
     const dim = group.dataset.filter;
     group.querySelectorAll('.segments button').forEach((btn) => {

@@ -244,6 +244,16 @@ export const STRINGS = {
     filterDistrictAll: 'Alle Stadtteile',
     // A-18: one reset for all four filter groups
     filterReset: 'Filter zurücksetzen',
+    // A-25: the folded filters and the order of the list
+    filterToggleActive: 'Filter, {n} aktiv',
+    filterChipsAriaLabel: 'Aktive Filter',
+    filterChipRemove: 'Filter „{name}“ entfernen',
+    filterChipEndsIn7: 'Endet in 7 Tagen',
+    filterChipEndsIn30: 'Endet in 30 Tagen',
+    listOrderDefault: 'Vollsperrungen zuerst, neueste oben',
+    listOrderNewest: 'Neueste zuerst',
+    listOrderNearest: 'Nächste zuerst',
+    listOrderRoute: 'In der Reihenfolge deines Wegs',
     statsDistricts: 'Nach Stadtteil',
     statsDistrictsNone: 'Ohne Baustelle: {names}',
     statsDistrictUnknown: 'ohne Stadtteil',
@@ -500,6 +510,16 @@ export const STRINGS = {
     filterDistrictAll: 'All districts',
     // A-18: one reset for all four filter groups
     filterReset: 'Reset filters',
+    // A-25: the folded filters and the order of the list
+    filterToggleActive: 'Filters, {n} active',
+    filterChipsAriaLabel: 'Active filters',
+    filterChipRemove: 'Remove filter “{name}”',
+    filterChipEndsIn7: 'Ends within 7 days',
+    filterChipEndsIn30: 'Ends within 30 days',
+    listOrderDefault: 'Full closures first, newest on top',
+    listOrderNewest: 'Newest first',
+    listOrderNearest: 'Nearest first',
+    listOrderRoute: 'In the order of your route',
     statsDistricts: 'By district',
     statsDistrictsNone: 'No site: {names}',
     statsDistrictUnknown: 'no district',

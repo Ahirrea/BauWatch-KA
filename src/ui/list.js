@@ -116,6 +116,21 @@ export function renderStatus(list) {
   }
 }
 
+/**
+ * The sentence above the list that says how it is ordered (A-25/E2); nothing
+ * while there is no list. Not a live region: #list-status announces the change.
+ */
+export function renderListOrder(list) {
+  let text = '';
+  if (list.length > 0) {
+    if (state.routeShown && state.route) text = str('listOrderRoute');
+    else if (state.search) text = str('listOrderNearest');
+    else if (state.filters.ampel !== 'alle') text = str('listOrderNewest');
+    else text = str('listOrderDefault');
+  }
+  el('list-order').textContent = text;
+}
+
 // Bringt <li> im eigenen Scroll-Container in Sicht, ohne die Seite zu scrollen
 // — anders als das native scrollIntoView, das alle scrollbaren Vorfahren
 // mitverschiebt. Since A-14 that container is the panel body (the list scrolls
