@@ -47,7 +47,7 @@ note below still says that only a manual browser check catches the mistake.
 
 - **Only Sperrgrad is always in sight; the other groups fold behind `#filter-toggle` (A-25).** A folded filter that is on needs a chip, or it narrows the list unseen; the commute's preset is the case that was missed before. `FOLDED` in `src/ui/filters.js` lists the groups, `renderFilterChips()` runs in `render()`, so no way of changing a filter has to think of it. Each chip is rebuilt every time: focus is carried over by its group, else to the chip in its place, else to the button. A district's chip goes through `applyDistrict()` in `src/app.js` like the select, or outline and camera stay behind.
 - **Only the rows are sorted (`byRelevance()` in `src/lib/order.js`, A-25/E2, E6).** `renderAreas()` draws in the order it is handed: a sorted list would put the full closures' areas below the others. Around a place and on the commute the order is the distance or the way, and `renderListOrder()` names the order that is in force. Change both together.
-- **The Sperrgrad row fits one line at 320 px with a pixel to spare** (English, three-digit "Partial"). A longer word, a wider font or more padding breaks it; the browser test "full touch targets" fills in the highest numbers so far.
+- **No width may depend on how wide a text is here: the page uses the device's own font (A-25).** The English Sperrgrad row fit 320 px by one pixel in Inter and broke in CI, where the font is wider. The row is now `nowrap`, and its buttons wrap inside: the word moves below the number. The browser test "full touch targets" repeats every width with wider `letter-spacing`. Do the same for a new row that must not break.
 
 ## Markup traps
 

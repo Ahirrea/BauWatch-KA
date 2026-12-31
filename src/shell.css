@@ -493,6 +493,23 @@ html:has(body.app) {
   min-width: 2.75rem;
   min-height: 2.75rem;
 }
+/* Sperrgrad is one row in every font (A-25): the page uses the device's own, so
+   its width is not ours to know. Where the row is too narrow, the word moves
+   below its number, inside the button. The buttons keep `min-width: auto`, so
+   none gets narrower than its longest word; "Alle" has nothing to wrap. */
+.filters > .filter-group .segments {
+  flex-wrap: nowrap;
+}
+.filters > .filter-group .segments button {
+  flex-wrap: wrap;
+  row-gap: 0;
+  min-width: auto;
+  line-height: 1.25;
+}
+.filters > .filter-group .segments button[data-value="alle"] {
+  flex-shrink: 0;
+  min-width: 2.75rem;
+}
 /* The button, a chip per folded filter that is on, and the order of the list
    (A-25). `display: contents` lets the chips wrap in the bar's own lines. */
 .filter-bar {
@@ -1751,8 +1768,8 @@ body.is-picking #map {
 /* Under 400 px the buttons need the whole width, the zoom control goes below
    them (A-21/E6). */
 @media (max-width: 399px) {
-  /* Sperrgrad with its numbers stays one line (A-25); the narrowest screens
-     need the block below as well. */
+  /* Room for number and word side by side in the usual fonts (A-25); the
+     narrowest screens need the block below as well. */
   .filters > .filter-group .segments button {
     padding-inline: 0.45rem;
   }
@@ -1765,7 +1782,7 @@ body.is-picking #map {
 }
 @media (max-width: 379px) {
   .filters > .filter-group .segments button {
-    gap: 0.25rem;
+    column-gap: 0.25rem;
     padding-inline: 0.2rem;
     font-size: 0.85rem;
   }

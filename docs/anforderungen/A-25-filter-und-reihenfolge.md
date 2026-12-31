@@ -271,9 +271,13 @@ Vollsperrungen zuerst, neueste oben                 wraps where it has to
   and stays the group's name; it would cost a line.
 - Under 400 px the segment buttons get less side padding, and under 380 px also a
   smaller gap and 13.6 px type *(revised 2026-12-31: with the padding alone the
-  row broke at 320 px, in English also at 360)*. Measured: one line from 320 px up
-  in both languages, with 57 full, 139 partial and 17 minor, the highest number of
-  each level since the data was cleaned up.
+  row broke at 320 px, in English also at 360)*.
+- Sperrgrad is one row of buttons in every font *(revised a second time on
+  2026-12-31)*. Where number and word do not fit side by side, the word moves below
+  its number, inside the button, and the row gets 3 px higher. Measured with 57
+  full, 139 partial and 17 minor, the highest number of each level since the data
+  was cleaned up: side by side from 320 px up in German in all six fonts tried,
+  in English in all but DejaVu Sans, which needs 290 of the 288 px at 320.
 - The sideways scrolling, its fade and `syncFade()` go.
 
 ### States
@@ -440,6 +444,10 @@ Before is `7e6fe79` (with A-26), after is this change:
   same happens at 375 px, where one entry was visible before. Letting the
   sentence break next to the chip was tried: three cramped lines, and still no
   whole entry.
+- **The first version broke in CI, not here.** The page uses the device's own font,
+  and the English row fit by one pixel in the one this was built with. DejaVu Sans
+  reproduces the CI's failure exactly: English only, 320 px only. The browser test
+  now checks every width with much wider letter-spacing too.
 - **Contrast** of the distance on a hovered card (`--accent` on `--chip`): 8.51 in
   light, 5.15 in dark.
 - **Older browser tests with a new expectation:** wherever the plain list is

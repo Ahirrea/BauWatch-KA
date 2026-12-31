@@ -742,28 +742,37 @@ for (const lang of ['de', 'en']) {
     // The highest number of each level so far.
     const fill = () =>
       page.$$eval('.seg-count', (all) => all.forEach((c, i) => (c.textContent = ['57', '139', '17'][i])));
-    for (const width of [320, 360, 380, 400, 414]) {
-      await page.setViewportSize({ width, height: 740 });
-      await settled(page);
-      for (const open of [true, false]) {
-        await page.$eval('#filter-toggle', (b, want) => (b.getAttribute('aria-expanded') === 'true') === want || b.click(), open);
-        await fill();
-        const look = await page.evaluate(() => {
-          const seen = [...document.querySelectorAll('.filters button, .filters select')].filter((e) => e.offsetParent);
-          const body = document.getElementById('panel-body');
-          const right = document.querySelector('.filters').getBoundingClientRect().right;
-          return {
-            count: seen.length,
-            small: seen.filter((e) => Math.min(e.offsetHeight, e.offsetWidth) < 44).map((e) => e.textContent),
-            out: [...document.querySelectorAll('.filters *')].filter((e) => e.getBoundingClientRect().right > right + 0.5).map((e) => e.className),
-            scrolls: body.scrollWidth > body.clientWidth,
-            rows: new Set([...document.querySelectorAll('[data-filter="ampel"] button')].map((b) => b.offsetTop)).size,
-          };
-        });
-        const at = `${width} px, ${open ? 'unfolded' : 'folded'}`;
-        assert.equal(look.count, open ? 14 : 8, at);
-        assert.deepEqual({ small: look.small, out: look.out, scrolls: look.scrolls }, { small: [], out: [], scrolls: false }, at);
-        assert.equal(look.rows, 1, `Sperrgrad breaks at ${at}`);
+    // The page takes the device's own font, so a width that fits here proves
+    // nothing about the next phone: every width again with much wider text.
+    for (const spacing of ['normal', '0.05em', '0.15em']) {
+      await page.addStyleTag({ content: `.filters * { letter-spacing: ${spacing} !important; }` });
+      for (const width of [320, 360, 380, 400, 414]) {
+        await page.setViewportSize({ width, height: 740 });
+        await settled(page);
+        for (const open of [true, false]) {
+          await page.$eval('#filter-toggle', (b, want) => (b.getAttribute('aria-expanded') === 'true') === want || b.click(), open);
+          await fill();
+          const look = await page.evaluate(() => {
+            const seen = [...document.querySelectorAll('.filters button, .filters select')].filter((e) => e.offsetParent);
+            const body = document.getElementById('panel-body');
+            const box = (e) => e.getBoundingClientRect();
+            const right = box(document.querySelector('.filters')).right;
+            const levels = [...document.querySelectorAll('[data-filter="ampel"] button')];
+            return {
+              count: seen.length,
+              small: seen.filter((e) => Math.min(e.offsetHeight, e.offsetWidth) < 44).map((e) => e.textContent),
+              out: [...document.querySelectorAll('.filters *')].filter((e) => box(e).right > right + 0.5).map((e) => e.className),
+              // `overflow: hidden` on the row would cut such a word off unseen.
+              cut: levels.filter((b) => [...b.children].some((e) => box(e).left < box(b).left || box(e).right > box(b).right)).map((b) => b.textContent),
+              scrolls: body.scrollWidth > body.clientWidth,
+              rows: new Set(levels.map((b) => b.offsetTop)).size,
+            };
+          });
+          const at = `${width} px, ${open ? 'unfolded' : 'folded'}, letter-spacing ${spacing}`;
+          assert.equal(look.count, open ? 14 : 8, at);
+          assert.deepEqual({ small: look.small, out: look.out, cut: look.cut, scrolls: look.scrolls }, { small: [], out: [], cut: [], scrolls: false }, at);
+          assert.equal(look.rows, 1, `Sperrgrad breaks at ${at}`);
+        }
       }
     }
   });
