@@ -365,6 +365,7 @@ As specified; no decision had to be revised. Worth knowing:
   bicycles.
 - **Not checked:** real routes. The routing service cannot be reached from the
   session this was built in, so the example way is a straight line.
+  Still open on 2026-12-31: a look at a real commute on a phone.
 
 ## Open question to the city
 
@@ -385,8 +386,10 @@ An answer would replace E2's "keine Angabe". Until then the app does not guess.
 - [x] Nothing in the app claims that a closure is closed to bicycles, or
   passable, unless the city's text does.
 - [x] The traffic light of every site is unchanged.
-- [ ] The first data run after the merge logs no case as changed because of this;
-  "Neu" and the feed show nothing of it.
+- [x] The first data run after the merge logs no case as changed because of this;
+  "Neu" and the feed show nothing of it. *(Run 620 of `update-data.yml`,
+  2026-12-31 06:15 UTC, on 7e6fe79: "Keine Änderung (114 Baustellen
+  unverändert)", no commit.)*
 - [x] Contrast of the label as specified, calculated in both schemes.
 - [x] `npm test`, `npm run test:browser`, `npm run lint` green; new tests proven
   by breaking the code; `SHELL` complete, `CACHE_SHELL` bumped; docs updated;
