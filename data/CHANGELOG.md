@@ -2,6 +2,19 @@
 
 Automatisch von der Daten-Action gepflegt. Neueste Änderung zuerst.
 
+## 01.01.2027, 02:23 — 2 neu, 8 entfernt (gesamt 108)
+
+- ➕ **Essostraße**
+- ➕ **Kaiserstraße zw. Waldstraße und Herrenstraße**
+- ➖ ~~Silcherstraße, Rabenweg, Buschwiesenweg~~
+- ➖ ~~Ernst-Frey-Str. 2 (BV Walter-Eucken-Schule)~~
+- ➖ ~~Helmholtzstraße zw. Röntgenstraße und Grashofstraße~~
+- ➖ ~~Lärchenweg zw. Fichtenweg und Donauschwabenstraße~~
+- ➖ ~~Beiertheimer Allee Haus 2 und Haus 1 bis 9~~
+- ➖ ~~Zähringerstraße zwischen Marktplatz und Lammstraße~~
+- ➖ ~~Fritz-Haber-Weg~~
+- ➖ ~~L623/ Talstraße zw. Im Brunnenfeld und Henri-Arnaud-Straße~~
+
 ## 25.12.2026, 01:13 — 6 entfernt (gesamt 114)
 
 - ➖ ~~Hermann-Billing-Straße zw. Ettlinger Straße u. Beiertheimer Allee (Zufahrt Landratsamt)~~
